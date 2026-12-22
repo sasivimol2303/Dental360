@@ -1,0 +1,906 @@
+<!-- adminHome.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <link rel='stylesheet' href='/stylesheets/homeAdmin.css' />
+
+    <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet" />
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- Add Chart.js -->
+</head>
+
+<body>
+    <div class="container">
+        <%- include('partials/navAdmin.ejs') %>
+            <div id="main-content">
+                <div id="viewer">
+                    <div class="dashboard">
+                        <h1 class="title">Dashboard</h1>
+                        <p class="p1">ยินดีต้อนรับแอดมิน ทุกอย่างดูเยี่ยมมาก</p>
+                    </div>
+
+                    <div class="classrow">
+                        <div class="row">
+                            <div class="col-md-6 col-sm-12">
+                                <div class="card1">
+                                    <div class="card-body">
+                                        <div class="card-icon" style="background-color: #E6F7FF;">
+                                            <i class="lni lni-users" style="color: #2B9CFF;"></i>
+                                        </div>
+                                        <h5 class="card-title">ผู้ใช้งาน</h5>
+                                        <div class="center">
+                                            <p class="card-text">
+                                                <%= userCount %>
+                                            </p>
+                                        </div>
+                                   
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-12">
+                                <div class="card1">
+                                    <div class="card-body">
+                                        <div class="card-icon" style="background-color: #FFF2E6;">
+                                            <i class="lni lni-pencil-alt" style="color: #FF9A3D;"></i>
+                                        </div>
+                                        <h5 class="card-title">คำแนะนำ</h5>
+                                        <div class="center">
+                                            <p class="card-text">
+                                                <%= adviceCount %>
+                                            </p>
+                                        </div>
+                                        <a href="/advicetwo">ดูคำแนะนำทั้งหมด</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-sm-12">
+                                <div class="card1">
+                                    <div class="card-body">
+                                        <div class="card-icon" style="background-color: #FFE6E6;">
+                                            <i class="lni lni-flag" style="color: #FF5C5C;"></i>
+                                        </div>
+                                        <h5 class="card-title">รายงาน</h5>
+                                        <div class="center">
+                                            <p class="card-text">
+                                                <%= reportCount %>
+                                            </p>
+                                        </div>
+                                        <a href="/reportAdmin">ดูรายงานทั้งหมด</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-sm-12">
+                                <div class="card1">
+                                    <div class="card-body">
+                                        <div class="card-icon" style="background-color: #E6FFE6;">
+                                            <i class="lni lni-alarm" style="color: #3DD13D;"></i>
+                                        </div>
+                                        <h5 class="card-title">แจ้งเตือน</h5>
+                                        <div class="center">
+                                            <p class="card-text">
+                                                <%= notificationCount %>
+                                            </p>
+                                        </div>
+                                        <a href="/notificationAdminAll">ดูแจ้งเตือนทั้งหมด</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="max-w-7xl mx-auto" id="table-con">
+                            <h1 class="Title2">ผลการสำรวจแบบสอบถาม</h1>
+                            <p class="p">แบบสอบถามความพึงพอใจการเข้ารับบริการทางทันตกรรม คณะทันตแพทยศาสตร์
+                                มหาวิทยาลัยขอนแก่น</p>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>วันที่</th>
+                                            <th>เพศ</th>
+                                            <th>อายุ</th>
+                                            <th>ระดับการศึกษาสูงสุด</th>
+                                            <th>อาชีพ</th>
+                                            <th>ที่อยู่ปัจจุบัน</th>
+                                            <th>จำนวนครั้งที่เคยมารับบริการ</th>
+                                            <th>ระยะเวลาการรอรับบริการทางทันตกรรม</th>
+                                            <th>สิทธิผู้ป่วย</th>
+                                            <th>ท่านทำการรักษาจากคลินิกใด</th>
+                                            <th>แหล่งข้อมูลการให้บริการ</th>
+                                            <th>รับบริการนอกโรงพยาบาลทันตกรรม</th>
+                                            <th>กลับมารับบริการหรือไม่</th>
+                                            <th>แนะนำหรือไม่</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="sheet-data">
+                                        <!-- ข้อมูลจะถูกเพิ่มจาก JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <h1 class="Title2">ผลการสำรวจแบบสอบถาม(แผนภูมิวงกลม)</h1>
+                        <p class="p">แบบสอบถามความพึงพอใจการเข้ารับบริการทางทันตกรรม คณะทันตแพทยศาสตร์
+                            มหาวิทยาลัยขอนแก่น</p>
+                        <!-- Pie Chart Section -->
+                        <!-- Pie Chart -->
+                        <div class="conpieChart">
+                            <div class="divpieChart">
+                                <p class="chart-title">1. เพศ</p>
+                                <p class="ptotal"><span id="total-count">0</span> การตอบกลับคน</p>
+                                <div class="chart-container">
+                                    <canvas id="pieChart"></canvas>
+                                </div>
+                            </div>
+
+
+                            <div class="divpieChart">
+                                <p class="chart-title">2. อายุ</p>
+                                <p class="ptotal"><span id="total-count-age">0</span> การตอบกลับคน</p>
+                                <div class="chart-container">
+                                    <canvas id="pieChartAge"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="conpieChart1">
+                            <div class="divpieChart">
+                                <p class="chart-title">3. ระดับการศึกษาสูงสุด</p>
+                                <p class="ptotal"><span id="total-count-education">0</span> การตอบกลับคน</p>
+                                <div class="chart-container">
+                                    <canvas id="pieChartEducation"></canvas>
+                                </div>
+                            </div>
+
+
+                            <div class="divpieChart">
+                                <p class="chart-title">4. อาชีพ</p>
+                                <p class="ptotal"><span id="total-count-occupation">0</span> การตอบกลับคน</p>
+                                <div class="chart-container">
+                                    <canvas id="pieChartOccupation"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+                        <div class="conpieChart1">
+                            <div class="divpieChart">
+                                <p class="chart-title">5. ที่อยู่ปัจจุบัน</p>
+                                <p class="ptotal"><span id="total-count-address">0</span> การตอบกลับคน</p>
+                                <div class="chart-container">
+                                    <canvas id="pieChartAddress"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="divpieChart">
+                                <p class="chart-title">6. จำนวนครั้งที่เคยมารับบริการ</p>
+                                <p class="ptotal"><span id="total-count-visits">0</span> การตอบกลับคน</p>
+                                <div class="chart-container">
+                                    <canvas id="pieChartVisits"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="conpieChart1">
+                            <div class="divpieChart">
+                                <p class="chart-title">7. ระยะเวลาการรอรับบริการทางทันตกรรม</p>
+                                <p class="ptotal"><span id="total-count-waiting-time">0</span> การตอบกลับคน</p>
+                                <div class="chart-container">
+                                    <canvas id="pieChartWaitingTime"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="divpieChart">
+                                <p class="chart-title">8. สิทธิผู้ป่วย</p>
+                                <p class="ptotal"><span id="total-count-patient-rights">0</span> การตอบกลับคน</p>
+                                <div class="chart-container">
+                                    <canvas id="pieChartPatientRights"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="conpieChart2">
+                            <div class="divpieChart">
+                                <p class="chart-title">9. ท่านทำการรักษาจากคลินิกใด</p>
+                                <p class="ptotal"><span id="total-count-clinic">0</span> การตอบกลับคน</p>
+                                <div class="chart-container">
+                                    <canvas id="pieChartClinics"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="divpieChart">
+                                <p class="chart-title">10. ท่านทราบข้อมูลการให้บริการรักษาของโรงพยาบาลทันตกรรม
+                                    จากแหล่งข้อมูลใด</p>
+                                <p class="ptotal"><span id="total-count-patient-rights3">0</span> การตอบกลับคน</p>
+                                <div class="chart-container">
+                                    <canvas id="pieChartPatientRights2"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="conpieChart2">
+                            <div class="divpieChart">
+                                <p class="chart-title">11.
+                                    ท่านเคยรับบริการทันตกรรมที่ใดต่อไปนี้นอกเหนือจากโรงพยาบาลทันตกรรม คณะทันตแพทยศาสตร์
+                                    มหาวิทยาลัยขอนแก่น</p>
+                                <p class="ptotal"><span id="total-count-clinic1">0</span> การตอบกลับคน</p>
+                                <div class="chart-container">
+                                    <canvas id="pieChartClinics2"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+            <!-- Add this script to make charts responsive -->
+            <script>
+                window.addEventListener('resize', function () {
+                    // This will trigger Chart.js to resize charts when window size changes
+                    if (window.Chart && window.Chart.instances) {
+                        Object.values(window.Chart.instances).forEach(chart => {
+                            if (chart.resize) {
+                                chart.resize();
+                            }
+                        });
+                    }
+                });
+
+
+                // สร้างฟังก์ชันสำหรับดึงและแสดงข้อมูลในตาราง
+                document.addEventListener('DOMContentLoaded', function () {
+                    // ฟังก์ชันที่ใช้สร้างตารางจากข้อมูล
+                    function populateTable(data) {
+                        // ดึงเอลิเมนต์ tbody ที่จะเติมข้อมูล
+                        const tableBody = document.getElementById('sheet-data');
+
+                        // ถ้าไม่พบ element หรือไม่มีข้อมูล ให้ยกเลิก
+                        if (!tableBody || !data || !data.values || data.values.length < 2) {
+                            console.error('Cannot find table body element or data is invalid');
+                            return;
+                        }
+
+                        // ล้างข้อมูลเก่าออกก่อนเติมข้อมูลใหม่
+                        tableBody.innerHTML = '';
+
+                        // รับข้อมูลเฉพาะแถวข้อมูล (ไม่รวมแถว header)
+                        const rows = data.values.slice(1);
+
+                        // เติมข้อมูลแต่ละแถวลงในตาราง
+                        rows.forEach(row => {
+                            // สร้างแถวใหม่
+                            const tr = document.createElement('tr');
+
+                            // สร้าง cell สำหรับแต่ละข้อมูลในแถว
+                            row.forEach((cellData, index) => {
+                                const td = document.createElement('td');
+
+                                // จัดการกับข้อมูลที่เป็น null หรือว่างเปล่า
+                                td.textContent = cellData || '-';
+
+                                // ถ้าเป็นข้อมูล timestamp ปรับรูปแบบให้อ่านง่าย
+                                if (index === 0 && cellData && cellData.includes('/')) {
+                                    try {
+                                        const dateParts = cellData.split(' ')[0]; // แยกเอาแค่วันที่
+                                        td.textContent = dateParts;
+                                    } catch (e) {
+                                        console.warn('Cannot format date:', cellData);
+                                    }
+                                }
+
+                                tr.appendChild(td);
+                            });
+
+                            // เพิ่มแถวลงในตาราง
+                            tableBody.appendChild(tr);
+                        });
+
+                        // เพิ่ม class สำหรับแถวแบบ zebra-striping (สีสลับกันในแต่ละแถว)
+                        const allRows = tableBody.querySelectorAll('tr');
+                        allRows.forEach((row, index) => {
+                            if (index % 2 === 1) {
+                                row.classList.add('stripe-row');
+                            }
+                        });
+
+                        console.log(`Table populated with ${rows.length} rows of data`);
+                    }
+
+                    // ดึงข้อมูลจาก API
+                    fetch('/adminHome/data')
+                        .then(response => {
+                            if (!response.ok) {
+                                throw new Error(`API responded with status: ${response.status}`);
+                            }
+                            return response.json();
+                        })
+                        .then(data => {
+                            console.log('Data fetched successfully:', data);
+                            populateTable(data);
+                        })
+                        .catch(error => {
+                            console.error('Error fetching table data:', error);
+
+                            // แสดงข้อความแจ้งเตือนในตาราง
+                            const tableBody = document.getElementById('sheet-data');
+                            if (tableBody) {
+                                const errorRow = document.createElement('tr');
+                                const errorCell = document.createElement('td');
+                                errorCell.colSpan = 14; // จำนวน column ทั้งหมดในตาราง
+                                errorCell.style.textAlign = 'center';
+                                errorCell.style.color = 'red';
+                                errorCell.style.padding = '20px';
+                                errorCell.textContent = 'ไม่สามารถดึงข้อมูลได้ กรุณาลองใหม่อีกครั้ง';
+                                errorRow.appendChild(errorCell);
+                                tableBody.appendChild(errorRow);
+                            }
+                        });
+                });
+
+                // เพิ่มโค้ดนี้เพื่อทำให้แผนภูมิวงกลมทั้งหมดมีขนาดเท่ากัน
+                document.addEventListener('DOMContentLoaded', function () {
+                    // กำหนดตัวเลือกมาตรฐานสำหรับแผนภูมิวงกลม
+                    window.pieChartOptions = {
+                        responsive: false,  // ปิดการตอบสนอง เพื่อบังคับขนาดเอง
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false  // ซ่อนตำนานเริ่มต้น
+                            },
+                            tooltip: {
+                                backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                                titleColor: '#333',
+                                bodyColor: '#666',
+                                cornerRadius: 8,
+                                padding: 10
+                            }
+                        }
+                    };
+
+
+
+
+                });
+
+
+            </script>
+            <script>
+                // ฟังก์ชันเพื่อปรับขนาด Charts (คงไว้จากโค้ดเดิม)
+                window.addEventListener('resize', function () {
+                    // This will trigger Chart.js to resize charts when window size changes
+                    if (window.Chart && window.Chart.instances) {
+                        Object.values(window.Chart.instances).forEach(chart => {
+                            if (chart.resize) {
+                                chart.resize();
+                            }
+                        });
+                    }
+                });
+
+                // ตัวเลือกมาตรฐานสำหรับ pie charts
+                window.pieChartOptions = {
+                    responsive: false,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    size: 12
+                                },
+                                padding: 10,
+                                usePointStyle: true,
+                                boxWidth: 8
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                            titleColor: '#333',
+                            bodyColor: '#666',
+                            cornerRadius: 8,
+                            padding: 10,
+                            titleFont: {
+                                size: 14,
+                                weight: 'bold'
+                            },
+                            bodyFont: {
+                                size: 13
+                            },
+                            displayColors: true
+                        }
+                    },
+                    elements: {
+                        arc: {
+                            borderWidth: 1,
+                            borderColor: '#fff'
+                        }
+                    },
+                    animation: {
+                        duration: 1000,
+                        easing: 'easeOutQuart'
+                    }
+                };
+
+                // ฟังก์ชันเพื่อสร้างสีที่เข้ากัน
+                function generateColorPalette(count) {
+                    const baseColors = [
+                        'rgba(75, 192, 192, 0.7)',
+                        'rgba(54, 162, 235, 0.7)',
+                        'rgba(153, 102, 255, 0.7)',
+                        'rgba(255, 159, 64, 0.7)',
+                        'rgba(255, 99, 132, 0.7)',
+                        'rgba(255, 206, 86, 0.7)',
+                        'rgba(102, 187, 106, 0.7)',
+                        'rgba(121, 134, 203, 0.7)',
+                        'rgba(255, 138, 101, 0.7)',
+                        'rgba(149, 117, 205, 0.7)'
+                    ];
+
+                    const palette = [];
+                    for (let i = 0; i < count; i++) {
+                        if (i < baseColors.length) {
+                            palette.push(baseColors[i]);
+                        } else {
+                            // สร้างสีเพิ่มเติมถ้าจำนวนข้อมูลมากกว่าสีพื้นฐาน
+                            const r = Math.floor(Math.random() * 200) + 55;
+                            const g = Math.floor(Math.random() * 200) + 55;
+                            const b = Math.floor(Math.random() * 200) + 55;
+                            palette.push(`rgba(${r}, ${g}, ${b}, 0.7)`);
+                        }
+                    }
+                    return palette;
+                }
+
+                // ดึงข้อมูลจาก API และสร้าง Charts
+                document.addEventListener('DOMContentLoaded', function () {
+                    // ดึงข้อมูลจาก Google Sheets ผ่าน API
+                    fetch('/adminHome/data')
+                        .then(response => {
+                            if (!response.ok) {
+                                throw new Error(`Network response was not ok: ${response.status}`);
+                            }
+                            return response.json();
+                        })
+                        .then(data => {
+                            // แสดง debug ข้อมูลที่ได้จาก API
+                            console.log("Data from API:", data);
+
+                            if (!data || !data.values || data.values.length < 2) {
+                                console.error("Data is empty or missing values");
+                                return;
+                            }
+
+                            // ดึง headers (แถวแรก)
+                            const headers = data.values[0];
+                            console.log("Headers:", headers);
+
+                            // ดึงข้อมูลทั้งหมด (ยกเว้นแถวแรกที่เป็น headers)
+                            const responses = data.values.slice(1);
+                            console.log("Total responses:", responses.length);
+
+                            // หาตำแหน่ง column ตามหัวข้อ
+                            const columns = {
+                                gender: headers.findIndex(h => h.includes('เพศ')),
+                                age: headers.findIndex(h => h.includes('อายุ')),
+                                education: headers.findIndex(h => h.includes('การศึกษา')),
+                                occupation: headers.findIndex(h => h.includes('อาชีพ')),
+                                address: headers.findIndex(h => h.includes('ที่อยู่')),
+                                visits: headers.findIndex(h => h.includes('จำนวนครั้งที่เคยมารับบริการ')),
+                                waitingTime: headers.findIndex(h => h.includes('ระยะเวลาการรอรับบริการ')),
+                                patientRights: headers.findIndex(h => h.includes('สิทธิผู้ป่วย')),
+                                clinic: headers.findIndex(h => h.includes('ทำการรักษาจากคลินิกใด')),
+                                infoSource: headers.findIndex(h => h.includes('ทราบข้อมูลการให้บริการ')),
+                                otherServices: headers.findIndex(h => h.includes('รับบริการทันตกรรม'))
+                            };
+
+                            // แสดงตำแหน่งคอลัมน์ที่หาเจอ
+                            console.log("Column indexes:", columns);
+
+                            // เก็บข้อมูลสำหรับแต่ละหมวดหมู่
+                            const data_counts = {};
+
+                            // Loop through all columns we want to visualize
+                            Object.keys(columns).forEach(key => {
+                                const col_index = columns[key];
+                                if (col_index === -1) {
+                                    console.log(`Column for ${key} not found`);
+                                    return;
+                                }
+
+                                // นับจำนวนแต่ละคำตอบ
+                                data_counts[key] = {};
+                                responses.forEach(row => {
+                                    const value = row[col_index] || 'ไม่ระบุ';
+                                    data_counts[key][value] = (data_counts[key][value] || 0) + 1;
+                                });
+
+                                console.log(`Data for ${key}:`, data_counts[key]);
+                            });
+
+                            // อัพเดตจำนวนการตอบกลับทั้งหมด
+                            const totalResponses = responses.length;
+                            document.querySelectorAll('.ptotal span').forEach(span => {
+                                span.textContent = totalResponses;
+                            });
+
+                            // สร้างฟังก์ชันสำหรับแปลงข้อมูลเป็นรูปแบบสำหรับ Chart.js
+                            function prepareChartData(data) {
+                                const labels = Object.keys(data);
+                                const values = Object.values(data);
+                                const colors = generateColorPalette(labels.length);
+
+                                return {
+                                    labels: labels,
+                                    datasets: [{
+                                        data: values,
+                                        backgroundColor: colors,
+                                        borderColor: '#fff',
+                                        borderWidth: 1,
+                                        hoverOffset: 15
+                                    }]
+                                };
+                            }
+
+                            // ฟังก์ชันสำหรับสร้าง legend items แยกอยู่ด้านขวาของ pie chart
+                            function createCustomLegend(chartId, data) {
+                                // ค้นหา div สำหรับ legend
+                                const chartContainer = document.querySelector(`#${chartId}`).closest('.divpieChart');
+
+                                // สร้างหรือค้นหา div สำหรับรวม chart และ legend ในแนวนอน
+                                let chartRow = chartContainer.querySelector('.chart-row');
+                                if (!chartRow) {
+                                    chartRow = document.createElement('div');
+                                    chartRow.className = 'chart-row';
+
+                                    // ย้าย chart container เข้าไปใน row
+                                    const originalChartContainer = chartContainer.querySelector('.chart-container');
+                                    chartContainer.insertBefore(chartRow, originalChartContainer);
+                                    chartRow.appendChild(originalChartContainer);
+
+                                    // สร้าง legend container
+                                    const legendContainer = document.createElement('div');
+                                    legendContainer.className = 'chart-legend';
+                                    chartRow.appendChild(legendContainer);
+                                }
+
+                                // ค้นหา legend container
+                                let legendContainer = chartContainer.querySelector('.chart-legend');
+
+                                // ลบ legend เก่าออกก่อนสร้างใหม่
+                                legendContainer.innerHTML = '';
+
+                                // สร้าง legend items
+                                data.labels.forEach((label, index) => {
+                                    const item = document.createElement('div');
+                                    item.className = 'legend-item';
+
+                                    // สร้างส่วนสีเป็นวงกลม
+                                    const colorBox = document.createElement('span');
+                                    colorBox.className = 'legend-color';
+                                    colorBox.style.backgroundColor = data.datasets[0].backgroundColor[index];
+
+                                    // สร้างข้อความ label และ value
+                                    const labelText = document.createElement('span');
+                                    labelText.className = 'legend-label';
+                                    labelText.textContent = label;
+
+                                    const valueText = document.createElement('span');
+                                    valueText.className = 'legend-value';
+                                    valueText.textContent = `: ${data.datasets[0].data[index]} คน`;
+
+                                    // เพิ่มทั้งหมดเข้าไปใน item
+                                    item.appendChild(colorBox);
+                                    item.appendChild(labelText);
+
+                                    legendContainer.appendChild(item);
+
+                                    // เพิ่ม event listener สำหรับการคลิกที่ legend
+                                    item.addEventListener('click', function () {
+                                        const chartInstance = Chart.getChart(chartId);
+                                        const meta = chartInstance.getDatasetMeta(0);
+                                        const isHidden = meta.data[index].hidden || false;
+                                        meta.data[index].hidden = !isHidden;
+                                        this.classList.toggle('active', !isHidden);
+                                        chartInstance.update();
+                                    });
+                                });
+                            }
+
+                            // แก้ไขฟังก์ชัน setEqualPieChartSizes เพื่อจัดการขนาดของ chart และ legend
+function setEqualPieChartSizes() {
+    // ดึงทุกคอนเทนเนอร์ของแผนภูมิ
+    const chartContainers = document.querySelectorAll('.chart-container');
+
+    // ใช้กับทุกคอนเทนเนอร์
+    chartContainers.forEach(container => {
+        // ฟังก์ชันปรับขนาดแผนภูมิตามขนาดหน้าจอ
+        function responsivePieCharts() {
+            // รับขนาดหน้าจอปัจจุบัน
+            const windowWidth = window.innerWidth;
+            
+            // ขนาดที่จะกำหนดสำหรับแต่ละขนาดหน้าจอ (ลดขนาดลงจากเดิม)
+            let chartSize;
+            
+            // กำหนดขนาดตามความกว้างของหน้าจอ
+            if (windowWidth >= 1200) {
+                chartSize = { width: 580, height: 180 };
+            } else if (windowWidth >= 992) {
+                chartSize = { width: 140, height: 140 };
+            } else if (windowWidth >= 768) {
+                chartSize = { width: 130, height: 130 };
+            } else if (windowWidth >= 576) {
+                chartSize = { width: 220, height: 220 };
+            } else {
+                chartSize = { width: 100, height: 100 };
+            }
+            
+            // ปรับขนาดแต่ละ chart
+            const canvas = container.querySelector('canvas');
+            if (canvas) {
+                // กำหนด CSS style เพื่อให้แสดงผลเป็นวงกลมที่สมบูรณ์
+                canvas.style.width = `${chartSize.width}px`;
+                canvas.style.height = `${chartSize.height}px`;
+                
+                // กำหนด canvas dimensions ให้เท่ากันทั้งความกว้างและความสูง
+                canvas.width = chartSize.width;
+                canvas.height = chartSize.height;
+                
+                // หาก chart ถูกสร้างแล้ว ให้ resize
+                const chartInstance = Chart.getChart(canvas);
+                if (chartInstance) {
+                    // กำหนด options เพื่อให้แน่ใจว่าเป็นวงกลมที่สมบูรณ์
+                    chartInstance.options.aspectRatio = 1;
+                    chartInstance.options.maintainAspectRatio = true;
+                    
+                    // บังคับให้ chart มีการ resize ด้วยขนาดที่กำหนดไว้
+                    chartInstance.resize(chartSize.width, chartSize.height);
+                    chartInstance.update();
+                }
+            }
+            
+            // ปรับขนาด legend ตามความจำเป็น
+            const legendContainers = document.querySelectorAll('.chart-legend');
+            legendContainers.forEach(legend => {
+                if (windowWidth < 768) {
+                    legend.classList.add('small-screen');
+                } else {
+                    legend.classList.remove('small-screen');
+                }
+            });
+        }
+
+        // เรียกใช้ฟังก์ชัน responsivePieCharts เมื่อโหลดหน้าและเมื่อปรับขนาดหน้าจอ
+        setTimeout(responsivePieCharts, 500);
+        
+        window.addEventListener('resize', function() {
+            responsivePieCharts();
+        });
+    });
+}
+
+// คงไว้เพื่อเรียกใช้ฟังก์ชัน
+document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(setEqualPieChartSizes, 500);
+});
+
+                            // รอให้ Charts สร้างเสร็จจึงปรับขนาด
+                            setTimeout(setEqualPieChartSizes, 500);
+
+                            // ปรับแต่ง options ของ pie chart ใหม่
+                            window.pieChartOptions = {
+                                responsive: false,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: {
+                                        display: false // ไม่แสดง legend ในตัว chart
+                                    },
+                                    tooltip: {
+                                        backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                                        titleColor: '#333',
+                                        bodyColor: '#666',
+                                        cornerRadius: 8,
+                                        padding: 10,
+                                        titleFont: {
+                                            size: 14,
+                                            weight: 'bold'
+                                        },
+                                        bodyFont: {
+                                            size: 13
+                                        },
+                                        displayColors: true
+                                    }
+                                },
+                                elements: {
+                                    arc: {
+                                        borderWidth: 1,
+                                        borderColor: '#fff'
+                                    }
+                                },
+                                animation: {
+                                    duration: 1000,
+                                    easing: 'easeOutQuart',
+                                    onComplete: function (animation) {
+                                        // สร้าง custom legend หลังจากสร้าง chart เสร็จ
+                                        const chartId = animation.chart.canvas.id;
+                                        createCustomLegend(chartId, animation.chart.data);
+                                    }
+                                }
+                            };
+
+                            // สร้าง charts
+                            try {
+                                // 1. เพศ
+                                if (document.getElementById('pieChart')) {
+                                    const genderChartData = prepareChartData(data_counts.gender);
+                                    const genderCtx = document.getElementById('pieChart').getContext('2d');
+                                    new Chart(genderCtx, {
+                                        type: 'pie',
+                                        data: genderChartData,
+                                        options: window.pieChartOptions
+                                    });
+                                }
+
+                                // 2. อายุ
+                                if (document.getElementById('pieChartAge')) {
+                                    const ageChartData = prepareChartData(data_counts.age);
+                                    const ageCtx = document.getElementById('pieChartAge').getContext('2d');
+                                    new Chart(ageCtx, {
+                                        type: 'pie',
+                                        data: ageChartData,
+                                        options: window.pieChartOptions
+                                    });
+                                }
+
+                                // 3. การศึกษา
+                                if (document.getElementById('pieChartEducation')) {
+                                    const educationChartData = prepareChartData(data_counts.education);
+                                    const educationCtx = document.getElementById('pieChartEducation').getContext('2d');
+                                    new Chart(educationCtx, {
+                                        type: 'pie',
+                                        data: educationChartData,
+                                        options: window.pieChartOptions
+                                    });
+                                }
+
+                                // 4. อาชีพ
+                                if (document.getElementById('pieChartOccupation')) {
+                                    const occupationChartData = prepareChartData(data_counts.occupation);
+                                    const occupationCtx = document.getElementById('pieChartOccupation').getContext('2d');
+                                    new Chart(occupationCtx, {
+                                        type: 'pie',
+                                        data: occupationChartData,
+                                        options: window.pieChartOptions
+                                    });
+                                }
+
+                                // 5. ที่อยู่
+                                if (document.getElementById('pieChartAddress')) {
+                                    const addressChartData = prepareChartData(data_counts.address);
+                                    const addressCtx = document.getElementById('pieChartAddress').getContext('2d');
+                                    new Chart(addressCtx, {
+                                        type: 'pie',
+                                        data: addressChartData,
+                                        options: window.pieChartOptions
+                                    });
+                                }
+
+                                // 6. จำนวนครั้งที่เคยมารับบริการ
+                                if (document.getElementById('pieChartVisits')) {
+                                    const visitsChartData = prepareChartData(data_counts.visits);
+                                    const visitsCtx = document.getElementById('pieChartVisits').getContext('2d');
+                                    new Chart(visitsCtx, {
+                                        type: 'pie',
+                                        data: visitsChartData,
+                                        options: window.pieChartOptions
+                                    });
+                                }
+
+                                // 7. ระยะเวลาการรอรับบริการ
+                                if (document.getElementById('pieChartWaitingTime')) {
+                                    const waitingTimeChartData = prepareChartData(data_counts.waitingTime);
+                                    const waitingTimeCtx = document.getElementById('pieChartWaitingTime').getContext('2d');
+                                    new Chart(waitingTimeCtx, {
+                                        type: 'pie',
+                                        data: waitingTimeChartData,
+                                        options: window.pieChartOptions
+                                    });
+                                }
+
+                                // 8. สิทธิผู้ป่วย
+                                if (document.getElementById('pieChartPatientRights')) {
+                                    const patientRightsChartData = prepareChartData(data_counts.patientRights);
+                                    const patientRightsCtx = document.getElementById('pieChartPatientRights').getContext('2d');
+                                    new Chart(patientRightsCtx, {
+                                        type: 'pie',
+                                        data: patientRightsChartData,
+                                        options: window.pieChartOptions
+                                    });
+                                }
+
+                                // 9. คลินิกรักษา
+                                if (document.getElementById('pieChartClinics')) {
+                                    const clinicChartData = prepareChartData(data_counts.clinic);
+                                    const clinicCtx = document.getElementById('pieChartClinics').getContext('2d');
+                                    new Chart(clinicCtx, {
+                                        type: 'pie',
+                                        data: clinicChartData,
+                                        options: window.pieChartOptions
+                                    });
+                                }
+
+                                // 10. แหล่งข้อมูล
+                                if (document.getElementById('pieChartPatientRights2')) {
+                                    const infoSourceChartData = prepareChartData(data_counts.infoSource);
+                                    const infoSourceCtx = document.getElementById('pieChartPatientRights2').getContext('2d');
+                                    new Chart(infoSourceCtx, {
+                                        type: 'pie',
+                                        data: infoSourceChartData,
+                                        options: window.pieChartOptions
+                                    });
+                                }
+
+                                // 11. บริการนอกโรงพยาบาล
+                                if (document.getElementById('pieChartClinics2')) {
+                                    const otherServicesChartData = prepareChartData(data_counts.otherServices);
+                                    const otherServicesCtx = document.getElementById('pieChartClinics2').getContext('2d');
+                                    new Chart(otherServicesCtx, {
+                                        type: 'pie',
+                                        data: otherServicesChartData,
+                                        options: window.pieChartOptions
+                                    });
+                                }
+
+
+                            } catch (error) {
+                                console.error('Error creating charts:', error);
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error fetching data from API:', error);
+
+                            // แสดงข้อความแจ้งเตือนแก่ผู้ใช้
+                            const errorMessage = document.createElement('div');
+                            errorMessage.style.color = 'red';
+                            errorMessage.style.padding = '20px';
+                            errorMessage.style.textAlign = 'center';
+                            errorMessage.style.backgroundColor = '#ffebee';
+                            errorMessage.style.borderRadius = '5px';
+                            errorMessage.style.margin = '20px auto';
+                            errorMessage.style.maxWidth = '100%';
+                            errorMessage.style.border = '1px solid #f44336';
+                            errorMessage.innerHTML = `
+                <h4>เกิดข้อผิดพลาดในการดึงข้อมูล</h4>
+                <p>ไม่สามารถโหลดข้อมูลแบบสอบถามได้ กรุณาลองใหม่อีกครั้ง</p>
+                <p><small>ข้อผิดพลาด: ${error.message}</small></p>
+            `;
+
+                            document.querySelector('.classrow').prepend(errorMessage);
+                        });
+                });
+            </script>
+</body>
+
+</html>
+</body>
+
+</html>

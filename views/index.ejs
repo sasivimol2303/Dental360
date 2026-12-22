@@ -1,0 +1,101 @@
+<!-- หน้าแสดงชื่อ เข้าสู่ระบบ และ logout ได้ -->
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dental360</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel='stylesheet' href='/stylesheets/index.css' />
+</head>
+
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="#">Dental<span>360</span></a>
+            </div>
+            <nav>
+                <div class="menu-toggle">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+                <ul class="nav-menu">
+                    <!-- Conditional rendering for links -->
+                    <% if (!user) { %>
+                        <li><a href="/login" class="login-btn">เข้าสู่ระบบ</a></li>
+                        <li><a href="/register" class="register-btn">ลงทะเบียน</a></li>
+                    <% } else { %>
+                        <li><span class="welcome-msg">สวัสดี, <%= user.name %></span></li>
+                        <li><a href="/logout" class="logout-btn">ออกจากระบบ</a></li>
+                    <% } %>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>เส้นทางสู่แผนที่ 360 องศา</h1>
+                <p>แผนที่ออนไลน์ในมุมมองแบบ 360 องศา นำคุณไปยังจุดหมายปลายทางได้อย่างง่ายดาย ค้นหาห้องตรวจและสถานที่สำคัญได้อย่างสะดวกสบาย</p>
+                <div class="cta-buttons">
+                    <a href="/map1" class="primary-btn">เริ่มใช้งานตอนนี้</a>
+                    <a href="#features" class="secondary-btn">เรียนรู้เพิ่มเติม</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="/images/imagesNav12.png" alt="Dental 360 Navigation Preview">
+            </div>
+        </section>
+
+        <section id="features" class="features">
+            <div class="section-header">
+                <h2>คุณสมบัติเด่น</h2>
+                <p>สัมผัสประสบการณ์การนำทางที่เหนือกว่า</p>
+            </div>
+            <div class="feature-cards">
+                <div class="feature-card">
+                    <div class="icon"><i class="fas fa-map-marked-alt"></i></div>
+                    <h3>แผนที่ 360 องศา</h3>
+                    <p>สำรวจสถานที่ได้ครบทุกมุมมอง เสมือนอยู่ในสถานที่จริง</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon"><i class="fas fa-route"></i></div>
+                    <h3>นำทางแบบเรียลไทม์</h3>
+                    <p>ติดตามเส้นทางแบบเรียลไทม์ ไม่มีวันหลงทาง</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon"><i class="fas fa-search-location"></i></div>
+                    <h3>ค้นหาจุดสำคัญ</h3>
+                    <p>ค้นหาห้องตรวจและจุดบริการสำคัญได้อย่างรวดเร็ว</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const menuToggle = document.querySelector(".menu-toggle");
+            const navMenu = document.querySelector(".nav-menu");
+            
+            menuToggle.addEventListener("click", function () {
+                navMenu.classList.toggle("active");
+                menuToggle.classList.toggle("active");
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+        
+
+
+
+ 

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="th" data-lang="th">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ศูนย์ช่วยเหลือ - Dental360</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/translations.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;500&display=swap" rel="stylesheet">
+</head>
+
+
+<body class="bg-gray-50 font-[Prompt]">
+    <%- include('partials/nav.ejs') %>
+
+
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">ศูนย์ช่วยเหลือ</h1>
+            <p class="text-gray-600">เราพร้อมให้ความช่วยเหลือและตอบคำถามของคุณ</p>
+        </div>
+
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <div class="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-xl transition">
+                <div class="bg-red-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">แจ้งเรื่องร้องเรียน</h3>
+                <p class="text-gray-600 mb-4">พบปัญหาหรือต้องการร้องเรียน สามารถแจ้งได้ที่นี่</p>
+                <a href="/report" class="no-underline bg-red-600 text-white px-6 py-2 rounded-full hover:bg-red-700 transition inline-block">แจ้งเรื่อง</a>
+            </div>
+           
+            <div class="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-xl transition">
+                <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">คำถามที่พบบ่อย</h3>
+                <p class="text-gray-600 mb-4">รวบรวมคำถามและคำตอบที่ผู้ใช้งานสอบถามบ่อย</p>
+                <a href="/questionUser" class="no-underline bg-purple-600 text-white px-6 py-2 rounded-full hover:bg-purple-700 transition inline-block">ดูคำถาม</a>
+            </div>
+
+
+            <div class="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-xl transition">
+                <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">คู่มือการใช้งาน</h3>
+                <p class="text-gray-600 mb-4">แนะนำวิธีการใช้งานระบบอย่างละเอียด</p>
+                <a href="images/การใช้งานระบบ.pdf" target="_blank" class="no-underline bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition inline-block">อ่านคู่มือ</a>
+            </div>
+        </div>
+
+
+        <div class="text-center mt-12">
+            <div class="flex flex-col items-center justify-center">
+                <img src="images/qrcode.png" alt="QR Code" class="w-40 h-40 mb-4">
+                <p class="text-gray-600 text-lg max-w-lg text-center">สามารถทำแบบสอบถามเพื่อประเมินความพึงพอใจการเข้ารับบริการโรงพยาบาลทันตกรรม</p>
+            </div>
+        </div>
+
+
+        <div class="mt-12">
+            <iframe class="w-full h-96 rounded-lg shadow-lg" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3826.1746224240837!2d102.82411167110328!3d16.466693293938615!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31228b82ff934221%3A0xdca42455ff06bc75!2z4LiE4LiT4Liw4LiX4Lix4LiZ4LiV4LmB4Lie4LiX4LiX4Lii4Lio4Liy4Liq4LiV4Lij4LmMIOC4oeC4q-C4suC4p-C4tOC4l-C4ouC4suC4peC4seC4ouC4guC4reC4meC5geC4geC5iOC4mQ!5e0!3m2!1sth!2sth!4v1736317405753!5m2!1sth!2sth" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </div>
+
+
+    <%- include('partials/footer.ejs') %>
+</body>
+</html>

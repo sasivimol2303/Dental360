@@ -1,0 +1,135 @@
+body {
+    color: black;
+    font-family: 'Prompt', sans-serif;
+}
+
+
+.Allteb {
+    clear: both;
+    margin: 50px auto;
+    max-width: 900px;
+    font-size: 16px; /* ขนาดตัวหนังสือเริ่มต้น */
+}
+
+
+.Allteb .accordion-button {
+    font-size: 18px; /* ปรับขนาดตัวหนังสือให้ใหญ่ขึ้น */
+}
+
+
+.head p {
+    font-size: 45px;
+    font-weight: bold;
+    text-align: center;
+    margin: 50px;
+}
+
+
+.Allteb .accordion {
+    --bs-accordion-btn-bg: #e8e8e8;
+    --bs-accordion-active-bg: #464646;
+    --bs-accordion-active-color: white;
+    --bs-accordion-bg: #e2e2e2;
+    --bs-accordion-color: black;
+    --bs-accordion-btn-focus-box-shadow: none;
+}
+
+
+.Allteb .accordion-button:not(.collapsed) {
+    box-shadow: none;
+}
+
+
+.breadcrumb {
+    margin: 30px auto;
+    text-align: center;
+}
+
+
+.breadcrumb-item a {
+    text-decoration: none;
+}
+
+
+.breadcrumb-item a:hover {
+    color: black;
+}
+
+
+/* Responsive Design */
+
+
+/* หน้าจอขนาดกลาง (Tablet) */
+@media (max-width: 1024px) {
+    .Allteb {
+        max-width: 80%;
+        margin: 40px auto;
+    }
+
+
+    .head p {
+        font-size: 38px;
+        margin: 30px;
+    }
+
+
+    .breadcrumb {
+        font-size: 14px;
+    }
+
+
+    .Allteb .accordion-button {
+        font-size: 16px;
+    }
+}
+
+
+/* หน้าจอขนาดเล็ก (มือถือแนวนอน) */
+@media (max-width: 768px) {
+    .Allteb {
+        max-width: 90%;
+        margin: 30px auto;
+    }
+
+
+    .head p {
+        font-size: 32px;
+        margin: 20px;
+    }
+
+
+    .breadcrumb {
+        font-size: 13px;
+    }
+
+
+    .Allteb .accordion-button {
+        font-size: 15px;
+    }
+}
+
+
+/* หน้าจอขนาดเล็กมาก (มือถือแนวตั้ง) */
+@media (max-width: 480px) {
+    .Allteb {
+        max-width: 95%;
+        margin: 20px auto;
+    }
+
+
+    .head p {
+        font-size: 28px;
+        margin: 15px;
+    }
+
+
+    .breadcrumb {
+        font-size: 12px;
+    }
+
+
+    .Allteb .accordion-button {
+        font-size: 14px;
+    }
+}
+

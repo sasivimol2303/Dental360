@@ -1,0 +1,1012 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+:root {
+  --primary-color: #4a6cf7;
+  --primary-dark: #3150e2;
+  --secondary-color: #8e9aff;
+  --danger-color: #ff3a5e;
+  --success-color: #13ce66;
+  --warning-color: #ffbe0b;
+  --neutral-100: #ffffff;
+  --neutral-200: #f8f9fa;
+  --neutral-300: #e9ecef;
+  --neutral-400: #dee2e6;
+  --neutral-500: #adb5bd;
+  --neutral-600: #6c757d;
+  --neutral-700: #495057;
+  --neutral-800: #343a40;
+  --neutral-900: #212529;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+  max-width: 100%;
+  min-height: 100vh;
+  padding: 0;
+  margin-bottom: 40px;
+}
+
+/* Header & Search Styles */
+.content-header {
+    display: flex;
+    justify-content: flex-end; /* Aligns items to the right */
+    align-items: center;
+    margin-bottom: 2rem;
+    width: 100%;
+}
+
+.header-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+/* Ensure search form stays on the right */
+.search-form {
+    margin-left: auto;
+}
+
+.header-left {
+  flex: 1;
+  min-width: 300px;
+  text-align: center;
+  margin-top: 40px;
+
+}
+
+.page-title {
+  font-size: 28px; /* Adjusted to match title in homeAdmin.css */
+  color: black;
+  margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+  font-size: 16px; /* Adjusted to match p1 in homeAdmin.css */
+  color: var(--neutral-600);
+  margin-top: 0;
+}
+
+.header-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.search-container {
+  position: relative;
+  width: 300px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--neutral-300);
+  background-color: var(--neutral-100);
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.15);
+}
+
+.search-button {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--neutral-600);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.add-button {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 14px; /* Adjusted to match homeAdmin */
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-button:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.add-button i {
+  margin-right: 0.5rem;
+}
+
+/* Advice Grid Styles */
+.advice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.advice-card {
+  background-color: var(--neutral-100);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card-image {
+  width: 100%;
+  height: 180px;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--neutral-300);
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.card-image:hover img {
+  transform: scale(1.05);
+}
+
+/* Add clickable overlay to image */
+.card-image-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  cursor: pointer;
+}
+
+/* Update card actions to include the detail button */
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* Edit, detail and delete buttons base styles */
+.edit-btn, .delete-btn, .detail-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.edit-btn {
+  background-color: var(--neutral-200);
+  color: var(--primary-color);
+}
+
+.edit-btn:hover {
+  background-color: var(--primary-color);
+  color: white;
+  box-shadow: 0 3px 8px rgba(74, 108, 247, 0.3);
+  transform: translateY(-2px);
+}
+
+.detail-btn {
+  background-color: var(--neutral-200);
+  color: var(--success-color);
+}
+
+.detail-btn:hover {
+  background-color: var(--success-color);
+  color: white;
+  box-shadow: 0 3px 8px rgba(19, 206, 102, 0.3);
+  transform: translateY(-2px);
+}
+
+.delete-btn {
+  background-color: var(--neutral-200);
+  color: var(--danger-color);
+}
+
+.delete-btn:hover {
+  background-color: var(--danger-color);
+  color: white;
+  box-shadow: 0 3px 8px rgba(255, 58, 94, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Enhanced tooltip styles for all buttons */
+.edit-btn::after, .delete-btn::after, .detail-btn::after {
+  content: attr(title);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  padding: 6px 10px;
+  background: var(--neutral-800);
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+  z-index: 100;
+}
+
+.edit-btn::before, .delete-btn::before, .detail-btn::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% - 5px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  border-width: 5px;
+  border-style: solid;
+  border-color: var(--neutral-800) transparent transparent transparent;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  pointer-events: none;
+  z-index: 100;
+}
+
+.edit-btn:hover::after, .edit-btn:hover::before,
+.delete-btn:hover::after, .delete-btn:hover::before,
+.detail-btn:hover::after, .detail-btn:hover::before {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Custom color for each tooltip */
+.edit-btn::after {
+  background: var(--primary-color);
+}
+
+.edit-btn::before {
+  border-color: var(--primary-color) transparent transparent transparent;
+}
+
+.detail-btn::after {
+  background: var(--success-color);
+}
+
+.detail-btn::before {
+  border-color: var(--success-color) transparent transparent transparent;
+}
+
+.delete-btn::after {
+  background: var(--danger-color);
+}
+
+.delete-btn::before {
+  border-color: var(--danger-color) transparent transparent transparent;
+}
+
+.no-image {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--neutral-500);
+}
+
+.no-image i {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.card-content {
+  padding: 1.25rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.place-name {
+  font-size: 18px; /* Adjusted to match card-title in homeAdmin.css */
+  margin: 0 0 0.75rem 0;
+  color: var(--neutral-900);
+  line-height: 1.3;
+}
+
+.description {
+  font-size: 14px; /* Adjusted to match the links in cards */
+  color: var(--neutral-700);
+  margin: 0 0 1.5rem 0;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  flex-grow: 1;
+}
+
+/* Edit and delete buttons base styles */
+.edit-btn, .delete-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.edit-btn {
+  background-color: var(--neutral-200);
+  color: var(--primary-color);
+}
+
+.edit-btn:hover {
+  background-color: var(--primary-color);
+  color: white;
+  box-shadow: 0 3px 8px rgba(74, 108, 247, 0.3);
+  transform: translateY(-2px);
+}
+
+.delete-btn {
+  background-color: var(--neutral-200);
+  color: var(--danger-color);
+}
+
+.delete-btn:hover {
+  background-color: var(--danger-color);
+  color: white;
+  box-shadow: 0 3px 8px rgba(255, 58, 94, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Enhanced tooltip styles */
+.edit-btn::after, .delete-btn::after {
+  content: attr(title);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  padding: 6px 10px;
+  background: var(--neutral-800);
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+  z-index: 100;
+}
+
+.edit-btn::before, .delete-btn::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% - 5px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  border-width: 5px;
+  border-style: solid;
+  border-color: var(--neutral-800) transparent transparent transparent;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  pointer-events: none;
+  z-index: 100;
+}
+
+.edit-btn:hover::after, .edit-btn:hover::before,
+.delete-btn:hover::after, .delete-btn:hover::before {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Custom color for each tooltip */
+.edit-btn::after {
+  background: var(--primary-color);
+}
+
+.edit-btn::before {
+  border-color: var(--primary-color) transparent transparent transparent;
+}
+
+.delete-btn::after {
+  background: var(--danger-color);
+}
+
+.delete-btn::before {
+  border-color: var(--danger-color) transparent transparent transparent;
+}
+
+/* Animation when buttons are clicked */
+.edit-btn:active, .delete-btn:active {
+  transform: scale(0.95);
+}
+
+/* Custom color for each tooltip */
+.edit-btn::after {
+  background: var(--primary-color);
+}
+
+.edit-btn::before {
+  border-color: var(--primary-color) transparent transparent transparent;
+}
+
+.delete-btn::after {
+  background: var(--danger-color);
+}
+
+.delete-btn::before {
+  border-color: var(--danger-color) transparent transparent transparent;
+}
+
+/* Empty State */
+.no-data {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 4rem 2rem;
+  background-color: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.no-data i {
+  font-size: 3.5rem;
+  color: var(--neutral-400);
+  margin-bottom: 1rem;
+}
+
+.no-data h2 {
+  font-size: 22px; /* Adjusted to match Title2 in homeAdmin.css */
+  margin: 0 0 0.5rem 0;
+  color: var(--neutral-800);
+}
+
+.no-data p {
+  font-size: 16px; /* Adjusted to match p class in homeAdmin.css */
+  color: var(--neutral-600);
+  margin-bottom: 1.5rem;
+}
+
+.add-button-empty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center; /* Center items horizontally */
+  padding: 0rem 1rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-button-empty:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.add-button-empty i {
+  font-size: 1rem;
+  margin-right: 0.7rem;
+  color: white;
+  /* Remove margin-top to prevent vertical offset */
+  display: flex; /* Ensure icon is properly aligned */
+  align-items: center;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.add-button-empty span {
+  /* Add this to ensure text is vertically centered */
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  backdrop-filter: blur(2px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-container {
+    border-radius: 12px; /* เพิ่มมุมโค้ง */
+    background-color: white;
+    box-shadow: var(--shadow-lg);
+    padding: 20px;
+    max-width: 500px;
+    width: 90%;
+    margin: auto;
+  }
+
+.modal-content {
+  background-color: white;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12), 
+             0 5px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(30px) rotateX(3deg);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 8px;
+}
+
+.modal-overlay.active .modal-content {
+  transform: translateY(0) rotateX(0);
+  opacity: 1;
+}
+
+/* Modal Header Styles - Centered Title */
+.modal-header {
+    position: relative;
+    display: flex;
+    justify-content: center; /* Centers horizontally */
+    align-items: center; /* Centers vertically */
+    padding: 1.5rem 1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    text-align: center;
+    background-color: white;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    min-height: 50px; /* Fixed height ensures vertical centering */
+}
+
+.modal-header .confirm {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+    position: absolute; /* Absolute positioning for perfect centering */
+    left: 50%;
+    transform: translateX(-50%); /* This ensures perfect centering regardless of width */
+}
+
+.modal-header .close-modal {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: transparent;
+    border: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 1; /* Ensures button appears above other elements */
+}
+
+.modal-header .close-modal:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.modal-header .close-modal i {
+    font-size: 1.2rem;
+    color: #666;
+}
+
+.modal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  margin-right: 1.25rem;
+}
+
+.warning-icon {
+  background-color: rgba(255, 58, 94, 0.1);
+  color: var(--danger-color);
+}
+
+.modal-icon i {
+  font-size: 1.25rem;
+}
+
+
+
+.close-modal:hover {
+  background-color: var(--neutral-200);
+  color: var(--neutral-900);
+}
+
+.modal-body {
+  padding: 2rem;
+  background-color: white;
+}
+
+.modal-message {
+  margin: 0 0 15px 25px;
+  font-size: 16px;
+  color: var(--neutral-800);
+  font-weight: 500;
+}
+
+.caution-box {
+  background-color: var(--neutral-100);
+  border-left: 3px solid var(--danger-color);
+  padding: 1.25rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin: 0.5rem 0;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
+}
+
+.caution-box i {
+  color: var(--danger-color);
+  font-size: 1.25rem;
+  margin-top: 0.1rem;
+}
+
+.caution-box p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--neutral-700);
+  line-height: 1.5;
+}
+
+.modal-footer {
+  padding: 1.25rem 2rem;
+  background-color: white;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  border-top: 1px solid var(--neutral-200);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+
+.cancel-btn, .confirm-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  font-size: 14px;
+}
+
+.cancel-btn {
+  background-color: var(--neutral-200);
+  color: var(--neutral-700);
+}
+
+.cancel-btn:hover {
+  background-color: var(--neutral-300);
+}
+
+.confirm-btn {
+  background-color: var(--danger-color);
+  color: white;
+}
+
+.confirm-btn:hover {
+  background-color: #e02e4f;
+  box-shadow: 0 2px 8px rgba(255, 58, 94, 0.2);
+}
+
+.cancel-btn i, .confirm-btn i {
+  margin-right: 0.5rem;
+}
+
+/* Notification Styles */
+.notification {
+  position: fixed;
+  top: 24px; /* Changed from bottom to top */
+  left: 50%; /* Center horizontally */
+  transform: translateX(-50%) translateY(-100px); /* Center and start from off-screen top */
+  padding: 1rem 1.5rem;
+  background-color: white;
+  color: var(--neutral-800);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  z-index: 1000;
+  opacity: 0;
+  transition: all 0.3s ease;
+  min-width: 300px; /* Set minimum width */
+  text-align: center; /* Center text */
+  justify-content: center; /* Center icon and text */
+}
+
+.notification.show {
+  transform: translateX(-50%) translateY(0); /* Keep centered horizontally when shown */
+  opacity: 1;
+}
+
+
+/* Back button styling */
+.mt-3 {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.mt-3 .btn {
+  display: flex;
+  align-items: center;
+  background-color: #f3f4f6;
+  color: #4b5563;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.mt-3 .btn i {
+  margin-right: 6px;
+  font-size: 14px;
+  transition: transform 0.2s ease;
+}
+
+.mt-3 .btn:hover i {
+  transform: translateX(-3px);
+}
+
+.mt-3 .btn:hover {
+  background-color: #e5e7eb;
+  color: #374151;
+  border-color: transparent; /* Makes the border invisible on hover */
+  box-shadow: 0 2px 5px rgba(193, 193, 193, 0.08); /* Optional: adds a subtle shadow instead of the border */
+}
+
+.search-results-info {
+  margin-bottom: 1.5rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--neutral-100);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--primary-color);
+}
+
+.search-results-info p {
+  margin: 0;
+  color: var(--neutral-700);
+  font-size: 0.95rem;
+}
+
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade-out {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: all 0.3s ease;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+  .advice-grid {
+    
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .content-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .header-actions {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  
+  .search-container {
+    width: auto;
+    flex: 1;
+  }
+
+  .search-input {
+    height: 46px; /* Set base height for reference */
+  }
+  
+  
+  /* Hide text, show only icons for back button */
+  .mt-3 .btn span {
+    display: none;
+  }
+  
+  .mt-3 .btn {
+    margin-right: 0;
+    padding: 0;
+    width: 42px; /* Match input height */
+    height: 42px; /* Match input height */
+    justify-content: center;
+    position: relative;
+  }
+  
+  .mt-3 .btn i {
+    margin-right: 0;
+  }
+  
+  /* Add tooltip for back button */
+  .mt-3 .btn::after {
+    content: 'กลับไปหน้าเดิม';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    padding: 6px 10px;
+    background: var(--primary-color);
+    color: white;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 4px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    pointer-events: none;
+    z-index: 100;
+  }
+  
+  .mt-3 .btn::before {
+    content: '';
+    position: absolute;
+    bottom: calc(100% - 5px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    border-width: 5px;
+    border-style: solid;
+    border-color: var(--primary-color) transparent transparent transparent;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none;
+    z-index: 100;
+  }
+  
+  .mt-3 .btn:hover::after,
+  .mt-3 .btn:hover::before {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+  
+  /* Hide text, show only icons for add button */
+  .add-button span {
+    display: none;
+  }
+  
+  .add-button {
+    padding: 0;
+    width: 42px; /* Match input height */
+    height: 42px; /* Match input height */
+    justify-content: center;
+    position: relative;
+  }
+  
+  .add-button i {
+    margin-right: 0;
+  }
+  
+  /* Add tooltip for add button */
+  .add-button::after {
+    content: 'เพิ่มคำแนะนำ';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    padding: 6px 10px;
+    background: var(--primary-color);
+    color: white;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 4px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    pointer-events: none;
+    z-index: 100;
+  }
+  
+  .add-button::before {
+    content: '';
+    position: absolute;
+    bottom: calc(100% - 5px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    border-width: 5px;
+    border-style: solid;
+    border-color: var(--primary-color) transparent transparent transparent;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none;
+    z-index: 100;
+  }
+  
+  .add-button:hover::after,
+  .add-button:hover::before {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+

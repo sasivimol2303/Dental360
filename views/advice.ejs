@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คำแนะนำเบื้องต้น</title>
+   
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+    <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+   
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+   
+    <link rel='stylesheet' href='/stylesheets/adviceUser.css' />
+</head>
+
+<body class="bg-gray-50 font-['Prompt']">
+
+
+    <%- include('partials/nav.ejs') %>
+
+
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <!-- Header Section - Updated to be centered without background gradient -->
+        <div class="text-center mb-10">
+            <h1 class="text-2xl md:text-4xl font-bold text-gray-800 mb-3">คำแนะนำเบื้องต้น</h1>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">บทความที่ได้รับการคัดสรรมาอย่างดีจากโรงพยาบาลทันตกรรม คณะทันตแพทยศาสตร์</p>
+        </div>
+
+
+        <!-- Enhanced Minimal Search Bar Section - Without container background -->
+        <div class="mb-8 max-w-3xl mx-auto">
+            <form action="/advice/search" method="GET" class="search-form">
+                <div class="search-wrapper">
+                    <!-- Simplified Input Group with Purple Accent -->
+                    <div class="search-input-group-accent">
+                        <div class="search-icon">
+                            <i class="lni lni-search-alt text-purple-500"></i>
+                        </div>
+                        <input
+                            type="text"
+                            name="query"
+                            class="search-input"
+                            placeholder="ค้นหาคำแนะนำที่คุณสนใจ..."
+                            value="<%= typeof query !== 'undefined' ? query : '' %>"
+                            aria-label="ค้นหาคำแนะนำ"
+                        >
+                        <button type="submit" class="search-button-accent">
+                            ค้นหา
+                        </button>
+                    </div>
+                   
+                    </div>
+       
+            </form>
+        </div>
+           
+        <!-- Display search results message if query exists -->
+        <% if (typeof query !== 'undefined' && query) { %>
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6 rounded-r-lg">
+                <div class="flex items-center">
+                    <i class="lni lni-information text-blue-500 text-xl mr-3"></i>
+                    <div>
+                        <p class="text-blue-700">
+                            แสดงผลการค้นหาสำหรับ: <span class="font-semibold">"<%= query %>"</span>
+                            <a href="/adviceUser" class="underline hover:text-blue-800 ml-2">ดูทั้งหมด</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        <% } %>
+           
+
+
+        <!-- Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+            <% adviceList.forEach(function(advice) { %>
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 border border-gray-100">
+                    <!-- Card Badge (if needed) -->
+                    <% if (advice.featured) { %>
+                        <div class="absolute top-3 right-3 z-10">
+                            <span class="bg-purple-100 text-purple-800 text-xs font-medium px-2.5 py-0.5 rounded-full">แนะนำ</span>
+                        </div>
+                    <% } %>
+                   
+                    <!-- Card Image -->
+                    <a href="/detailAdvice/<%= advice.id %>" class="block overflow-hidden h-52 relative">
+                        <% if (advice.image) { %>
+                                    <img src="<%= advice.image %>" alt="<%= advice.placeName %>" loading="lazy">
+                                <% } else { %>
+                                    <div class="no-image">
+                                        <i class="lni lni-image"></i>
+                                        <span>ไม่มีรูปภาพ</span>
+                                    </div>
+                                <% } %>
+                        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                    </a>
+
+
+                    <!-- Card Content -->
+                    <div class="p-5">
+                        <a href="/detailAdvice/<%= advice.id %>" class="block">
+                            <h3 class="font-bold text-xl mb-2 text-gray-800 hover:text-purple-600 transition-colors line-clamp-2"><%= advice.placeName %></h3>
+                        </a>
+                       
+                        <% if (advice.description) { %>
+                            <p class="text-gray-600 text-sm mb-4 line-clamp-2">
+                                <%= advice.description.substring(0, 120) %><%= advice.description.length > 120 ? '...' : '' %>
+                            </p>
+                        <% } %>
+                       
+                        <!-- Stats Section -->
+                        <div class="flex items-center justify-between text-sm text-gray-600 mb-4">
+                            <div class="flex items-center">
+                                <i class="lni lni-eye mr-1 text-gray-500"></i>
+                                <span><%= advice.viewCount %> ครั้ง</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="lni lni-heart mr-1 text-red-500"></i>
+                                <span id="like-count-<%= advice.id %>"><%= advice.likes %></span>
+                            </div>
+                        </div>
+                       
+                        <!-- Action Buttons -->
+                        <div class="flex justify-between border-t pt-4">
+                            <div class="flex gap-2">
+                                <!-- Like button - with dynamic active state based on user likes -->
+                                <button class="like-button p-2 rounded-full hover:bg-purple-50 transition-colors <%= userLikes && userLikes.includes(advice.id) ? 'active' : '' %>"
+                                        data-advice-id="<%= advice.id %>"
+                                        title="ถูกใจ">
+                                    <i class="lni lni-thumbs-up <%= userLikes && userLikes.includes(advice.id) ? 'text-purple-600' : 'text-gray-600' %> hover:text-purple-600 text-lg"></i>
+                                </button>
+                               
+                                <!-- Unlike button -->
+                                <button class="unlike-button p-2 rounded-full hover:bg-purple-50 transition-colors"
+                                        data-advice-id="<%= advice.id %>"
+                                        title="ยกเลิกถูกใจ">
+                                    <i class="lni lni-thumbs-down text-gray-600 hover:text-purple-600 text-lg"></i>
+                                </button>
+                            </div>
+                           
+                            <!-- Bookmark buttons with improved visual feedback -->
+                            <div>
+                                <button class="bookmark-button bookmark-line p-2 rounded-full hover:bg-gray-100 transition-colors"
+                                        data-advice-id="<%= advice.id %>"
+                                        title="บันทึก"
+                                        style="<%= userBookmarks && userBookmarks.includes(advice.id) ? 'display: none;' : '' %>">
+                                    <i class="lni lni-bookmark text-gray-600 hover:text-purple-600 text-lg"></i>
+                                </button>
+                               
+                                <button class="bookmark-button bookmark-fill p-2 rounded-full hover:bg-gray-100 transition-colors"
+                                        data-advice-id="<%= advice.id %>"
+                                        style="<%= userBookmarks && userBookmarks.includes(advice.id) ? '' : 'display: none;' %>"
+                                        title="ยกเลิกบันทึก">
+                                    <i class="lni lni-bookmark-alt text-purple-600 text-lg"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+
+
+        <!-- Empty State -->
+        <% if (!adviceList || adviceList.length === 0) { %>
+            <div class="text-center p-10 bg-white rounded-lg shadow-sm">
+                <i class="lni lni-search text-gray-400 text-6xl mb-4"></i>
+                <h3 class="text-xl font-semibold text-gray-700">ไม่พบคำแนะนำที่ค้นหา</h3>
+                <p class="text-gray-500 mt-2">ลองค้นหาด้วยคำค้นอื่น หรือดูคำแนะนำทั้งหมด</p>
+                <div class="mt-6">
+                    <a href="/adviceUser" class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                        ดูคำแนะนำทั้งหมด
+                    </a>
+                </div>
+            </div>
+        <% } %>
+
+
+
+
+        <!-- Authentication Modal -->
+    <div id="authModal" class="auth-modal">
+        <div class="auth-modal-content relative">
+            <!-- Close button with LineIcon cross instead of SVG -->
+            <button id="closeAuthModal" class="absolute top-2 right-2 text-gray-500 hover:text-gray-700 transition-colors">
+                <i class="lni lni-close text-xl"></i>
+            </button>
+           
+            <h2 class="text-2xl font-bold mb-4">กรุณาเข้าสู่ระบบ</h2>
+            <p class="mb-6">คุณต้องเข้าสู่ระบบก่อนจึงจะสามารถใช้ฟังก์ชันนี้ได้</p>
+            <div class="flex justify-center">
+                <a href="/login" class="bg-purple-600 hover:bg-purple-700 text-white font-medium py-2 px-6 rounded-lg no-underline">เข้าสู่ระบบ</a>
+            </div>
+        </div>
+    </div>
+
+
+    </div>
+
+
+    <br><br>
+    <%- include('partials/footer.ejs') %>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+    const likeButtons = document.querySelectorAll('.like-button');
+    const unlikeButtons = document.querySelectorAll('.unlike-button');
+    const bookmarkButtons = document.querySelectorAll('.bookmark-button');
+    const authModal = document.getElementById('authModal');
+    const closeAuthModal = document.getElementById('closeAuthModal');
+   
+    // Function to check authentication
+    const checkAuthentication = async () => {
+        try {
+            const response = await fetch('/api/check-auth', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+            const data = await response.json();
+            return data.isAuthenticated;
+        } catch (error) {
+            console.error('Error checking authentication:', error);
+            return false;
+        }
+    };
+   
+    // Function to show auth modal
+    const showAuthModal = () => {
+        authModal.style.display = 'flex';
+        // Trigger reflow for transition to work
+        void authModal.offsetWidth;
+        authModal.classList.add('show');
+    };
+   
+    // Function to hide auth modal
+    const hideAuthModal = () => {
+        authModal.classList.remove('show');
+        // Wait for animation to complete before hiding
+        setTimeout(() => {
+            if (!authModal.classList.contains('show')) {
+                authModal.style.display = 'none';
+            }
+        }, 300);
+    };
+   
+    // Close modal event listener
+    if (closeAuthModal) {
+        closeAuthModal.addEventListener('click', hideAuthModal);
+    }
+   
+    // Click outside to close modal
+    window.addEventListener('click', (event) => {
+        if (event.target === authModal) {
+            hideAuthModal();
+        }
+    });
+   
+    // Like functionality - with improved feedback
+    likeButtons.forEach(button => {
+        button.addEventListener('click', async function() {
+            const adviceId = this.getAttribute('data-advice-id');
+           
+            // Check if user is authenticated
+            const isAuthenticated = await checkAuthentication();
+           
+            if (!isAuthenticated) {
+                showAuthModal();
+                return;
+            }
+           
+            // Get the icon element
+            const iconElement = this.querySelector('i');
+           
+            fetch(`/likeAdvice/${adviceId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.message) {
+                    // Show notification with success state
+                    showNotification('ถูกใจสำเร็จ!', 'คุณได้กดถูกใจบทความนี้แล้ว', 'success');
+                   
+                    // Update like count in the UI
+                    const likeCountElement = document.getElementById(`like-count-${adviceId}`);
+                    if (likeCountElement) {
+                        likeCountElement.textContent = data.updatedLikes || likeCountElement.textContent;
+                    }
+                   
+                    // Update the button appearance to show active state
+                    button.classList.add('active');
+                    iconElement.classList.remove('text-gray-600');
+                    iconElement.classList.add('text-purple-600');
+                   
+                    // Add animation effect
+                    iconElement.classList.add('liked-animation');
+                    setTimeout(() => {
+                        iconElement.classList.remove('liked-animation');
+                    }, 1000);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showNotification('เกิดข้อผิดพลาด', 'กรุณาลองใหม่อีกครั้ง', 'error');
+            });
+        });
+    });
+   
+    // Unlike functionality - with improved feedback
+    unlikeButtons.forEach(button => {
+        button.addEventListener('click', async function() {
+            const adviceId = this.getAttribute('data-advice-id');
+           
+            // Check if user is authenticated
+            const isAuthenticated = await checkAuthentication();
+           
+            if (!isAuthenticated) {
+                showAuthModal();
+                return;
+            }
+           
+            // Find the related like button and its icon
+            const card = this.closest('.bg-white');
+            const likeButton = card.querySelector('.like-button');
+            const likeIcon = likeButton ? likeButton.querySelector('i') : null;
+           
+            fetch(`/unlikeAdvice/${adviceId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.message) {
+                    // Show notification with info state
+                    showNotification('ยกเลิกถูกใจแล้ว', 'คุณได้ยกเลิกการถูกใจบทความนี้แล้ว', 'info');
+                   
+                    // Update like count in the UI
+                    const likeCountElement = document.getElementById(`like-count-${adviceId}`);
+                    if (likeCountElement) {
+                        likeCountElement.textContent = data.updatedLikes || likeCountElement.textContent;
+                    }
+                   
+                    // Update the like button to show inactive state
+                    if (likeButton) {
+                        likeButton.classList.remove('active');
+                    }
+                   
+                    if (likeIcon) {
+                        likeIcon.classList.remove('text-purple-600');
+                        likeIcon.classList.add('text-gray-600');
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showNotification('เกิดข้อผิดพลาด', 'กรุณาลองใหม่อีกครั้ง', 'error');
+            });
+        });
+    });
+   
+    // Update bookmark functionality with authentication check
+    bookmarkButtons.forEach(button => {
+        button.addEventListener('click', async function() {
+            const adviceId = this.getAttribute('data-advice-id');
+            const isBookmarkLine = this.classList.contains('bookmark-line');
+           
+            // Check if user is authenticated
+            const isAuthenticated = await checkAuthentication();
+           
+            if (!isAuthenticated) {
+                showAuthModal();
+                return;
+            }
+           
+            const endpoint = isBookmarkLine ? `/bookmarkAdvice/${adviceId}` : `/unbookmarkAdvice/${adviceId}`;
+           
+            fetch(endpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.message) {
+                    // Show notification with appropriate state based on action
+                    if (isBookmarkLine) {
+                        showNotification('บันทึกสำเร็จ!', 'คุณได้บันทึกบทความนี้แล้ว', 'success');
+                    } else {
+                        showNotification('ยกเลิกการบันทึกแล้ว', 'คุณได้ยกเลิกการบันทึกบทความนี้แล้ว', 'info');
+                    }
+                   
+                    // Toggle visibility of bookmark buttons
+                    const card = this.closest('.bg-white');
+                    const bookmarkLine = card.querySelector('.bookmark-line');
+                    const bookmarkFill = card.querySelector('.bookmark-fill');
+                   
+                    if (isBookmarkLine) {
+                        bookmarkLine.style.display = 'none';
+                        bookmarkFill.style.display = 'inline-flex';
+                        bookmarkFill.classList.add('bookmark-pulse'); // Add pulse animation
+                       
+                        // Remove pulse animation after it completes
+                        setTimeout(() => {
+                            bookmarkFill.classList.remove('bookmark-pulse');
+                        }, 800);
+                    } else {
+                        bookmarkFill.style.display = 'none';
+                        bookmarkLine.style.display = 'inline-flex';
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showNotification('เกิดข้อผิดพลาด', 'กรุณาลองใหม่อีกครั้ง', 'error');
+            });
+        });
+    });
+});
+
+
+// Feedback toast functionality
+function showFeedback(message, type) {
+    const toast = document.createElement('div');
+    toast.className = `fixed bottom-4 right-4 ${type === 'error' ? 'bg-red-600' : 'bg-green-600'} text-white px-6 py-3 rounded-lg shadow-lg z-50 flex items-center`;
+    toast.style.transition = 'opacity 0.5s';
+    toast.style.opacity = '0';
+   
+    const icon = document.createElement('i');
+    icon.className = type === 'error' ? 'lni lni-warning mr-2' : 'lni lni-checkmark-circle mr-2';
+    toast.appendChild(icon);
+   
+    toast.appendChild(document.createTextNode(message));
+    document.body.appendChild(toast);
+   
+    // Show toast with animation
+    setTimeout(() => {
+        toast.style.opacity = '1';
+    }, 10);
+   
+    // Auto-remove after delay
+    setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => {
+            if (document.body.contains(toast)) {
+                document.body.removeChild(toast);
+            }
+        }, 500);
+    }, 3000);
+}
+   
+    // New improved notification function
+    function showNotification(title, message, type = 'success') {
+        // Create notification container if it doesn't exist
+        let notificationContainer = document.getElementById('notification-container');
+        if (!notificationContainer) {
+            notificationContainer = document.createElement('div');
+            notificationContainer.id = 'notification-container';
+            notificationContainer.className = 'fixed top-5 right-5 z-50 flex flex-col gap-4';
+            document.body.appendChild(notificationContainer);
+        }
+       
+        // Create notification element
+        const notification = document.createElement('div');
+        notification.className = `notification ${type === 'success' ? 'bg-green-50 border-green-500' : type === 'info' ? 'bg-blue-50 border-blue-500' : 'bg-red-50 border-red-500'} border-l-4 p-4 rounded shadow-md flex items-start max-w-sm transform transition-all duration-300 opacity-0 translate-x-full`;
+       
+        // Create notification content
+        notification.innerHTML = `
+            <div class="flex-shrink-0 mr-3">
+                <i class="${type === 'success' ? 'lni lni-checkmark-circle text-green-500' : type === 'info' ? 'lni lni-information text-blue-500' : 'lni lni-warning text-red-500'} text-xl"></i>
+            </div>
+            <div class="flex-1">
+                <h3 class="text-sm font-medium ${type === 'success' ? 'text-green-800' : type === 'info' ? 'text-blue-800' : 'text-red-800'}">${title}</h3>
+                <div class="mt-1 text-sm ${type === 'success' ? 'text-green-700' : type === 'info' ? 'text-blue-700' : 'text-red-700'}">${message}</div>
+            </div>
+            <button class="ml-3 flex-shrink-0 text-gray-400 hover:text-gray-500 focus:outline-none">
+                <i class="lni lni-close text-sm"></i>
+            </button>
+        `;
+       
+        // Add notification to container
+        notificationContainer.appendChild(notification);
+       
+        // Animate in
+        setTimeout(() => {
+            notification.classList.remove('opacity-0', 'translate-x-full');
+        }, 10);
+       
+        // Add close button functionality
+        const closeButton = notification.querySelector('button');
+        closeButton.addEventListener('click', () => {
+            notification.classList.add('opacity-0', 'translate-x-full');
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 300);
+        });
+       
+        // Auto-remove after delay
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.classList.add('opacity-0', 'translate-x-full');
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }
+        }, 5000);
+    }
+</script>
+</body>
+</html>

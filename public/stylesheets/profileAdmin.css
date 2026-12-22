@@ -1,0 +1,300 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+    font-family: 'Prompt', sans-serif;
+}
+
+.viewer {
+    justify-content: center;
+    align-items: center;
+}
+
+.containerprofile {
+    width: 100%;
+    max-width: 1370px;
+    height: auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(86, 86, 86, 0.1);
+    background-color: #ffffff;
+    margin: auto;
+    transition: all 0.3s ease;
+}
+
+.myinformation {
+    font-size: 30px;
+    margin-top: 20px;
+    text-align: center;
+    transition: font-size 0.3s ease;
+}
+
+.intro {
+    margin-left: 140px;
+    transition: margin-left 0.3s ease;
+}
+
+.divprofile {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.data {
+    margin-top: 25px;
+    transition: font-size 0.3s ease;
+}
+
+.profiledata {
+    margin-left: 80px;
+    transition: margin-left 0.3s ease;
+}
+
+.profileimg {
+    margin-right: 120px;
+    transition: margin-right 0.3s ease;
+}
+
+img {
+    width: 220px;
+    height: 220px;
+    margin-left: 50px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.edit-profile-btn {
+    background-color: #696cff;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+    font-size: 16px;
+    margin: 25px auto 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, width 0.3s ease;
+    width: 200px;
+}
+
+.edit-profile-btn:hover {
+    background-color: #9193fd;
+}
+
+/* Media queries for responsiveness */
+@media (max-width: 992px) {
+    .containerprofile {
+        width: 100%;
+        margin: 25px auto;
+        padding: 15px;
+    }
+    
+    .intro {
+        margin-left: 60px;
+    }
+    
+    .profiledata {
+        margin-left: 40px;
+    }
+    
+    .profileimg {
+        margin-right: 60px;
+    }
+}
+
+@media (max-width: 768px) {
+    .containerprofile {
+
+        width: 100%;
+        margin: 20px auto;
+        padding: 15px;
+    }
+
+    .myinformation {
+        font-size: 28px;
+    }
+
+    .intro {
+        margin-left: 20px;
+        text-align: center;
+    }
+
+    .divprofile {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .profiledata, .profileimg {
+        margin: 20px 0;
+        text-align: center;
+    }
+    
+    .profiledata {
+        margin-left: 0;
+    }
+    
+    .profileimg {
+        margin-right: 0;
+    }
+    
+    img {
+        margin-left: 0;
+        width: 200px;
+        height: 200px;
+    }
+
+    .edit-profile-btn {
+        margin: 20px auto 10px;
+        width: 180px;
+    }
+}
+
+@media (max-width: 576px) {
+    .containerprofile {
+        width: 95%;
+        padding: 12px;
+        margin: 15px auto;
+    }
+    
+    .myinformation {
+        font-size: 24px;
+        margin-top: 15px;
+    }
+    
+    .intro {
+        font-size: 14px;
+        margin-left: 10px;
+        margin-bottom: 15px;
+    }
+    
+    .data {
+        font-size: 14px;
+        margin-top: 20px;
+    }
+    
+    img {
+        width: 180px;
+        height: 180px;
+    }
+    
+    .edit-profile-btn {
+        width: 160px;
+        font-size: 14px;
+        padding: 8px 15px;
+    }
+}
+
+/* iPhone 12 Pro and similar devices */
+@media (max-width: 440px) {
+    .containerprofile {
+        width: 100%;
+        padding: 12px;
+        margin: 12px auto;
+        border-radius: 8px;
+    }
+    
+    .myinformation {
+        font-size: 22px;
+        margin-top: 12px;
+    }
+    
+    .intro {
+        font-size: 13px;
+        margin-left: 5px;
+        text-align: center;
+        margin-bottom: 12px;
+    }
+    
+    .data {
+        font-size: 13px;
+        margin-top: 16px;
+    }
+    
+    img {
+        width: 160px;
+        height: 160px;
+    }
+    
+    .edit-profile-btn {
+        width: 150px;
+        font-size: 13px;
+        padding: 8px 12px;
+        margin: 15px auto 8px;
+    }
+}
+
+/* iPhone SE, etc. */
+@media (max-width: 375px) {
+    .containerprofile {
+        width: 100%;
+        margin: 10px auto;
+        padding: 10px;
+        border-radius: 7px;
+    }
+    
+    .myinformation {
+        font-size: 20px;
+        margin-top: 10px;
+    }
+    
+    .intro {
+        font-size: 12px;
+        margin-left: 0;
+        padding: 0 5px;
+    }
+    
+    .data {
+        font-size: 12px;
+        margin-top: 14px;
+    }
+    
+    img {
+        width: 140px;
+        height: 140px;
+    }
+    
+    .edit-profile-btn {
+        width: 140px;
+        font-size: 12px;
+        padding: 7px 10px;
+    }
+}
+
+/* Galaxy Fold when folded, etc. */
+@media (max-width: 320px) {
+    .containerprofile {
+        width: 100%;
+        margin: 8px auto;
+        padding: 8px;
+        border-radius: 6px;
+    }
+    
+    .myinformation {
+        font-size: 14px;
+        margin-top: 8px;
+    }
+    
+    .intro {
+        font-size: 11px;
+    }
+    
+    .data {
+        font-size: 11px;
+        margin-top: 12px;
+    }
+    
+    img {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .edit-profile-btn {
+        width: 120px;
+        font-size: 11px;
+        padding: 6px 8px;
+        margin: 12px auto 6px;
+    }
+}

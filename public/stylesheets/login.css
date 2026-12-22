@@ -1,0 +1,143 @@
+body {
+    margin: 0;
+    font-family: 'Prompt', sans-serif;
+    background-color: #f0f0f0;
+}
+
+.container {
+    display: inline-flex;
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.background-image-container {
+    height: 730px;
+    position: relative;
+    overflow: hidden;
+    float: left;
+    margin-left: 0px;
+}
+
+.background-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+form {
+    display: flex;
+    height: 550px;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-left: 300px;
+    margin-top: 55px;
+}
+
+.logoLogin {
+    text-align: center;
+    width: 150px;
+    height: auto;
+    margin: 0 auto; /* Center the logo horizontally */
+}
+
+.loginTitle {
+    text-align: center;
+    color: #333;
+    font-size: 25px;
+    font-weight: bold;
+    margin-top: -20px;
+    margin-bottom: 2px; /* Add margin for spacing */
+}
+
+.password-container {
+    position: relative;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.social-login {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+button {
+    width: 400px;
+    padding: 15px;
+    background-color: #0783FF;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #0a9dff;
+}
+
+#errorMessage {
+    color: red;
+    margin: 0;
+}
+
+label {
+    text-align: left;
+    margin-bottom: 5px;
+    color: #333;
+    margin-bottom: -15px;
+}
+
+input {
+    width: 400px; /* Make input fields take full width */
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-top: 5px;
+}
+
+p {
+    color: #777;
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
+
+a {
+    text-decoration: none;
+    color: #0783FF;
+}
+
+a:hover {
+    color: #000000;
+}
+
+.Signup{
+    margin-top: -10px;
+}
+
+.resetpassword {
+    margin-top: -6%; /* Adjust the percentage as needed */
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    text-align: right;
+    color: #3498db;
+    text-decoration: none;
+}
+
+.resetpassword:hover {
+    color: #000000;
+    text-decoration: none;
+}

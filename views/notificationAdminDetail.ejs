@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายละเอียดการแจ้งเตือน</title>
+    <link rel="stylesheet" href="/stylesheets/notification.css">
+    <!-- เพิ่ม CSS อื่นๆ ที่จำเป็น -->
+</head>
+<body>
+    <%- include('partials/navAdmin.ejs') %>
+    
+    <div class="container mt-5">
+        <div class="notification-detail-card">
+            <div class="card-header">
+                <h2><%= notification.title %></h2>
+                <p class="text-muted">
+                    <small>วันที่: <%= new Date(notification.created_at).toLocaleString() %></small>
+                </p>
+            </div>
+            
+            <div class="card-body">
+                <% if (notification.image_url) { %>
+                    <div class="notification-image">
+                        <img src="<%= notification.image_url %>" alt="รูปประกอบการแจ้งเตือน">
+                    </div>
+                <% } %>
+                
+                <div class="notification-message">
+                    <p><%= notification.message %></p>
+                </div>
+                
+                <% if (notification.type === 'chat') { %>
+                    <div class="action-buttons mt-4">
+                        <a href="/adminChatID/<%= notification.related_id %>" class="btn btn-primary">
+                            ไปที่การสนทนา
+                        </a>
+                    </div>
+                <% } %>
+            </div>
+            
+            <div class="card-footer">
+                <a href="/notificationAdminAll" class="btn btn-secondary">
+                    กลับไปหน้าการแจ้งเตือนทั้งหมด
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

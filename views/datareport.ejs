@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายงานของฉัน</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-['Prompt']">
+    <%- include('partials/nav.ejs') %>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="space-y-8">
+            <!-- Header -->
+            <div class="text-center">
+              <h1 class="text-4xl md:text-3xl font-bold text-gray-800 mb-3"> รายงานปัญหาของฉัน</h1>
+              <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                รวมรายการแจ้งปัญหาต่างๆ ที่คุณได้รายงานไว้ และประวัติการแจ้งปัญหา
+              </p>
+            </div>
+
+            <% if (reports && reports.length > 0) { %>
+                <!-- Report Table -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-purple-600">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-xs font-medium text-white uppercase tracking-wider w-16">#</th>
+                                    <th class="px-6 py-4 text-left text-xs font-medium text-white uppercase tracking-wider">หัวข้อที่ต้องการแจ้งปัญหา</th>
+                                    <th class="px-6 py-4 text-left text-xs font-medium text-white uppercase tracking-wider">รายละเอียด</th>
+                                    <th class="px-6 py-4 text-left text-xs font-medium text-white uppercase tracking-wider">วันที่รายงาน</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <% reports.forEach((report, index) => { %>
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="px-3 py-1 bg-purple-600 text-white text-sm rounded-full"><%= index + 1 %></span>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <div class="font-medium text-gray-900"><%= report.placeName %></div>
+                                        </td>
+                                        <td class="px-6 py-4 text-gray-500">
+                                            <%= report.details %>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <% if (report.created_at) { %>
+                                                <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm flex items-center gap-1 w-fit">
+                                                    <i class="far fa-calendar-alt"></i>
+                                                    <%= new Date(report.created_at).toLocaleDateString('th-TH', {
+                                                        year: 'numeric',
+                                                        month: 'long',
+                                                        day: 'numeric',
+                                                        hour: '2-digit',
+                                                        minute: '2-digit'
+                                                    }) %>
+                                                </span>
+                                            <% } else { %>
+                                                <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm">ไม่ระบุ</span>
+                                            <% } %>
+                                        </td>
+                                    </tr>
+                                <% }); %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Add Report Button -->
+                <div class="text-center">
+                    <a href="/report" class="inline-flex items-center px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white font-medium rounded-lg transition-colors duration-200 gap-2">
+                        
+                        รายงานปัญหาเพิ่มเติม
+                    </a>
+                </div>
+            <% } else { %>
+                <!-- Empty State -->
+                <div class="bg-white rounded-lg shadow-lg p-12 border-l-4 border-purple-400 max-w-7xl mx-auto w-full">
+                    <div class="text-center space-y-6 mx-auto" style="max-width: 800px;">
+                        <div class="inline-block p-6 bg-purple-50 rounded-full">
+                            <i class="fas fa-clipboard-list text-6xl text-purple-500"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-2">คุณยังไม่มีรายงานที่ส่ง</h3>
+                            <p class="text-gray-600 mb-8">หากต้องการรายงานปัญหา คุณสามารถส่งรายงานได้ที่นี่</p>
+                            <a href="/report" class="inline-flex items-center px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white font-medium rounded-lg transition-colors duration-200 gap-2">
+                                <i class="fas fa-plus text-xl"></i>
+                                รายงานปัญหา
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

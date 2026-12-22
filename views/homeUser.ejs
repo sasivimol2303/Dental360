@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel='stylesheet' href='/stylesheets/homeUser.css' />
+</head>
+<body>
+    <div class="container" style="margin: 0; padding: 0;">
+        <%- include('partials/nav.ejs') %>  
+        <div id="viewer" style="width: 200vh; height: 100vh;">
+            <div class="containerprofile">
+                <div class="container2">
+                    <div class="notification-container">
+                        <% if (isAuthenticated) { %>
+                            <button type="button" class="icon-button" id="notificationButton">
+                                <span class="material-icons">notifications</span>
+                                <span class="icon-button__badge" id="notificationCount"><%= notificationCount %></span>
+                            </button>
+                            <div id="notificationList" class="notification-list hidden">
+                                <p class="TitleNoti">Notifications</p>
+                                <div class="notinewall">
+                                    <p class="new">New</p>
+                                    <a href="/notifications" class="seeAll">See all</a>
+                                </div>
+                                <div id="notificationItems">
+                                    <ul id="notificationItemsList">
+                                        <% notifications.forEach(notification => { %>
+                                            <li>
+                                                <a href="/notification/<%= notification.id %>" class="notification-link">
+                                                    <div class="notification-item">
+                                                        <% if (notification.image_url) { %>
+                                                            <img src="<%= notification.image_url %>" alt="Notification Image">
+                                                        <% } %>
+                                                        <div class="notification-content">
+                                                            <div class="notification-header">
+                                                                <p class="notification-title"><%= notification.title %></p>
+                                                                <span class="notification-time"><%= new Date(notification.sent_at).toLocaleTimeString() %></span>
+                                                            </div>
+                                                            <p class="notification-details"><%= notification.message %></p>
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                        <% }) %>
+                                    </ul>
+                                </div>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const notificationButton = document.getElementById('notificationButton');
+            const notificationList = document.getElementById('notificationList');
+
+            // Toggle the visibility of the notification list on button click
+            if (notificationButton) {
+                notificationButton.addEventListener('click', () => {
+                    notificationList.classList.toggle('hidden');
+                });
+            }
+
+            // Handle notification click to mark as read and update count
+            const notificationItemsList = document.getElementById('notificationItemsList');
+            if (notificationItemsList) {
+                notificationItemsList.addEventListener('click', async (event) => {
+                    if (event.target.tagName === 'A') {
+                        const notificationId = event.target.href.split('/').pop();
+                        await fetch(`/notification/${notificationId}`, {
+                            method: 'GET'
+                        });
+                        // Optionally, you can update the count here
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

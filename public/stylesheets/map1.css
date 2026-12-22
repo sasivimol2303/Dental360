@@ -1,0 +1,69 @@
+/* map1.css */
+body {
+    font-family: "Prompt", serif;
+    background-color: #ffffff;
+}
+.search-container::before {
+    content: '';
+    position: absolute;
+    top: -150px;
+    left: 0;
+    right: 0;
+    height: 300px;
+    background: linear-gradient(135deg, #a78bfa20 0%, #8b5cf620 100%);
+    transform: skewY(-5deg);
+    z-index: 0;
+    pointer-events: none;
+}
+nav {
+    z-index: 50;
+    position: relative;
+}
+.search-input:focus {
+    box-shadow: 0 0 0 2px #8b5cf6;
+}
+.search-results {
+    max-height: 400px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #8b5cf6 #ffffff;
+    z-index: 50;
+}
+.search-results::-webkit-scrollbar {
+    width: 8px;
+}
+.search-results::-webkit-scrollbar-track {
+    background: #ffffff;
+    border-radius: 4px;
+}
+.search-results::-webkit-scrollbar-thumb {
+    background-color: #8b5cf6;
+    border-radius: 4px;
+}
+.search-wrapper {
+    position: relative;
+    z-index: 40;
+}
+.quick-links {
+    position: relative;
+    z-index: 30;
+    margin-top: 2rem;
+}
+.gradient-text {
+    background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.Visitwebsite {
+    margin: 80px;
+}
+#search-box::placeholder {
+    font-size: 1.125rem;
+    /* 18px - เดสก์ท็อป */
+}
+@media (max-width: 640px) {
+    #search-box::placeholder {
+        font-size: 0.75rem;
+        /* 12px - มือถือ */
+    }
+}

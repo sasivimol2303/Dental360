@@ -1,0 +1,80 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Socket.IO Debug</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        #status { margin-bottom: 20px; padding: 10px; background-color: #f0f0f0; }
+        #logs { height: 300px; overflow-y: auto; padding: 10px; border: 1px solid #ccc; }
+        .success { color: green; }
+        .error { color: red; }
+        .info { color: blue; }
+    </style>
+</head>
+<body>
+    <h1>Socket.IO Connection Debug</h1>
+    <div id="status">Status: Connecting...</div>
+    <button id="test-emit">Test Emit</button>
+    <h3>Event Logs</h3>
+    <div id="logs"></div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const statusDiv = document.getElementById('status');
+        const logsDiv = document.getElementById('logs');
+        const testBtn = document.getElementById('test-emit');
+        
+        // Log function
+        function log(message, type = 'info') {
+            const entry = document.createElement('div');
+            entry.className = type;
+            entry.textContent = `${new Date().toLocaleTimeString()}: ${message}`;
+            logsDiv.appendChild(entry);
+            logsDiv.scrollTop = logsDiv.scrollHeight;
+        }
+        
+        // Try connecting to Socket.IO
+        log('Attempting to connect to Socket.IO server...');
+        
+        try {
+            const socket = io();
+            
+            socket.on('connect', () => {
+                statusDiv.textContent = 'Status: Connected! ID: ' + socket.id;
+                statusDiv.style.backgroundColor = '#d4edda';
+                log('Socket connected successfully!', 'success');
+            });
+            
+            socket.on('connect_error', (error) => {
+                statusDiv.textContent = 'Status: Connection Error';
+                statusDiv.style.backgroundColor = '#f8d7da';
+                log('Connection error: ' + error.message, 'error');
+            });
+            
+            socket.on('disconnect', (reason) => {
+                statusDiv.textContent = 'Status: Disconnected - ' + reason;
+                statusDiv.style.backgroundColor = '#fff3cd';
+                log('Socket disconnected: ' + reason, 'error');
+            });
+            
+            // Test emit button
+            testBtn.addEventListener('click', () => {
+                log('Sending test event...');
+                socket.emit('testEvent', { message: 'Hello server!' });
+            });
+            
+            // Listen for any events
+            socket.onAny((event, ...args) => {
+                log(`Received event "${event}": ${JSON.stringify(args)}`, 'info');
+            });
+            
+        } catch (err) {
+            statusDiv.textContent = 'Status: Failed to initialize';
+            statusDiv.style.backgroundColor = '#f8d7da';
+            log('Socket initialization error: ' + err.message, 'error');
+        }
+    </script>
+</body>
+</html> -->

@@ -1,0 +1,564 @@
+* {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f0f2f5;
+    color: #050505;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.chat-notifications-panel {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.chat-notifications-panel h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 16px;
+    color: #333;
+}
+
+.chat-notifications-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.chat-notification-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.2s ease;
+}
+
+.chat-notification-item:last-child {
+    border-bottom: none;
+}
+
+.chat-notification-item.unread {
+    background-color: #e8f4ff;
+}
+
+.chat-notification-item:hover {
+    background-color: #f0f0f0;
+}
+
+.notification-header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 5px;
+}
+
+.notification-time {
+    font-size: 12px;
+    color: #888;
+}
+
+.notification-message {
+    font-size: 14px;
+    color: #333;
+    word-break: break-word;
+}
+
+.chat-notification-empty {
+    padding: 15px 10px;
+    color: #888;
+    text-align: center;
+    font-style: italic;
+}
+
+
+/* Messenger Container */
+.messenger-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+
+    height: 85vh;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+}
+
+/* Messenger Header */
+.messenger-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e4e6eb;
+    background-color: #ffffff;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.back-button {
+    color: #65676b;
+    margin-right: 15px;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+}
+
+.user-info img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+    object-fit: cover;
+}
+
+.status {
+    display: block;
+    font-size: 12px;
+    color: #65676b;
+}
+
+.header-right {
+    display: flex;
+    gap: 15px;
+}
+
+.icon-button {
+    background: none;
+    border: none;
+    color: #0084ff;
+    cursor: pointer;
+    font-size: 16px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.icon-button:hover {
+    background-color: #f0f2f5;
+}
+
+/* Chat Body */
+.messenger-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    background-color: #ffffff;
+}
+
+/* Date Separator */
+.chat-date-separator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 16px 0;
+    position: relative;
+}
+
+.chat-date-separator span {
+    background-color: #f0f2f5;
+    padding: 4px 12px;
+    border-radius: 18px;
+    font-size: 12px;
+    color: #65676b;
+    z-index: 1;
+}
+
+/* Message Group */
+.message-group {
+    display: flex;
+    margin-bottom: 8px;
+    align-items: flex-start; /* Change from flex-end to flex-start for better vertical alignment */
+}
+
+/* Switch these styles - admin on right, user on left */
+.message-group.admin {
+    flex-direction: row-reverse;
+}
+
+.message-group.user {
+    flex-direction: row; /* This is default, but making it explicit */
+}
+
+.avatar-container {
+    width: 40px;
+    height: 40px;
+    margin: 0 8px;
+    flex-shrink: 0;
+}
+
+.avatar-container img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.avatar-placeholder {
+    width: 28px;
+    height: 28px;
+    visibility: hidden;
+}
+
+.message-content {
+    display: flex;
+    flex-direction: column;
+    max-width: 60%;
+}
+
+.user .message-content {
+    align-items: flex-start;  /* Changed from end to start */
+}
+
+.admin .message-content {
+    align-items: flex-end;  /* Add this to align admin messages to right */
+}
+
+/* Message Bubbles */
+.message-bubble {
+    padding: 8px 12px;
+    border-radius: 15px;
+    margin-bottom: 2px;
+    font-size: 14px;
+    word-wrap: break-word;
+    max-width: 100%; /* Ensure the bubble doesn't exceed its container */
+    position: relative; /* Make sure to position the bubble relatively for absolute positioned children */
+    display: flex;
+    align-items: flex-start;
+}
+
+/* Fix for extra space at the top of message content */
+.message-bubble br:first-child {
+    display: none; /* Remove the first line break if it exists */
+}
+
+.message-bubble p:first-child {
+    margin-top: 0; /* Remove top margin from first paragraph */
+}
+
+.message-bubble p:last-child {
+    margin-bottom: 0; /* Remove bottom margin from last paragraph */
+}
+
+.user-bubble {
+    background-color: #f0f0f0;
+    color: #050505;
+    border-top-left-radius: 4px;  /* Changed from right to left */
+}
+
+.user-bubble.last-bubble {
+    border-top-left-radius: 18px;  /* Changed from right to left */
+}
+
+.admin-bubble {
+    background-color: #0084ff;
+    color: #ffffff;
+    border-top-right-radius: 4px;  /* Changed from left to right */
+}
+
+.admin-bubble.last-bubble {
+    border-top-right-radius: 18px;  /* Changed from left to right */
+}
+
+.message-time {
+    font-size: 11px;
+    color: #65676b;
+    margin: 2px 0 6px;
+    display: none; /* Hide all timestamp elements by default */
+}
+
+.message-time-recent {
+    display: block; /* Only show the most recent message's timestamp */
+    font-weight: 500; /* Make it slightly bolder */
+}
+
+/* Footer */
+.messenger-footer {
+    padding: 12px 12px;
+    border-top: 1px solid #e4e6eb;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+}
+
+.message-actions {
+    display: flex;
+    margin-bottom: 8px;
+}
+
+
+
+/* Message Action Menu */
+.message-actions-menu {
+    position: relative;
+    margin-right: 8px;
+    display: flex;
+    align-items: center;
+    height: 24px;
+}
+
+.admin-bubble .message-actions-menu {
+    right: 8px;
+}
+
+.user-bubble .message-actions-menu {
+    left: 8px;
+}
+
+.action-button {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    cursor: pointer;
+    display: none;
+    border-radius: 50%;
+    outline: none;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+}
+
+.action-button.visible {
+    display: block;
+}
+
+.user-bubble .action-button {
+    color: rgba(0, 0, 0, 0.5);
+}
+
+.admin-bubble .action-button {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.action-button:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.admin-bubble .action-button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.actions-dropdown {
+    position: absolute;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    display: none;
+    right: 0;
+    top: 28px;
+    z-index: 10;
+    min-width: 120px;
+    overflow: hidden;
+    top: 100%;
+    left: 0;
+    min-width: 100px;
+}
+
+.actions-dropdown button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 8px 12px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #333;
+    font-size: 14px;
+    outline: none;
+}
+
+.actions-dropdown button:hover {
+    background-color: #f0f2f5;
+}
+
+.delete-message {
+    color: #f03e3e !important;
+}
+
+/* Deleted message style */
+.deleted-message {
+    color: #999;
+    font-style: italic;
+    font-size: 13px;
+}
+
+/* Edited message indicator */
+.edited-mark {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-left: 5px;
+    align-self: flex-end;
+    margin-top: 2px;
+}
+
+.user-bubble .edited-mark {
+    color: rgba(0, 0, 0, 0.5);
+}
+
+/* Message editing area */
+.edit-textarea {
+    width: 100%;
+    min-height: 60px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.edit-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.edit-actions button {
+    padding: 4px 8px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.save-edit {
+    background-color: #0084ff;
+    color: white;
+}
+
+.cancel-edit {
+    background-color: #e4e6eb;
+    color: #333;
+}
+
+.message-input-container {
+    display: flex;
+    align-items: center;
+    background-color: #f0f2f5;
+    border-radius: 10px;
+    padding: 8px 8px;
+}
+
+#reply-message {
+    flex: 1;
+    border: none;
+    background: transparent;
+    resize: none;
+    min-height: 20px;
+    max-height: 150px;
+    outline: none;
+    font-size: 15px;
+    padding: 0 8px;
+    overflow-y: auto;
+}
+
+.send-button {
+    background: none;
+    border: none;
+    color: #0084ff;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 0 8px;
+    transition: transform 0.2s ease;
+}
+
+.send-button:hover {
+    transform: scale(1.1);
+}
+
+.send-button:disabled {
+    color: #65676b;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.message-bubble {
+    animation: fadeIn 0.3s ease;
+}
+
+/* Scrollbar Styling */
+.messenger-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.messenger-body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.messenger-body::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 10px;
+}
+
+.messenger-body::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .messenger-container {
+        height: 90vh;
+        border-radius: 0;
+        max-width: 100%;
+    }
+    
+    .message-content {
+        max-width: 80%;
+    }
+    
+    .header-right .icon-button:not(:first-child) {
+        display: none;
+    }
+}
+
+/* Spinning animation for the loading icon */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.fa-spin {
+    animation: spin 1s linear infinite;
+}
+
+/* Making sure the textarea doesn't overflow */
+#reply-message {
+    width: 100%;
+}
+
+.message-text {
+    flex: 1;
+    word-break: break-word;
+}
+
+
+
+
+

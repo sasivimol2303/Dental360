@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+.container {
+    display: flex;
+    min-width: 100%; /* ใช้ min-width แทน width */
+}
+
+.viewer {
+    justify-content: center; /* Center the content horizontally */
+    align-items: center; /* Center the content vertically */
+}
+
+.divnavAdmin {
+    background-color: #ffffff;
+    top: 0;
+    width: 1210px;
+    max-width: 1465px; /* ความกว้างสูงสุด */
+    height: 60px;
+    box-shadow: 0 4px 8px rgba(86, 86, 86, 0.1); /* Add shadow */
+    margin-left: 290px; /* ปรับการขยับซ้าย */
+    display: flex;
+    justify-content: space-between; /* จัดข้อมูลให้อยู่ทางขวาและซ้าย */
+    align-items: center; /* จัดเนื้อหาตรงกลางแนวตั้ง */
+    padding: 0 20px; /* เพิ่มระยะห่างระหว่างข้อมูล */
+    margin-top: 20px;
+    border-radius: 6px;
+}
+
+.dataAdmin {
+    margin: 0; /* ลบ margin ทั้งหมด */
+}
+
+
+.containerprofile {
+    width: 1210px; /* Adjust the width as needed */
+    height: 850px;
+    padding: 10px;
+    border-radius: 10px; /* Add rounded corners */
+    box-shadow: 0 4px 8px rgba(86, 86, 86, 0.1); /* Add shadow */
+    background-color: #ffffff;
+    margin-left: 290px;
+    margin-top: 30px;
+}
+
+.pathCreateAdvice{
+    margin-left: 20px;
+    margin-top: 10px;
+}
+
+/* createAdvice.css */
+
+.containerAdd {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.containerAdd h2 {
+    font-size: 32px;
+    color: #000000;
+    font-weight: bold;
+}
+
+section {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+form {
+    width: 70%;
+    max-width: 600px;
+}
+
+form div {
+    margin-bottom: 15px;
+}
+
+form label {
+    font-weight: bold;
+    color: #333;
+}
+
+form input[type="text"],
+form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+form textarea {
+    min-height: 150px;
+}
+
+form input[type="file"] {
+    margin-top: 5px;
+}
+
+#previewImage {
+    margin-top: 10px;
+    max-width: 300px;
+    max-height: 300px;
+}
+
+.classsubmit{
+    text-align: center;
+    margin-top: -50px;
+    margin-left: 20px;
+}
+form button[type="submit"] {
+    width: 400px;
+    padding: 10px 20px;
+    background-color: #696cff;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    
+}
+
+form button[type="submit"]:hover {
+    background-color: #9193fd;
+}

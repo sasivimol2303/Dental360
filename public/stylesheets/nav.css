@@ -1,0 +1,30 @@
+.dropdown-transition {
+    transition: all 0.2s ease-in-out;
+    transform-origin: top;
+}
+
+
+.dropdown-enter {
+    opacity: 0;
+    transform: scaleY(0.95);
+}
+
+
+.dropdown-enter-active {
+    opacity: 1;
+    transform: scaleY(1);
+}
+
+
+.mobile-menu-transition {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+
+.mobile-menu-open {
+    max-height: 500px;
+}
+
+

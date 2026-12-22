@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>การแจ้งเตือนทั้งหมด</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <%- include('partials/nav.ejs') %>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="bg-white rounded-lg shadow-sm">
+            <div class="px-4 py-5 sm:p-6">
+                <h1 class="text-2xl font-semibold text-gray-900 mb-6">การแจ้งเตือนทั้งหมด</h1>
+
+                <% if (notifications && notifications.length > 0) { %>
+                    <div class="space-y-4">
+                        <% notifications.forEach(notification => { %>
+                            <% 
+                                const isChatNotification = 
+                                    notification.title.includes('ข้อความแชท') || 
+                                    notification.title.includes('แชท');
+                                
+                                const notificationUrl = isChatNotification ? 
+                                    '/chat-notification/' + notification.id : 
+                                    '/notification/' + notification.id;
+                            %>
+                            <a href="<%= notificationUrl %>" 
+                               class="block p-4 rounded-lg hover:bg-gray-50 transition duration-150 ease-in-out 
+                                      border border-gray-200 <%= !notification.is_read ? 'bg-violet-50' : '' %>">
+                                <div class="flex items-start space-x-4">
+                                    <div class="flex-shrink-0">
+                                        <img src="<%= notification.image_url || '/uploads/default-user.png' %>" 
+                                             alt="Notification Image"
+                                             class="w-12 h-12 rounded-full object-cover border-2 border-violet-100">
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-center justify-between">
+                                            <p class="font-medium text-gray-900 truncate">
+                                                <%= notification.title %>
+                                            </p>
+                                            <p class="text-sm text-gray-500">
+                                                <%= notification.formattedDate %>
+                                            </p>
+                                        </div>
+                                        <p class="mt-1 text-gray-600">
+                                            <%= notification.message %>
+                                        </p>
+                                        <% if (!notification.is_read) { %>
+                                            <span class="inline-flex items-center mt-2 px-2.5 py-0.5 rounded-full text-xs font-medium bg-violet-100 text-violet-800">
+                                                ยังไม่ได้อ่าน
+                                            </span>
+                                        <% } %>
+                                    </div>
+                                </div>
+                            </a>
+                        <% }); %>
+                    </div>
+                <% } else { %>
+                    <div class="text-center py-12">
+                        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                  d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                        </svg>
+                        <p class="mt-4 text-gray-500 text-lg">ไม่มีการแจ้งเตือน</p>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

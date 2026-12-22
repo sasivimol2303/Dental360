@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Admin</title>
+    <link rel="stylesheet" href="/stylesheets/notifiAll.css">
+</head>
+
+<body>
+    <div class="container">
+        <%- include('partials/navAdmin.ejs') %>
+            <div id="main-content">
+            <div class="notifiAll">
+                <h1 class="notifi">แจ้งเตือน</h1>
+                <div class="action-bar">
+                    <a href="/notificationAdmin" class="add-button">เพิ่มการแจ้งเตือน</a>
+                    <td><a href="/editnoti" class="edit-button">แก้ไขการแจ้งเตือน</a></td>
+                
+                            <!-- Search Form -->
+                    <form action="/searchnoti" method="GET" class="search-form">
+                        <input 
+                            type="text" 
+                            name="query" 
+                            value="<%= query || '' %>" 
+                            placeholder="ค้นหาหัวข้อแจ้งเตือน"
+                            class="search-input" 
+                            required
+                        >
+                        <button type="submit" class="search-button">ค้นหา</button>
+                    </form>           
+                </div>
+            
+                <div class="tableList">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ลำดับ</th>
+                                <th>ส่งให้ผู้ใช้งาน</th>
+                                <th>หัวข้อ</th>
+                                <th>ข้อความ</th>
+                                <th>สถานะ</th>
+                                <th>รูปภาพ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (notifications.length > 0) { %>
+                                <% let generalNotifications = notifications.filter(notification => notification.type !== 'chat') %>
+                                <% generalNotifications.forEach((notification, index) => { %>
+                                    <tr>
+                                        <td><%= index + 1 %></td>
+                                        <td><%= notification.user_id %></td>
+                                        <td><%= notification.title %></td>
+                                        <td><%= notification.message %></td>
+                                        <td><%= notification.is_read ? 'อ่านแล้ว' : 'ยังไม่อ่าน' %></td>
+                                        <td>
+                                            <% if (notification.image_url) { %>
+                                                <img src="<%= notification.image_url %>" alt="ไม่มีรูปภาพ">
+                                            <% } %>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            <% } else { %>
+                                <tr>
+                                    <td colspan="8">ไม่พบข้อมูล</td>
+                                </tr>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>            
+        </div>
+    </div>
+
+    <style>
+        .notification-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            margin-right: 10px;
+            text-decoration: none;
+            color: #333;
+            border-radius: 5px 5px 0 0;
+            transition: all 0.3s ease;
+        }
+        
+        .tab.active {
+            background-color: #4CAF50;
+            color: white;
+            border-bottom: 2px solid #4CAF50;
+        }
+        
+        .tab:hover:not(.active) {
+            background-color: #f5f5f5;
+        }
+    </style>
+</body>
+
+</html>

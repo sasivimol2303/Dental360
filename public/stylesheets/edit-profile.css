@@ -1,0 +1,279 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+
+* {
+    font-family: 'Prompt', sans-serif;
+}
+
+
+.container {
+    display: flex;
+    min-width: 100%; /* ใช้ min-width แทน width */
+}
+
+
+.viewer {
+    justify-content: center; /* Center the content horizontally */
+    align-items: center; /* Center the content vertically */
+}
+
+
+.containerprofile {
+    width: 1000px; /* Adjust the width as needed */
+    height: 570px;
+    padding: 20px;
+    border-radius: 10px; /* Add rounded corners */
+    box-shadow: 0px 50px 50px rgba(48, 48, 48, 0.1); /* Adjust shadow opacity */
+    border: 1px solid rgb(214, 214, 214); /* Add border */
+    margin: auto;
+    margin-top: 60px;
+}
+
+
+.myinformation{
+    font-weight: bold;
+    font-size: 30px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+
+.intro{
+    margin-left: 140px;
+}
+
+
+.divprofile {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+
+.profiledata {
+    display: flex;
+    flex-direction: column;
+    margin-left: 80px;
+    /* border: 1px solid rgb(0, 0, 0); */
+    margin-top: 10px;
+}
+
+
+.data1 {
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+
+.data{
+    margin-top: 10px;
+}
+
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+
+
+
+.inputclass{
+    width: 220px;
+    padding: 10px;
+    border: 1px solid #d4d4d4;
+    border-radius: 5px;
+    font-size: 16px;
+    outline: none;
+    margin-left: 10px;
+}
+
+
+.inputclass:focus {
+    border-color: #515151;
+    box-shadow: 0 0 5px rgba(231, 231, 231, 0.5);
+}
+
+
+select{
+    width: 220px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    outline: none;
+    margin-left: 10px;
+}
+select:focus {
+    border-color: #e6e6e6;
+    box-shadow: 0 0 5px rgba(222, 222, 222, 0.5);
+}
+
+
+.data2{
+   font-weight: bold;
+   margin-top: 20px;
+}
+
+
+
+
+.profileimg{
+    margin-right: 80px;
+    /* border: 1px solid rgb(0, 0, 0); */
+}
+
+
+img{
+    width: 180px;
+    height: 180px;
+    margin-left: 35px;
+}
+
+
+
+
+.imageclass{
+    width: 250px;
+    padding: 10px;
+    border: 1px solid #d4d4d4;
+    border-radius: 5px;
+    font-size: 16px;
+    outline: none;
+    margin-top: 3px;
+}
+
+
+.imageclass:focus {
+    border-color: #515151;
+    box-shadow: 0 0 5px rgba(231, 231, 231, 0.5);
+}
+
+
+.save-profile-btn{
+    background-color: #5548c2; /* Green background color */
+    border: none;
+    color: white;
+    padding: 10px 20px; /* Adjust padding as needed */
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin-top: 20px; /* Adjust margin as needed */
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease; /* Add transition effect for hover */
+    width: 200px;
+    margin-left: 380px;
+}
+
+
+.save-profile-btn:hover {
+    background-color: #3e3492; /* Darker green on hover */
+}
+
+
+
+
+
+
+
+
+@media (max-width: 1024px) {
+    .containerprofile {
+        width: 90%;
+        height: auto;
+        padding: 20px;
+    }
+
+
+    .divprofile {
+        flex-direction: column;
+        align-items: center;
+    }
+
+
+    .profiledata {
+        margin-left: 0;
+        width: 100%;
+        text-align: center;
+    }
+
+
+    .profileimg {
+        margin-right: 0;
+        text-align: center;
+    }
+
+
+    img {
+        margin-left: 0;
+    }
+
+
+    .save-profile-btn {
+        margin-left: auto;
+        margin-right: auto;
+        display: block;
+    }
+    .myinformation, .intro {
+        text-align: left;
+        margin-left: 20px; /* ปรับระยะห่างจากขอบ */
+    }
+}
+
+
+@media (max-width: 768px) {
+
+
+    .myinformation, .intro {
+        margin-left: 10px;
+    }
+    .containerprofile {
+        padding: 15px;
+    }
+
+
+    .myinformation {
+        font-size: 26px;
+    }
+
+
+    .intro {
+        text-align: center;
+        margin-left: 0;
+    }
+
+
+    .inputclass, select, .imageclass {
+        width: 100%;
+    }
+
+
+    img {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+
+@media (max-width: 480px) {
+    .containerprofile {
+        padding: 10px;
+        box-shadow: none;
+        border: none;
+    }
+
+
+    .myinformation {
+        font-size: 22px;
+    }
+
+
+    .save-profile-btn {
+        width: 100%;
+    }
+    .myinformation, .intro {
+        margin-left: 5px;
+    }
+}

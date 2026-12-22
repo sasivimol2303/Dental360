@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= advice.placeName %> | Admin Dashboard</title>
+    <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
+    <link rel='stylesheet' href='/stylesheets/detailAdviceAdmin.css' />
+    
+</head>
+
+<body>
+    <div class="container">
+        <%- include('partials/navAdmin.ejs') %>
+        
+        <div id="main-content">
+            <div class="detail-container">
+                <div class="pathCreateAdvice">
+                    <a href="/advicetwo">คำแนะนำ</a> / <%= advice.placeName %>
+                </div>
+                <div class="detail-header">
+                    <h1 class="detail-title"><%= advice.placeName %></h1>
+                    <div class="detail-meta">
+                        <div class="meta-item">
+                            <i class="lni lni-eye"></i>
+                            <span>ยอดเข้าชม: <%= advice.viewCount %></span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="lni lni-heart"></i>
+                            <span>ถูกใจ: <%= advice.likes %></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-content">
+                    <%- advice.fullDescription %>
+                </div>
+                
+                <div class="detail-actions">
+                    <a href="/advicetwo/edit/<%= advice.id %>" class="action-btn edit-action">
+                        <i class="lni lni-pencil"></i> 
+                        <span>แก้ไข</span>
+                    </a>
+                    <button onclick="deleteAdvice(<%= advice.id %>)" class="action-btn delete-action">
+                        <i class="lni lni-trash-can"></i> 
+                        <span>ลบ</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Enhanced Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="confirm">ยืนยันการลบ</h3>
+            </div>
+            <div class="modal-body">
+                <p class="modal-message">คุณต้องการลบคำแนะนำนี้หรือไม่?</p>
+                <div class="caution-box">
+                    <i class="lni lni-alarm"></i>
+                    <p>การดำเนินการนี้ไม่สามารถเรียกคืนได้ และข้อมูลทั้งหมดจะถูกลบออกจากระบบ</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="closeDeleteModal()">
+                    <i class="lni lni-close"></i> ยกเลิก
+                </button>
+                <button class="confirm-btn" id="confirmDelete">
+                    <i class="lni lni-trash-can"></i> ยืนยันการลบ
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let selectedAdviceId = null;
+        
+        function deleteAdvice(adviceId) {
+            // Store the ID and show modal
+            selectedAdviceId = adviceId;
+            document.getElementById('deleteModal').classList.add('active');
+        }
+        
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.remove('active');
+        }
+        
+        // Set up confirm button
+        document.getElementById('confirmDelete').addEventListener('click', function() {
+            if (selectedAdviceId) {
+                performDelete(selectedAdviceId);
+                closeDeleteModal();
+            }
+        });
+        
+        function performDelete(adviceId) {
+            fetch(`/advicetwo/delete/${adviceId}`, {
+                method: 'DELETE',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Redirect to advice list after successful delete
+                    window.location.href = '/advicetwo?notification=' + encodeURIComponent('ลบคำแนะนำเรียบร้อยแล้ว') + '&type=success';
+                } else {
+                    showNotification('ไม่สามารถลบคำแนะนำได้', 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showNotification('เกิดข้อผิดพลาดในการลบคำแนะนำ', 'error');
+            });
+        }
+        
+        // Notification system
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            
+            const icon = type === 'success' 
+                ? '<i class="lni lni-checkmark-circle"></i>' 
+                : '<i class="lni lni-warning"></i>';
+                
+            notification.innerHTML = `${icon} <span>${message}</span>`;
+            document.body.appendChild(notification);
+            
+            // Show the notification
+            setTimeout(() => {
+                notification.classList.add('show');
+                
+                // Hide after delay
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    setTimeout(() => notification.remove(), 300);
+                }, 3000);
+            }, 10);
+        }
+    </script>
+</body>
+</html>

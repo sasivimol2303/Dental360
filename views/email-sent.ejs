@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>กรุณาตรวจสอบอีเมล</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Prompt', sans-serif; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center p-4">
+    <div class="w-full max-w-md">
+        <!-- Email Sent Card -->
+        <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+            <!-- Logo and Title -->
+            <div class="text-center space-y-4">
+                <img src="/images/loginLogo.png" alt="Dental360 Logo" class="h-16 mx-auto">
+                <h1 class="text-2xl font-semibold text-gray-800">กรุณาตรวจสอบอีเมล</h1>
+                <div class="h-1 w-16 bg-purple-800 mx-auto rounded-full"></div>
+            </div>
+
+
+            <!-- Email Icon -->
+            <div class="text-center my-8">
+                <i class="fas fa-envelope text-6xl text-purple-800 float-animation"></i>
+            </div>
+
+
+            <!-- Email Message -->
+            <div class="space-y-6 text-center">
+                <div class="space-y-2">
+                    <p class="text-gray-600">
+                        เราได้ส่งลิงก์สำหรับรีเซ็ตรหัสผ่านไปยัง
+                    </p>
+                    <p class="text-purple-600 font-medium text-lg">
+                        <%= email %>
+                    </p>
+                </div>
+
+
+                <!-- Instructions -->
+                <div class="space-y-4 text-sm text-gray-600">
+                    <p class="bg-blue-50 p-4 rounded-xl">
+                        กรุณาตรวจสอบกล่องจดหมายของคุณ และคลิกที่ลิงก์ในอีเมลเพื่อดำเนินการรีเซ็ตรหัสผ่าน
+                    </p>
+                    <p class="bg-gray-50 p-4 rounded-xl">
+                        หากคุณไม่พบอีเมลในกล่องจดหมาย กรุณาตรวจสอบในโฟลเดอร์จดหมายขยะ (Spam folder)
+                    </p>
+                </div>
+
+
+                <!-- Action Buttons -->
+                <div class="space-y-4 pt-4">
+                    <a href="/reset-password"
+                       class="block w-full bg-purple-600 text-white py-3 px-6 rounded-xl
+                              hover:bg-purple-800 transition-all duration-200 font-medium
+                              transform hover:scale-[1.02] focus:outline-none focus:ring-2
+                              focus:ring-blue-500 focus:ring-offset-2 shadow-md">
+                        ย้อนกลับ
+                    </a>
+                   
+                    <p class="text-gray-600">
+                        จำรหัสผ่านได้แล้ว?
+                        <a href="/login"
+                           class="text-purple-600 hover:text-purple-800 font-medium transition-colors">
+                            เข้าสู่ระบบ
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

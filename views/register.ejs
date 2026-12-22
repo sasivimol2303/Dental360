@@ -1,0 +1,201 @@
+<!-- register.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Page</title>
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel='stylesheet' href='/stylesheets/register.css' />
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="logo-container">
+        <p>Dental360</p>
+    </div>
+
+    <div class="container">
+        <form action="/register" method="post" id="registerForm">
+            <h1 class="registerTitle">สมัครสมาชิก</h1>
+
+            <div class="form-group">
+                <label for="name">ชื่อ:</label>
+                <input type="text" id="name" name="name" placeholder="ชื่อ*" oninput="validateName()" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">อีเมล:</label>
+                <input type="email" id="email" name="email" placeholder="ที่อยู่อีเมล*" oninput="validateEmail()" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">รหัสผ่าน:</label>
+                <div class="password-container">
+                    <input type="password" id="password" name="password" placeholder="รหัสผ่าน*" oninput="validatePassword()" required>
+                    <span class="password-toggle" onclick="togglePassword('password')"><i class="far fa-eye"></i></span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">ยืนยันรหัสผ่าน:</label>
+                <div class="password-container">
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="ยืนยันรหัสผ่าน*" oninput="validateConfirmPassword()" required>
+                    <span class="password-toggle" onclick="togglePassword('confirmPassword')"><i class="far fa-eye"></i></span>
+                </div>
+            </div>
+            
+            <p id="errorMessage" style="color: red;"></p>
+
+            <button type="submit">สมัครสมาชิก</button>
+
+            <div class="separator">
+                <span>หรือ</span>
+            </div>
+            
+            <a href="/auth/google" class="social-btn google-btn">
+                <i class="fab fa-google"></i>
+                <span>ดำเนินการต่อด้วย Google</span>
+            </a>
+            
+            <a href="/auth/line" class="social-btn line-btn">
+                <i class="fab fa-line"></i>
+                <span>ดำเนินการต่อด้วย LINE</span>
+            </a>
+
+            <p class="Signin">มีบัญชีอยู่แล้ว? <a href="/loginGroup">เข้าสู่ระบบ</a></p>
+        </form>
+    </div>
+
+    <script>
+        function togglePassword(id) {
+            const passwordInput = document.getElementById(id);
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            
+            const toggleIcon = document.querySelector(`#${id} ~ .password-toggle i`);
+            toggleIcon.className = type === 'password' ? 'far fa-eye' : 'far fa-eye-slash';
+        }
+
+        // ฟังก์ชันตรวจสอบชื่อแบบเรียลไทม์
+        function validateName() {
+            const name = document.getElementById('name').value.trim();
+            const errorMessage = document.getElementById('errorMessage');
+            
+            if (!name) {
+                errorMessage.textContent = 'กรุณากรอกชื่อ';
+                return false;
+            }
+            
+            if (name.length < 2) {
+                errorMessage.textContent = 'ชื่อต้องมีความยาวอย่างน้อย 2 ตัวอักษร';
+                return false;
+            }
+            
+            errorMessage.textContent = '';
+            return true;
+        }
+
+        // ฟังก์ชันตรวจสอบอีเมลแบบเรียลไทม์
+        function validateEmail() {
+            const email = document.getElementById('email').value.trim();
+            const errorMessage = document.getElementById('errorMessage');
+            
+            if (!email) {
+                errorMessage.textContent = 'กรุณากรอกอีเมล';
+                return false;
+            }
+            
+            // ตรวจสอบรูปแบบอีเมล
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                errorMessage.textContent = 'รูปแบบอีเมลไม่ถูกต้อง';
+                return false;
+            }
+            
+            errorMessage.textContent = '';
+            return true;
+        }
+
+        // ฟังก์ชันตรวจสอบรหัสผ่านแบบเรียลไทม์
+        function validatePassword() {
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+            
+            if (!password) {
+                errorMessage.textContent = 'กรุณากรอกรหัสผ่าน';
+                return false;
+            }
+            
+            if (password.length < 6) {
+                errorMessage.textContent = 'รหัสผ่านต้องมีความยาวอย่างน้อย 6 ตัวอักษร';
+                return false;
+            }
+            
+            validateConfirmPassword(); // ตรวจสอบรหัสผ่านยืนยันอีกครั้งเมื่อรหัสผ่านหลักเปลี่ยน
+            errorMessage.textContent = '';
+            return true;
+        }
+        
+        // ฟังก์ชันตรวจสอบการยืนยันรหัสผ่าน
+        function validateConfirmPassword() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const errorMessage = document.getElementById('errorMessage');
+            
+            if (!confirmPassword) {
+                errorMessage.textContent = 'กรุณายืนยันรหัสผ่าน';
+                return false;
+            }
+            
+            if (password !== confirmPassword) {
+                errorMessage.textContent = 'รหัสผ่านไม่ตรงกัน';
+                return false;
+            }
+            
+            errorMessage.textContent = '';
+            return true;
+        }
+
+        // แสดงข้อผิดพลาดถ้ามี
+        const urlParams = new URLSearchParams(window.location.search);
+        const error = urlParams.get('error');
+        if (error) {
+            const errorMessage = document.getElementById('errorMessage');
+            if (error === 'duplicate') {
+                errorMessage.textContent = 'อีเมลนี้ถูกใช้งานแล้ว';
+            } else if (error === 'password') {
+                errorMessage.textContent = 'รหัสผ่านไม่ตรงกัน';
+            } else if (error === 'invalid_email') {
+                errorMessage.textContent = 'รูปแบบอีเมลไม่ถูกต้อง';
+            } else if (error === 'invalid_password') {
+                errorMessage.textContent = 'รหัสผ่านต้องมีความยาวอย่างน้อย 6 ตัวอักษร';
+            } else if (error === 'server') {
+                errorMessage.textContent = 'เกิดข้อผิดพลาดในระบบ กรุณาลองใหม่อีกครั้ง';
+            }
+        }
+
+        // เพิ่มการตรวจสอบฟอร์มก่อนส่ง
+        document.getElementById('registerForm').addEventListener('submit', function(event) {
+            // รีเซ็ตข้อความแสดงข้อผิดพลาด
+            const errorMessage = document.getElementById('errorMessage');
+            errorMessage.textContent = '';
+            
+            // ตรวจสอบทุกฟิลด์
+            const isNameValid = validateName();
+            const isEmailValid = validateEmail();
+            const isPasswordValid = validatePassword();
+            const isConfirmPasswordValid = validateConfirmPassword();
+            
+            if (!isNameValid || !isEmailValid || !isPasswordValid || !isConfirmPasswordValid) {
+                event.preventDefault();
+            }
+        });
+    </script>
+</body>
+
+</html>

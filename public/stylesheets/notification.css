@@ -1,0 +1,242 @@
+/* สไตล์สำหรับการแจ้งเตือนแชท */
+
+.notification-item {
+  display: flex;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.notification-item.unread {
+  background-color: #f0f4ff;
+  border-left: 3px solid #1890ff;
+}
+
+.notification-item.read {
+  background-color: #ffffff;
+}
+
+.notification-link {
+  display: flex;
+  width: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+.notification-link:hover {
+  background-color: #f8f9fa;
+}
+
+.notification-icon {
+  width: 40px;
+  height: 40px;
+  margin-right: 10px;
+  position: relative;
+}
+
+.notification-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #f0f2f5;
+}
+
+.notification-content {
+  flex: 1;
+}
+
+.notification-content h5 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.notification-content p {
+  margin: 5px 0;
+  font-size: 13px;
+  color: #666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+
+.notification-content small {
+  font-size: 11px;
+  color: #999;
+}
+
+.notification-mark-read {
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  padding: 5px;
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.notification-item:hover .notification-mark-read {
+  opacity: 1;
+}
+
+#notificationCount {
+  transition: all 0.3s ease;
+}
+
+.notification-pulse {
+  animation: pulse 0.5s 2;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.notification-list {
+  width: 320px; /* เพิ่มความกว้าง */
+  max-height: 450px; /* เพิ่มความสูง */
+  overflow-y: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  background: white;
+  position: absolute;
+  top: 45px;
+  right: 0;
+  z-index: 1000;
+  border: none;
+}
+
+.notification-list.hidden {
+  display: none;
+}
+
+#notificationItemsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* เพิ่ม CSS เพื่อปรับแต่งรายการแจ้งเตือนเมื่อไม่มีรายการ */
+.notification-empty {
+  padding: 20px;
+  text-align: center;
+  color: #666;
+  font-style: italic;
+}
+
+/* ปรับแต่งปุ่มแจ้งเตือนเมื่อมีการแจ้งเตือนใหม่ */
+#notificationButton.has-new::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  background-color: #ff4d4f;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+/* Message content styling */
+.notification-message-preview {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #333;
+    margin: 2px 0;
+    font-size: 13px;
+}
+
+/* Badge for messages with images */
+.notification-badge {
+    background-color: #0084ff;
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 12px;
+}
+
+.notification-badge i {
+    font-size: 12px;
+}
+
+/* Unread styling enhancement */
+.notification-item.unread .notification-message-preview {
+    font-weight: 500;
+    color: #000;
+}
+
+/* เพิ่มสไตล์สำหรับสถานะกำลังโหลด */
+.notification-loading {
+    padding: 15px;
+    text-align: center;
+    color: #666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notification-loading::before {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #ddd;
+    border-top: 2px solid #0084ff;
+    border-radius: 50%;
+    margin-right: 10px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ปรับปรุงจำนวนการแจ้งเตือน */
+.icon-button__badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    padding: 2px 5px;
+    border-radius: 50%;
+    background: red;
+    color: white;
+    font-size: 10px;
+    min-width: 15px;
+    height: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.TitleNoti {
+    padding: 10px 15px;
+    font-weight: 600;
+    border-bottom: 1px solid #eee;
+    margin: 0;
+    background-color: #f8f9fa;
+}

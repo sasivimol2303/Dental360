@@ -1,0 +1,90 @@
+<!-- loginGroup -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Group จะไม่ใช้</title>
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel='stylesheet' href='/stylesheets/loginGroup.css' />
+</head>
+<body>
+
+    <div class="logo-container">
+        <p>Dental360777</p>
+    </div>
+
+    <div class="container">
+        
+        <form action="/login" method="post">
+
+            <h1 class="loginTitle">เข้าสู่ระบบ</h1>
+
+            <label for="email">อีเมล:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="password">รหัสผ่าน:</label>
+            <div class="password-container">
+                <input type="password" id="password" name="password" required>
+                <span class="password-toggle" onclick="togglePassword('password')"><i class="far fa-eye"></i></span>
+            </div>
+            <p id="errorMessage" style="color: red;"></p>
+
+            <div class="resetpassword">
+               <a href="/resetpassword">ลืมรหัสผ่าน?</a>
+            </div>
+
+            <button type="submit">เข้าสู่ระบบ</button>
+
+            <div class="separator">
+                <span>หรือ</span>
+            </div>
+            
+            <a href="/auth/google" class="google-login-btn">
+                <i class="fab fa-google"></i>
+                <span>เข้าสู่ระบบด้วย Google</span>
+            </a>
+            
+            <a href="/auth/line" class="line-login-btn">
+                <i class="fab fa-line"></i>
+                <span>เข้าสู่ระบบด้วย LINE</span>
+            </a>
+
+            <p class="Signup">ยังไม่มีบัญชีใช่ไหม? <a href="/register">สมัครสมาชิก</a></p>
+        </form>
+    </div>
+
+    <script src="/javascripts/login.js"></script>
+    
+    <script>
+        function togglePassword(id) {
+            const passwordInput = document.getElementById(id);
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            
+            const toggleIcon = document.querySelector('.password-toggle i');
+            toggleIcon.className = type === 'password' ? 'far fa-eye' : 'far fa-eye-slash';
+            toggleIcon.style.width = '16px';
+            toggleIcon.style.height = '16px';
+        }
+
+        // แสดงข้อผิดพลาดถ้ามี
+        const urlParams = new URLSearchParams(window.location.search);
+        const error = urlParams.get('error');
+        if (error) {
+            const errorMessage = document.getElementById('errorMessage');
+            if (error === 'invalid') {
+                errorMessage.textContent = 'อีเมลหรือรหัสผ่านไม่ถูกต้อง';
+            } else if (error === 'notfound') {
+                errorMessage.textContent = 'ไม่พบบัญชีผู้ใช้นี้';
+            }
+        }
+    </script>
+
+</body>
+</html>
+

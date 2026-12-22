@@ -1,0 +1,84 @@
+<% if (chatMessages.length > 0) { %>
+    <% 
+    // Helper function to extract image from message text
+    function extractImageFromMessage(message) {
+        if (!message) return { messageText: '', hasImage: false };
+        
+        // Regex to handle different formats and variations
+        const imageRegex = /\[Image:\s*([^\]]+)\]/;
+        const match = message.match(imageRegex);
+        
+        if (match) {
+            // Remove the [Image: URL] text from the message completely
+            const messageText = message.replace(imageRegex, '').trim();
+            return { 
+                messageText: messageText || 'รูปภาพ', 
+                hasImage: true 
+            };
+        }
+        
+        return { messageText: message, hasImage: false };
+    }
+    %>
+    
+    <% chatMessages.forEach(chat => { %>
+        <% if (chat.user_id) { %>
+            <% 
+            // Process message to remove image references
+            const extractedMessage = extractImageFromMessage(chat.message);
+            const displayMessage = extractedMessage.messageText || (extractedMessage.hasImage ? 'รูปภาพในแชท' : '');
+            
+            // Determine message status text and class
+            const statusClass = chat.is_read ? 'read-status read' : 'read-status unread';
+            const statusIcon = chat.is_read ? 'fa-check-double' : 'fa-check';
+            const statusText = (chat.receiver_type === 'user' && chat.is_read) ? 'อ่านแล้ว' : '';
+            %>
+            <a href="/adminChatID?senderId=<%= chat.user_id %>">
+                <div class="chat-box">
+                    <div>
+                        <div>
+                            <img src="/<%= chat.sender_image || 'default-image.png' %>" alt="User Image">
+                            <div>
+                                <strong>
+                                    <%= chat.sender_name %>
+                                </strong>
+                                <p class="status">
+                                    <%= chat.receiver_type==='user' ? '(ตอบกลับล่าสุด)'
+                                        : '(ข้อความล่าสุด)' %>
+                                </p>
+                            </div>
+                        </div>
+                        <small data-timestamp="<%= chat.created_at %>">
+                            <%= chat.relativeTime %>
+                            <% if (chat.receiver_type === 'user') { %>
+                                <span class="<%= statusClass %>">
+                                    <i class="fas <%= statusIcon %>"></i>
+                                    <span><%= statusText %></span>
+                                </span>
+                            <% } %>
+                        </small>
+                    </div>
+                    <div>
+                        <p>
+                            <% if (extractedMessage.hasImage && !extractedMessage.messageText) { %>
+                                <i class="lni lni-image"></i> รูปภาพในแชท
+                            <% } else if (extractedMessage.hasImage) { %>
+                                <%= displayMessage %> <i class="lni lni-image"></i>
+                            <% } else { %>
+                                <%= displayMessage %>
+                            <% } %>
+                        </p>
+                    </div>
+                </div>
+            </a>
+        <% } %>
+    <% }) %>
+<% } else { %>
+    <div class="no-chats">
+        <div class="no-results-icon">
+            <i class="lni lni-comments"></i>
+        </div>
+        <h3>ไม่มีข้อความ</h3>
+        <p>ยังไม่มีการสนทนากับผู้ใช้</p>
+    </div>
+<% } %>

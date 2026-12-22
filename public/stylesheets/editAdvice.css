@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+    font-family: 'Prompt', sans-serif;
+}
+
+.container {
+    display: flex;
+    min-width: 100%; /* ใช้ min-width แทน width */
+}
+
+.viewer {
+    justify-content: center; /* Center the content horizontally */
+    align-items: center; /* Center the content vertically */
+}
+
+
+
+.divnavAdmin {
+    background-color: #ffffff;
+    top: 0;
+    width: 1210px;
+    max-width: 1465px; /* ความกว้างสูงสุด */
+    height: 60px;
+    box-shadow: 0 4px 8px rgba(86, 86, 86, 0.1); /* Add shadow */
+    margin-left: 290px; /* ปรับการขยับซ้าย */
+    display: flex;
+    justify-content: space-between; /* จัดข้อมูลให้อยู่ทางขวาและซ้าย */
+    align-items: center; /* จัดเนื้อหาตรงกลางแนวตั้ง */
+    padding: 0 20px; /* เพิ่มระยะห่างระหว่างข้อมูล */
+    margin-top: 20px;
+    border-radius: 6px;
+}
+
+.dataAdmin {
+    margin: 0; /* ลบ margin ทั้งหมด */
+}
+
+.center {
+    width: 1210px; /* Adjust the width as needed */
+    padding: 10px;
+    border-radius: 10px; /* Add rounded corners */
+    box-shadow: 0 4px 8px rgba(86, 86, 86, 0.1); /* Add shadow */
+    background-color: #ffffff;
+    margin-left: 290px;
+    margin-top: 30px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+}
+
+/* ตกแต่ง form */
+form {
+    width: 1000px;
+    margin-top: 0px;
+}
+
+/* สไตล์ของ label */
+label {
+    font-weight: bold; /* ทำให้ข้อความ label หนาขึ้น */
+}
+
+/* ตกแต่ง input และ textarea */
+input[type="text"],
+textarea {
+    width: 100%; /* กำหนดความกว้างของ input และ textarea */
+    padding: 10px; /* เพิ่มระยะห่างของข้อความภายใน input และ textarea */
+    margin-bottom: 10px; /* เพิ่มระยะห่างด้านล่างของ input และ textarea */
+    border-radius: 5px; /* ทำให้มุมของ input และ textarea เป็นรูปโค้ง */
+    border: 1px solid #ccc; /* เพิ่มเส้นขอบสีเทาให้กับ input และ textarea */
+}
+
+/* ตกแต่ง input file */
+input[type="file"] {
+    margin-top: 10px; /* เพิ่มระยะห่างด้านบนของ input file */
+}
+
+/* ตกแต่งปุ่ม submit */
+button[type="submit"] {
+    padding: 10px 20px; /* กำหนดขนาดของปุ่ม */
+    background-color: #007bff; /* กำหนดสีพื้นหลังของปุ่ม */
+    color: #fff; /* กำหนดสีข้อความของปุ่ม */
+    border: none; /* ลบเส้นขอบของปุ่ม */
+    border-radius: 5px; /* เพิ่มขอบโค้งให้กับปุ่ม */
+    cursor: pointer; /* เปลี่ยนเคอร์เซอร์เป็นชี้เมาส์เมื่อชี้ที่ปุ่ม */
+    transition: background-color 0.3s; /* เพิ่มเอฟเฟ็กต์ transition เมื่อชี้ที่ปุ่ม */
+}
+/* ตอนชี้ที่ปุ่ม submit */
+button[type="submit"]:hover {
+    background-color: #0056b3; /* กำหนดสีพื้นหลังของปุ่มเมื่อชี้ที่ปุ่ม */
+}
+/* กำหนดแบบฟอร์มที่จะอยู่ตรงกลาง */
+
+.sub{
+    text-align: center;
+}

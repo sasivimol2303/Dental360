@@ -1,0 +1,86 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap'); */
+
+body {
+    font-family: 'Prompt', sans-serif;
+}
+
+
+/* .viewer {
+    justify-content: center;
+    align-items: center; 
+} */
+
+.containerprofile {
+    width: 1000px; 
+    height: 550px;
+    padding: 20px;
+    border-radius: 10px; 
+    box-shadow: 0px 50px 50px rgba(48, 48, 48, 0.1); 
+    border: 1px solid rgb(214, 214, 214); 
+    margin: auto; 
+    margin-top: 60px;
+    
+}
+
+.contactus {
+    margin-bottom: 20px;
+}
+
+.myinformation{
+    font-weight: bold;
+    font-size: 30px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.contactus {
+    margin-bottom: 20px;
+    margin-left: 70px;
+    margin-top: 40px;
+}
+
+.contactus p {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #333; /* เลือกสีของข้อความตามที่ต้องการ */
+    
+}
+
+.buttonclass{
+    text-align: center;
+    margin: 80px auto;
+}
+
+button{
+    /* width: 100px; */
+    /* max-width: 300px;  */
+    margin: 300px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff; 
+    background-color: #904BAC; 
+    border: none;
+    padding: 15px 40px;   
+}
+
+.breadcrumb{
+    margin-left: 70px;
+    margin-top: 30px;
+}
+.breadcrumb-item a {
+    /* color: #992799; */
+    text-decoration: none;
+}
+.breadcrumb-item a:hover {
+    color: black;
+}
+
+
+
+
+
+
+
+
+
+

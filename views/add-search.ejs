@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Search Data</title>
+    <link rel="stylesheet" href="/stylesheets/addSearch.css">
+    <link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+    <div class="container">
+        <%- include('partials/navAdmin.ejs') %>
+        <div id="main-content">
+            <div class="containerprofile">
+                <div class="pathCreateAdvice">
+                    <a href="/searchall">ค้นหาตำแหน่ง</a> / เพิ่มค้นหาตำแหน่ง
+                </div>
+                <div class="containerAdd">
+                    <p class="advidehead">เพิ่มค้นหาตำแหน่ง</p>
+                </div>
+
+                <!-- Display Success or Error Message -->
+                <% if (message && message.text) { %>
+                    <div class="alert <%= message.type %>">
+                        <%= message.text %>
+                    </div>
+                <% } %>
+
+                <form id="searchForm" action="/addLocation" method="POST">
+                    <div class="form-group">
+                        <label for="position">ชื่อตำแหน่ง:</label>
+                        <input type="text" id="position" name="position" placeholder="Enter position name" required class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">ที่ตั้ง:</label>
+                        <input type="text" id="location" name="location" placeholder="Enter location" required class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="link">ลิงค์ (URL):</label>
+                        <input type="url" id="link" name="link" placeholder="Enter link (optional)" required class="form-control">
+                    </div>
+                    
+                    <div class="button-container">
+                        <button type="button" id="saveButton">บันทึก</button>
+                        <button type="button" id="cancelButton">ยกเลิก</button>
+                    </div>
+                </form>
+
+                <!-- ยกเลิก -->
+                <div class="modal-overlay" id="cancelPopup">
+                    <div class="modal-container">
+                        <div class="modal-header">
+                            <h3 class="confirm">ยืนยันการยกเลิก</h3>
+                        </div>
+                        <div class="modal-body">
+                            <p class="modal-message">คุณต้องการยกเลิกการเพิ่มข้อมูลค้นหาหรือไม่?</p>
+                            <div class="caution-box">
+                                <i class="lni lni-alarm"></i>
+                                <p>หากคุณยกเลิก ข้อมูลที่กรอกจะไม่ถูกบันทึก</p>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="cancel-btn" id="closePopup">
+                                <i class="lni lni-close"></i> ปิด
+                            </button>
+                            <button class="confirm-btn" id="confirmCancel">
+                                <i class="lni lni-checkmark"></i> ตกลง
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- บันทึก -->
+                <div class="modal-overlay" id="savePopup">
+                    <div class="modal-container">
+                        <div class="modal-header">
+                            <h3 class="confirm">ยืนยันการบันทึก</h3>
+                        </div>
+                        <div class="modal-body">
+                            <p class="modal-message">คุณต้องการบันทึกข้อมูลค้นหาใหม่นี้หรือไม่?</p>
+                            <div class="caution-box success-box">
+                                <i class="lni lni-checkmark"></i>
+                                <p>เมื่อยืนยันแล้ว ข้อมูลค้นหาจะถูกเพิ่มเข้าสู่ระบบ</p>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="cancel-btn" id="closeSavePopup">
+                                <i class="lni lni-close"></i> ปิด
+                            </button>
+                            <button class="confirm-btn save-confirm-btn" id="confirmSave">
+                                <i class="lni lni-checkmark"></i> ยืนยันการบันทึก
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- แจ้งเตือนกรณีข้อมูลไม่ครบ -->
+                <div class="modal-overlay" id="validationPopup">
+                    <div class="modal-container">
+                        <div class="modal-header">
+                            <h3 class="confirm">ข้อมูลไม่ครบถ้วน</h3>
+                        </div>
+                        <div class="modal-body">
+                            <p class="modal-message" id="validationMessage">กรุณากรอกข้อมูลให้ครบถ้วน</p>
+                            <div class="caution-box warning-box">
+                                <i class="lni lni-warning"></i>
+                                <p>กรุณาตรวจสอบและกรอกข้อมูลที่จำเป็นให้ครบถ้วน</p>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="confirm-btn warning-confirm-btn" id="closeValidation">
+                                <i class="lni lni-checkmark"></i> ตกลง
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ฟังก์ชั่นสำหรับจัดการ popup ทั้งหมด
+        function setupPopupHandlers() {
+            // ฟังก์ชั่นแสดง popup
+            function showPopup(popupId) {
+                document.getElementById(popupId).classList.add('active');
+            }
+            
+            // ฟังก์ชั่นซ่อน popup
+            function hidePopup(popupId) {
+                document.getElementById(popupId).classList.remove('active');
+            }
+            
+            // === การจัดการ Popup การยกเลิก ===
+            document.getElementById('cancelButton').addEventListener('click', () => showPopup('cancelPopup'));
+            document.getElementById('closePopup').addEventListener('click', () => hidePopup('cancelPopup'));
+            document.getElementById('confirmCancel').addEventListener('click', () => {
+                window.location.href = '/searchall'; // เปลี่ยนเส้นทางไปยังหน้า "ค้นหาตำแหน่ง"
+            });
+
+            // === การจัดการ Popup การบันทึก ===
+            document.getElementById('saveButton').addEventListener('click', () => {
+                // ตรวจสอบว่าฟอร์มถูกกรอกครบถ้วนหรือไม่
+                const position = document.getElementById('position').value.trim();
+                const location = document.getElementById('location').value.trim();
+                const link = document.getElementById('link').value.trim();
+                
+                if (!position) {
+                    document.getElementById('validationMessage').textContent = 'กรุณากรอกชื่อตำแหน่ง';
+                    showPopup('validationPopup');
+                    return;
+                }
+                
+                if (!location) {
+                    document.getElementById('validationMessage').textContent = 'กรุณากรอกที่ตั้ง';
+                    showPopup('validationPopup');
+                    return;
+                }
+                
+                if (!link) {
+                    document.getElementById('validationMessage').textContent = 'กรุณากรอกลิงค์ URL';
+                    showPopup('validationPopup');
+                    return;
+                }
+                
+                showPopup('savePopup');
+            });
+            
+            document.getElementById('closeSavePopup').addEventListener('click', () => hidePopup('savePopup'));
+            document.getElementById('confirmSave').addEventListener('click', () => {
+                // ส่งฟอร์ม
+                document.getElementById('searchForm').submit();
+            });
+
+            // === การจัดการ Popup Validation ===
+            document.getElementById('closeValidation').addEventListener('click', () => {
+                hidePopup('validationPopup');
+            });
+        }
+
+        // เรียกใช้ฟังก์ชั่นเมื่อ DOM โหลดเสร็จ
+        document.addEventListener('DOMContentLoaded', setupPopupHandlers);
+    </script>
+</body>
+</html>

@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แชทกับผู้ใช้</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Line Icons -->
+    <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet" />
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="/stylesheets/adminChatInterface.css">
+</head>
+
+<body>
+    
+
+    <div class="container">
+        <%- include('partials/navAdmin.ejs') %>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="chat-header">
+                        <a href="/adminChat" class="back-btn">
+                            <i class="fas fa-arrow-left"></i> กลับ
+                        </a>
+                        <img src="/<%= user.image || 'uploads/default-user.png' %>" alt="<%= user.name %>">
+                        <div>
+                            <h3><%= user.name %></h3>
+                            <small class="text-muted" id="status-indicator">กำลังแสดงการสนทนา</small>
+                        </div>
+                    </div>
+                    <div class="card-body p-0 chat-container">
+                        <div class="chat-messages" id="chat-messages">
+                            <% if (messages && messages.length > 0) { 
+                                // Helper function to extract image from message text (server-side)
+                                function extractImageFromMessage(message) {
+                                    if (!message) return { messageText: '', imageUrl: null };
+                                    
+                                    // Regex to handle different formats and variations
+                                    const imageRegex = /\[Image:\s*([^\]]+)\]/;
+                                    const match = message.match(imageRegex);
+                                    
+                                    if (match && match[1]) {
+                                        const imageUrl = match[1].trim();
+                                        // Remove the [Image: URL] text from the message completely
+                                        const messageText = message.replace(imageRegex, '').trim();
+                                        return { messageText, imageUrl };
+                                    }
+                                    
+                                    return { messageText: message, imageUrl: null };
+                                }
+                                
+                                // Group messages by date
+                                const messagesByDate = {};
+                                messages.forEach(message => {
+                                    const date = new Date(message.created_at);
+                                    const dateKey = date.toLocaleDateString('th-TH', {
+                                        year: 'numeric',
+                                        month: 'long',
+                                        day: 'numeric'
+                                    });
+                                    
+                                    if (!messagesByDate[dateKey]) {
+                                        messagesByDate[dateKey] = [];
+                                    }
+                                    
+                                    // Process message content before adding to the group
+                                    let messageContent = message.processed_message || message.message || '';
+                                    let imageUrl = message.image_url;
+                                    
+                                    // Extract image if needed
+                                    if (!message.processed_message && !message.image_url && messageContent.includes('[Image:')) {
+                                        const extracted = extractImageFromMessage(messageContent);
+                                        message.processed_message = extracted.messageText;
+                                        message.image_url = extracted.imageUrl;
+                                    }
+                                    
+                                    messagesByDate[dateKey].push(message);
+                                });
+                                
+                                // Render messages grouped by date
+                                Object.keys(messagesByDate).forEach(dateKey => {
+                            %>
+                                <!-- Date divider -->
+                                <div class="text-center my-3">
+                                    <span class="badge bg-light text-dark"><%= dateKey %></span>
+                                </div>
+                                
+                                <% 
+                                // Render messages for this date
+                                let lastSenderId = null;
+                                messagesByDate[dateKey].forEach((message, index) => {
+                                    const isAdmin = message.sender_id == admin.id;
+                                    const messageClass = isAdmin ? 'message-admin' : 'message-user';
+                                    const containerClass = isAdmin ? 'admin-message' : 'user-message';
+                                    
+                                    // Get sender info
+                                    const senderName = isAdmin ? admin.name : user.name;
+                                    const senderImage = isAdmin ? 
+                                        (admin.image ? `/${admin.image}` : '/uploads/default-user.png') :
+                                        (user.image ? `/${user.image}` : '/uploads/default-user.png');
+                                    
+                                    // Process time
+                                    const messageDate = new Date(message.created_at);
+                                    const timeString = messageDate.toLocaleTimeString('th-TH', { 
+                                        hour: '2-digit', 
+                                        minute: '2-digit' 
+                                    });
+                                    
+                                    // Get processed message content
+                                    let messageContent = message.processed_message || '';
+                                    let imageUrl = message.image_url;
+                                    
+                                    // If not already processed, extract image now
+                                    if (!message.processed_message && message.message && message.message.includes('[Image:')) {
+                                        const extracted = extractImageFromMessage(message.message);
+                                        messageContent = extracted.messageText;
+                                        imageUrl = extracted.imageUrl;
+                                    } else if (!message.processed_message) {
+                                        messageContent = message.message || '';
+                                    }
+                                    
+                                    // Determine if this is a new sender (for grouping messages)
+                                    const isNewSender = lastSenderId !== message.sender_id;
+                                    lastSenderId = message.sender_id;
+                                    
+                                    // Determine if this is the last message from this sender
+                                    const isLastInGroup = index === messagesByDate[dateKey].length - 1 || 
+                                                          messagesByDate[dateKey][index + 1].sender_id !== message.sender_id;
+                                %>
+                                    <div class="message-container <%= containerClass %> <%= isLastInGroup ? 'last-in-group' : '' %>" data-message-id="<%= message.id %>">
+                                        <% if (!isAdmin) { %>
+                                            <% if (isLastInGroup) { %>
+                                                <img src="<%= senderImage %>" class="sender-avatar" alt="<%= senderName %>">
+                                            <% } else { %>
+                                                <div style="width: 32px;"></div>
+                                            <% } %>
+                                        <% } else { %>
+                                            <div style="width: 32px;"></div>
+                                        <% } %>
+                                        
+                                        <div class="message-content">
+                                            <% if (!isAdmin && isLastInGroup) { %>
+                                                
+                                            <% } %>
+                                            
+                                            <div class="message <%= messageClass %>" 
+                                                data-bs-toggle="tooltip" 
+                                                data-bs-placement="<%= isAdmin ? 'left' : 'right' %>" 
+                                                title="<%= dateKey %> <%= timeString %>">
+                                                <% if (messageContent && messageContent.trim() !== '') { %>
+                                                    <div><%= messageContent %></div>
+                                                <% } %>
+                                                <% if (imageUrl) { %>
+                                                    <div>
+                                                        <img src="<%= imageUrl %>" class="chat-image" alt="รูปภาพในแชท" 
+                                                             onclick="window.open('<%= imageUrl %>', '_blank')">
+                                                    </div>
+                                                <% } %>
+                                            </div>
+                                            
+                                            <div class="message-time">
+                                                <% if (!isAdmin && isLastInGroup) { %>
+                                                    <%= timeString %>
+                                                <% } %>
+                                            </div>
+                                            
+                                            <% if (isAdmin) { %>
+                                                <% if (message.is_read) { %>
+                                                    <span class="read-text">อ่านแล้ว</span>
+                                                <% } else { %>
+                                                    <span class="sent-text">ส่งเมื่อ <%= timeString %></span>
+                                                <% } %>
+                                            <% } %>
+                                        </div>
+                                        
+                                        <% if (isAdmin) { %>
+                                            <% if (isLastInGroup) { %>
+                                                <img src="<%= senderImage %>" class="sender-avatar" alt="<%= senderName %>">
+                                            <% } else { %>
+                                                <div style="width: 32px;"></div>
+                                            <% } %>
+                                        <% } else { %>
+                                            <div style="width: 32px;"></div>
+                                        <% } %>
+                                    </div>
+                                <% }); %>
+                            <% }); %>
+                        <% } else { %>
+                            <div class="text-center my-4">
+                                <small class="text-muted">ยังไม่มีประวัติการสนทนา</small>
+                            </div>
+                        <% } %>
+                        </div>
+                        
+                        <div id="preview-container" class="mx-3 d-none">
+                            <div class="image-preview">
+                                <img id="image-preview" src="">
+                                <div class="remove-image" id="remove-image"><i class="fas fa-times"></i></div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input">
+                            <div class="input-group">
+                                <div class="input-actions">
+                                    <label for="image-upload" class="btn-icon">
+                                        <i class="far fa-image"></i>
+                                    </label>
+                                    <input type="file" id="image-upload" style="display: none" accept="image/*">
+                                </div>
+                                <input type="text" id="message-input" class="form-control" placeholder="พิมพ์ข้อความตอบกลับที่นี่..." autocomplete="off">
+                                <button id="send-button" class="btn-icon" disabled>
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br>
+
+    <!-- Socket.io -->
+    <script src="/socket.io/socket.io.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Client-side extractImageFromMessage function
+        function extractImageFromMessage(message) {
+            if (!message) return { messageText: '', imageUrl: null };
+            
+            // Regex to handle different formats and variations
+            const imageRegex = /\[Image:\s*([^\]]+)\]/;
+            const match = message.match(imageRegex);
+            
+            if (match && match[1]) {
+                const imageUrl = match[1].trim();
+                // Remove the [Image: URL] text from the message completely
+                const messageText = message.replace(imageRegex, '').trim();
+                return { messageText, imageUrl };
+            }
+            
+            return { messageText: message, imageUrl: null };
+        }
+
+        $(document).ready(function() {
+            // Connect to Socket.io
+            const socket = io();
+            const adminId = <%= admin.id %>;
+            const adminName = "<%= admin.name %>";
+            const adminImage = "/<%= admin.image || 'uploads/default-user.png' %>";
+            const userId = <%= user.id %>;
+            const userName = "<%= user.name %>";
+            const userImage = "/<%= user.image || 'uploads/default-user.png' %>";
+            let currentImageFile = null;
+            let imageUrl = null;
+            let lastSender = null;
+            
+            // Join admin's room for private messages
+            socket.emit('joinAdminRoom', adminId);
+            
+            // Load chat history - just scroll to bottom since server-side rendering is done
+            scrollToBottom();
+            updateLastMessageStatus();
+            
+            // Mark all messages from this user as read
+            socket.emit('markAsRead', {
+                userId,
+                adminId
+            });
+            
+            // Initialize tooltips
+            initializeTooltips();
+            
+            // Function to update which message shows the status
+            function updateLastMessageStatus() {
+                // Remove last-message class from all messages
+                $('.admin-message').removeClass('last-message');
+                
+                // Find the last admin message and add the class
+                const lastAdminMessage = $('.admin-message').last();
+                if (lastAdminMessage.length) {
+                    lastAdminMessage.addClass('last-message');
+                }
+            }
+            
+            // Enable/disable send button based on input
+            $('#message-input').on('input', function() {
+                const hasText = $(this).val().trim() !== '';
+                const hasImage = currentImageFile !== null;
+                $('#send-button').prop('disabled', !hasText && !hasImage);
+            });
+            
+            // Send message when button is clicked
+            $('#send-button').click(sendMessage);
+            
+            // Send message when Enter key is pressed
+            $('#message-input').keypress(function(e) {
+                if (e.which === 13 && !e.shiftKey) {
+                    e.preventDefault();
+                    if (!$('#send-button').prop('disabled')) {
+                        sendMessage();
+                    }
+                }
+            });
+            
+            // Image upload handling
+            $('#image-upload').change(function(e) {
+                console.log('Image selected');
+                const file = e.target.files[0];
+                if (file) {
+                    if (file.type.startsWith('image/')) {
+                        currentImageFile = file;
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            $('#image-preview').attr('src', e.target.result);
+                            $('#preview-container').removeClass('d-none');
+                            $('#send-button').prop('disabled', false);
+                        }
+                        reader.readAsDataURL(file);
+                    } else {
+                        alert('โปรดเลือกไฟล์รูปภาพเท่านั้น');
+                        $(this).val('');
+                    }
+                }
+            });
+            
+            // Remove image preview
+            $('#remove-image').click(function() {
+                currentImageFile = null;
+                imageUrl = null;
+                $('#image-upload').val('');
+                $('#preview-container').addClass('d-none');
+                $('#send-button').prop('disabled', $('#message-input').val().trim() === '');
+            });
+            
+            // Listen for new messages
+            socket.on('newMessage', function(data) {
+                console.log('New message received:', data);
+                
+                // Only process messages for this specific chat
+                if ((data.sender_id === userId && data.receiver_id === adminId) || 
+                    (data.sender_id === adminId && data.receiver_id === userId)) {
+                    const isAdmin = data.sender_id === adminId;
+                    
+                    // Check if message already exists in the chat to avoid duplicates
+                    const messageExists = $(`[data-message-id="${data.id}"]`).length > 0;
+                    if (!messageExists) {
+                        appendMessage({
+                            ...data,
+                            isAdmin
+                        });
+                        
+                        // If it's from the user, mark as read immediately (admin is viewing)
+                        if (!isAdmin) {
+                            socket.emit('markAsRead', {
+                                messageIds: [data.id],
+                                userId,
+                                adminId
+                            });
+                        }
+                        
+                        scrollToBottom();
+                    }
+                }
+            });
+            
+            // Listen for message status updates
+            socket.on('messageStatusUpdate', function(data) {
+                console.log('Message status update:', data);
+                
+                if (data.messageIds && data.messageIds.length) {
+                    // Update specific messages
+                    data.messageIds.forEach(messageId => {
+                        const messageContainer = $(`[data-message-id="${messageId}"]`);
+                        if (messageContainer.length) {
+                            const messageTime = messageContainer.find('.message-time');
+                            
+                            // Replace "ส่งเมื่อ" with "อ่านแล้ว"
+                            const sentTextEl = messageContainer.find('.sent-text');
+                            if (sentTextEl.length) {
+                                sentTextEl.replaceWith('<span class="read-text">อ่านแล้ว</span>');
+                            }
+                        }
+                    });
+                } else if (data.userId === userId) {
+                    // Update all pending messages for this user
+                    $('.message-container.admin-message').each(function() {
+                        const messageContainer = $(this);
+                        
+                        // Replace "ส่งเมื่อ" with "อ่านแล้ว"
+                        const sentTextEl = messageContainer.find('.sent-text');
+                        if (sentTextEl.length) {
+                            sentTextEl.replaceWith('<span class="read-text">อ่านแล้ว</span>');
+                        }
+                    });
+                }
+            });
+            
+            // Add user online/offline status monitoring
+            const checkUserOnlineStatus = function() {
+                socket.emit('checkUserOnline', { userId }, function(response) {
+                    if (response.online) {
+                        $('#status-indicator').html('<i class="fas fa-circle text-success"></i> ออนไลน์');
+                    } else {
+                        const lastSeen = response.lastSeen ? new Date(response.lastSeen) : null;
+                        if (lastSeen) {
+                            const timeAgo = formatTimeAgo(lastSeen);
+                            $('#status-indicator').html(`<i class="fas fa-circle text-secondary"></i> ออฟไลน์ - ออนไลน์ล่าสุด ${timeAgo}`);
+                        } else {
+                            $('#status-indicator').html('<i class="fas fa-circle text-secondary"></i> ออฟไลน์');
+                        }
+                    }
+                });
+            };
+            
+            // Check user status initially and periodically
+            checkUserOnlineStatus();
+            setInterval(checkUserOnlineStatus, 30000); // Every 30 seconds
+            
+            // Function to format "time ago" text
+            function formatTimeAgo(date) {
+                const now = new Date();
+                const diffMs = now - date;
+                const diffMinutes = Math.floor(diffMs / 60000);
+                
+                if (diffMinutes < 1) return 'เมื่อสักครู่';
+                if (diffMinutes < 60) return `${diffMinutes} นาทีที่แล้ว`;
+                
+                const diffHours = Math.floor(diffMinutes / 60);
+                if (diffHours < 24) return `${diffHours} ชั่วโมงที่แล้ว`;
+                
+                const diffDays = Math.floor(diffHours / 24);
+                if (diffDays < 30) return `${diffDays} วันที่แล้ว`;
+                
+                const diffMonths = Math.floor(diffDays / 30);
+                if (diffMonths < 12) return `${diffMonths} เดือนที่แล้ว`;
+                
+                const diffYears = Math.floor(diffMonths / 12);
+                return `${diffYears} ปีที่แล้ว`;
+            }
+            
+            // Function to send message
+            function sendMessage() {
+                const messageText = $('#message-input').val().trim();
+                
+                // Check if there's a message or an image to send
+                if (messageText === '' && !currentImageFile) {
+                    return;
+                }
+                
+                // If there's an image, upload it first
+                if (currentImageFile) {
+                    uploadImage(messageText);
+                } else {
+                    // Send text message only
+                    emitMessage(messageText);
+                }
+            }
+            
+            // Function to upload image - with debugging
+            function uploadImage(messageText) {
+                const formData = new FormData();
+                formData.append('image', currentImageFile);
+                
+                // Show loading indicator
+                $('#send-button').html('<i class="fas fa-spinner fa-spin"></i>').prop('disabled', true);
+                
+                console.log('Attempting to upload admin image...');
+                
+                $.ajax({
+                    url: '/api/admin/chat/upload-image',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        if (response.success) {
+                            imageUrl = response.imageUrl;
+                            console.log('Admin image uploaded successfully:', imageUrl);
+                            emitMessage(messageText, imageUrl);
+                        } else {
+                            alert('ไม่สามารถอัปโหลดรูปภาพได้: ' + response.message);
+                            $('#send-button').html('<i class="fas fa-paper-plane"></i>').prop('disabled', false);
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error uploading image:', error, xhr.responseText);
+                        alert('เกิดข้อผิดพลาดในการอัปโหลดรูปภาพ');
+                        $('#send-button').html('<i class="fas fa-paper-plane"></i>').prop('disabled', false);
+                    }
+                });
+            }
+            
+            // Function to emit message via socket
+            function emitMessage(messageText, imageUrl = null) {
+                // Prepare message content - include image in format [Image:url] if present
+                let fullMessage = messageText || '';
+                if (imageUrl) {
+                    fullMessage = fullMessage ? `${fullMessage} [Image:${imageUrl}]` : `[Image:${imageUrl}]`;
+                }
+                
+                console.log('Sending admin message to user ID:', userId);
+                console.log('Message content:', fullMessage);
+                console.log('Admin ID:', adminId);
+                
+                const messageData = {
+                    sender_id: adminId,
+                    senderId: adminId, // Include both formats for compatibility
+                    sender_username: adminName,
+                    senderUsername: adminName, // Include both formats for compatibility
+                    receiver_id: userId,
+                    receiverId: userId, // Include both formats for compatibility
+                    receiver_type: 'user', // Admin to user message
+                    message: fullMessage,
+                    sender_image: adminImage,
+                    senderImage: adminImage // Include both formats for compatibility
+                };
+                
+                // Log the outgoing message for debugging
+                console.log('Emitting adminMessage with data:', messageData);
+                
+                // Emit message event with callback for delivery confirmation
+                socket.emit('adminMessage', messageData, function(response) {
+                    if (response && response.success) {
+                        console.log('Message delivered with ID:', response.messageId);
+                        
+                        // Update the message with ID
+                        const lastMessages = $('.admin-message:not([data-message-id])');
+                        if (lastMessages.length) {
+                            const lastMessage = $(lastMessages[lastMessages.length - 1]);
+                            lastMessage.attr('data-message-id', response.messageId);
+                            
+                            // Update read status if user is online and viewing
+                            if (response.isRead) {
+                                const statusEl = lastMessage.find('.message-status');
+                                statusEl.removeClass('pending').addClass('read');
+                                statusEl.find('i').removeClass('fa-check').addClass('fa-check-double');
+                                statusEl.find('.read-status-text').text('อ่านแล้ว');
+                            }
+                        }
+                    } else {
+                        console.error('Failed to deliver message:', response ? response.error : 'Unknown error');
+                    }
+                });
+                
+                // Add message to the chat window (client-side rendering)
+                const clientMessageData = {
+                    ...messageData,
+                    created_at: new Date(),
+                    isAdmin: true,
+                    image_url: imageUrl,
+                    message: messageText // Show only text part in the UI
+                };
+                
+                appendMessage(clientMessageData);
+                
+                // Clear input and image preview
+                $('#message-input').val('');
+                currentImageFile = null;
+                $('#image-upload').val('');
+                $('#preview-container').addClass('d-none');
+                $('#send-button').html('<i class="fas fa-paper-plane"></i>').prop('disabled', true);
+                
+                scrollToBottom();
+            }
+            
+            // Function to append a message to the chat
+            function appendMessage(data) {
+                const isAdmin = data.isAdmin || data.sender_id === adminId;
+                const messageClass = isAdmin ? 'message-admin' : 'message-user';
+                const containerClass = isAdmin ? 'admin-message' : 'user-message';
+                
+                // Get sender name
+                const senderName = isAdmin ? adminName : userName;
+                
+                // Get sender image
+                const senderImage = isAdmin ? adminImage : userImage;
+                
+                // Process time
+                const date = new Date(data.created_at);
+                const timeString = formatTime(date);
+                const fullDateTime = formatFullDateTime(date);
+                
+                // Process message to extract image
+                let messageText = data.message || '';
+                let imageUrl = data.image_url;
+                
+                console.log('Processing message for display:', { messageText, imageUrl });
+                
+                // If no explicit image_url, try to extract from message
+                if (!imageUrl && messageText) {
+                    const extracted = extractImageFromMessage(messageText);
+                    messageText = extracted.messageText;
+                    imageUrl = extracted.imageUrl;
+                    console.log('Extracted from message:', { messageText, imageUrl });
+                }
+                
+                // Check if last message is from same sender for grouping
+                const lastContainer = $(`.${containerClass}`).last();
+                const showSenderInfo = lastContainer.length === 0 || 
+                                      !lastContainer.hasClass(containerClass);
+                
+                // Format the message HTML with improved formatting
+                let messageHTML = `
+                    <div class="message-container ${containerClass} ${data.id ? 'msg-'+data.id : ''}" ${data.id ? 'data-message-id="'+data.id+'"' : ''}>
+                        ${!isAdmin ? 
+                            (showSenderInfo ? `<img src="${senderImage}" class="sender-avatar" alt="${senderName}">` : '<div style="width: 32px;"></div>') : 
+                            '<div style="width: 32px;"></div>'}
+                        <div class="message-content">
+                            ${(!isAdmin && showSenderInfo) ? `<span class="sender-name">${senderName}</span>` : ''}
+                            <div class="message ${messageClass}" data-bs-toggle="tooltip" data-bs-placement="top" title="${fullDateTime}">
+                                ${messageText ? `<div>${messageText}</div>` : ''}
+                                ${imageUrl ? `<div><img src="${imageUrl}" class="chat-image" alt="รูปภาพในแชท" onclick="window.open('${imageUrl}', '_blank')"></div>` : ''}
+                            </div>
+                            <div class="message-time">
+                                ${!isAdmin && isLastInGroup ? timeString : ''}
+                            </div>
+                            ${isAdmin ? 
+                                `${data.is_read ? 
+                                    '<span class="read-text">อ่านแล้ว</span>' : 
+                                    '<span class="sent-text">ส่งเมื่อ ' + timeString + '</span>'}` : 
+                                ''}
+                        </div>
+                        ${isAdmin ? 
+                            (showSenderInfo ? `<img src="${senderImage}" class="sender-avatar" alt="${senderName}">` : '<div style="width: 32px;"></div>') : 
+                            '<div style="width: 32px;"></div>'}
+                    </div>
+                `;
+                
+                $('#chat-messages').append(messageHTML);
+                
+                // Update last message status after appending new message
+                updateLastMessageStatus();
+                
+                // Initialize tooltips
+                initializeTooltips();
+                
+                // Scroll to bottom
+                scrollToBottom();
+            }
+            
+            // Function to format date and time
+            function formatTime(dateObj) {
+                if (!(dateObj instanceof Date) || isNaN(dateObj)) {
+                    dateObj = new Date(dateObj);
+                }
+                
+                return dateObj.toLocaleTimeString('th-TH', { 
+                    hour: '2-digit', 
+                    minute: '2-digit' 
+                });
+            }
+            
+            // Function to format full date and time for tooltip
+            function formatFullDateTime(dateObj) {
+                if (!(dateObj instanceof Date) || isNaN(dateObj)) {
+                    dateObj = new Date(dateObj);
+                }
+                
+                return dateObj.toLocaleDateString('th-TH', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            }
+            
+            // Initialize Bootstrap tooltips
+            function initializeTooltips() {
+                const tooltips = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+                [...tooltips].map(tooltipEl => new bootstrap.Tooltip(tooltipEl));
+            }
+            
+            // Function to scroll to bottom of chat
+            function scrollToBottom() {
+                const chatMessages = document.getElementById('chat-messages');
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            // Mark messages as read when admin views them
+            socket.emit('adminViewingChat', {
+                userId: userId,
+                adminId: adminId
+            });
+            
+            // Add logging for socket events
+            socket.on('connect', function() {
+                console.log('Connected to socket.io server');
+            });
+            
+            socket.on('error', function(error) {
+                console.error('Socket error:', error);
+            });
+            
+            socket.on('adminMessageSent', function(data) {
+                console.log('Admin message sent confirmation:', data);
+            });
+            
+            socket.on('adminMessageError', function(data) {
+                console.error('Error sending admin message:', data);
+                alert('เกิดข้อผิดพลาดในการส่งข้อความ: ' + data.error);
+            });
+            
+            // Add some additional styles for message status
+            $("<style>")
+                .prop("type", "text/css")
+                .html(`
+                    .read-text {
+                        color: #4285f4;
+                        font-size: 0.8em;
+                    }
+                    .sent-text {
+                        color: #777;
+                        font-size: 0.8em;
+                    }
+                    .message-container:not(.last-in-group) {
+                        margin-bottom: 2px;
+                    }
+                    .message-container.last-in-group {
+                        margin-bottom: 16px;
+                    }
+                `)
+                .appendTo("head");
+            
+            // Add status indicator for when user is viewing the chat
+            socket.on('userViewingChat', function(data) {
+                if (data.userId === userId) {
+                    // Update the status indicator
+                    $('#status-indicator').html('<i class="fas fa-eye text-success"></i> ผู้ใช้กำลังดูข้อความ');
+                    
+                    // Update all admin messages to show as read
+                    $('.message-container.admin-message').each(function() {
+                        // Replace "ส่งเมื่อ" with "อ่านแล้ว"
+                        const sentTextEl = $(this).find('.sent-text');
+                        if (sentTextEl.length) {
+                            sentTextEl.replaceWith('<span class="read-text">อ่านแล้ว</span>');
+                        }
+                    });
+                }
+            });
+            
+            // Messenger animation for new messages
+            function animateNewMessage() {
+                const latestMessage = $('.message-container').last();
+                latestMessage.css('opacity', '0');
+                latestMessage.css('transform', 'translateY(10px)');
+                setTimeout(() => {
+                    latestMessage.css('transition', 'all 0.3s ease');
+                    latestMessage.css('opacity', '1');
+                    latestMessage.css('transform', 'translateY(0)');
+                }, 50);
+            }
+            
+            // Override the appendMessage function to add animation
+            const originalAppendMessage = appendMessage;
+            appendMessage = function(data) {
+                originalAppendMessage(data);
+                animateNewMessage();
+            };
+            
+            // Add typing indicator
+            let typingTimeout;
+            $('#message-input').on('input', function() {
+                clearTimeout(typingTimeout);
+                socket.emit('adminTyping', { userId });
+                
+                typingTimeout = setTimeout(() => {
+                    socket.emit('adminStoppedTyping', { userId });
+                }, 2000);
+            });
+            
+            // Listen for user typing events
+            socket.on('userTyping', function(data) {
+                if (data.userId === userId) {
+                    $('#status-indicator').html('<i class="fas fa-keyboard text-primary"></i> กำลังพิมพ์...');
+                }
+            });
+            
+            socket.on('userStoppedTyping', function(data) {
+                if (data.userId === userId) {
+                    // Revert to previous status
+                    checkUserOnlineStatus();
+                }
+            });
+            
+            // Double tap/click to like (messenger style)
+            $(document).on('dblclick', '.message-user', function() {
+                // Remove existing reaction if any
+                $(this).find('.message-reaction').remove();
+                
+                const reaction = $('<div class="message-reaction"><i class="fas fa-thumbs-up"></i></div>');
+                $(this).append(reaction);
+                
+                // Animate the reaction - Messenger pop effect
+                reaction.css({
+                    'transform': 'scale(0)'
+                });
+                
+                setTimeout(() => {
+                    reaction.css({
+                        'transition': 'transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                        'transform': 'scale(1)'
+                    });
+                }, 10);
+                
+                // Send the reaction to the server
+                socket.emit('adminReaction', {
+                    userId,
+                    messageId: $(this).closest('.message-container').data('message-id'),
+                    reaction: 'like'
+                });
+            });
+            
+            // Add additional styles for improved message status style
+            $("<style>")
+                .prop("type", "text/css")
+                .html(`
+                    .read-text {
+                        color: #0084ff;
+                        font-size: 11px;
+                        text-align: right;
+                    }
+                    .sent-text {
+                        color: #8a94a6;
+                        font-size: 11px;
+                        text-align: right;
+                    }
+                    .message-container:not(.last-in-group) {
+                        margin-bottom: 2px;
+                    }
+                    .message-container.last-in-group {
+                        margin-bottom: 16px;
+                    }
+                    .admin-message.last-message .read-text:before,
+                    .admin-message.last-message .sent-text:before {
+                        content: '';
+                        display: inline-block;
+                        width: 14px;
+                        height: 14px;
+                        background-size: contain;
+                        background-repeat: no-repeat;
+                        margin-right: 4px;
+                        vertical-align: middle;
+                    }
+                    .admin-message.last-message .read-text:before {
+                        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 15' width='16' height='15' fill='%230084ff'%3E%3Cpath d='M15.01 3.316l-.478-.372a.365.365 0 0 0-.51.063L8.666 9.879a.32.32 0 0 1-.484.033l-.358-.325a.319.319 0 0 0-.484.032l-.378.483a.418.418 0 0 0 .036.541l1.32 1.266c.143.14.361.125.484-.033l6.272-8.048a.366.366 0 0 0-.064-.512zm-4.1 0l-.478-.372a.365.365 0 0 0-.51.063L4.566 9.879a.32.32 0 0 1-.484.033L1.891 7.769a.366.366 0 0 0-.515.006l-.423.433a.364.364 0 0 0 .006.514l3.258 3.185c.143.14.361.125.484-.033l6.272-8.048a.365.365 0 0 0-.063-.51z'%3E%3C/path%3E%3C/svg%3E");
+                    }
+                    .admin-message.last-message .sent-text:before {
+                        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 15' width='16' height='15' fill='%238a94a6'%3E%3Cpath d='M15.01 3.316l-.478-.372a.365.365 0 0 0-.51.063L8.666 9.879a.32.32 0 0 1-.484.033l-.358-.325a.319.319 0 0 0-.484.032l-.378.483a.418.418 0 0 0 .036.541l1.32 1.266c.143.14.361.125.484-.033l6.272-8.048a.366.366 0 0 0-.064-.512z'%3E%3C/path%3E%3C/svg%3E");
+                    }
+                `)
+                .appendTo("head");
+                
+            // Initialize the last message status on page load
+            setTimeout(updateLastMessageStatus, 500);
+        });
+    </script>
+    <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Get Socket.io instance
+    const socket = io();
+    
+    // Mark messages as read for this user
+    const senderId = '<%= user.id %>';
+    const adminId = '<%= admin.id %>';
+    
+    // Emit event to mark messages as read
+    socket.emit('adminReadMessages', {
+      adminId: adminId,
+      userId: senderId
+    });
+    
+    // Also reset notifications for this user
+    socket.emit('resetNotificationsForUser', {
+      userId: senderId,
+      adminId: adminId
+    });
+    
+    console.log(`Marked messages as read for user ${senderId}`);
+  });
+</script>
+</body>
+</html>

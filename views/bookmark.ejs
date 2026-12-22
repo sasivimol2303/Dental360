@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายการโปรด | Dental360</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+    <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel='stylesheet' href='/stylesheets/adviceUser.css' />
+</head>
+<body class="bg-gray-50 font-['Prompt']">
+
+    <%- include('partials/nav.ejs') %>
+
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <!-- Header Section -->
+        <div class="text-center mb-10">
+            <h1 class="text-4xl md:text-3xl font-bold text-gray-800 mb-3">รายการโปรดของคุณ</h1>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                บทความทันตกรรมที่คุณได้บันทึกไว้เพื่อกลับมาอ่านในภายหลัง
+            </p>
+        </div>
+
+        <!-- Empty State -->
+        <% if (!bookmarks || bookmarks.length === 0) { %>
+            <div class="bg-white rounded-lg shadow-lg p-12 border-l-4 border-purple-400 max-w-7xl mx-auto w-full">
+                <div class="text-center space-y-6 mx-auto" style="max-width: 800px;">
+                    <div class="inline-block p-6 bg-purple-50 rounded-full">
+                        <i class="lni lni-bookmark-alt text-6xl text-purple-500"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-2">คุณยังไม่มีรายการโปรด</h3>
+                        <p class="text-gray-600 mb-8">กดปุ่มบันทึกที่บทความที่คุณสนใจเพื่อเพิ่มลงในรายการโปรด</p>
+                        <a href="/adviceUser" class="inline-flex items-center px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white font-medium rounded-lg transition-colors duration-200 gap-2">
+                            
+                            ดูคำแนะนำทั้งหมด
+                        </a>
+                    </div>
+                </div>
+            </div>
+        <% } else { %>
+            <!-- Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+                <% bookmarks.forEach(function(bookmark) { %>
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 border border-gray-100">
+                        <!-- Card Image -->
+                        <a href="/detailAdvice/<%= bookmark.advice_id %>" class="block overflow-hidden h-52 relative">
+                            <% if (bookmark.image) { %>
+                                <img src="/<%= bookmark.image %>" alt="<%= bookmark.placeName %>" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">
+                            <% } else { %>
+                                <div class="flex items-center justify-center h-full bg-gray-100 text-gray-500">
+                                    <div class="text-center">
+                                        <i class="lni lni-image text-4xl text-gray-400"></i>
+                                        <p class="mt-2">ไม่มีรูปภาพ</p>
+                                    </div>
+                                </div>
+                            <% } %>
+                            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                        </a>
+
+                        <!-- Card Content -->
+                        <div class="p-5">
+                            <a href="/detailAdvice/<%= bookmark.advice_id %>" class="block">
+                                <h3 class="font-bold text-xl mb-2 text-gray-800 hover:text-purple-600 transition-colors line-clamp-2">
+                                    <%= bookmark.placeName %>
+                                </h3>
+                            </a>
+                            
+                            <!-- Stats Section -->
+                            <div class="flex items-center justify-between text-sm text-gray-600 mb-4">
+                                <div class="flex items-center">
+                                    <i class="lni lni-eye mr-1 text-gray-500"></i>
+                                    <span><%= bookmark.viewCount %> ครั้ง</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="lni lni-heart mr-1 text-purple-500"></i>
+                                    <span id="like-count-<%= bookmark.advice_id %>"><%= bookmark.likes %></span>
+                                </div>
+                            </div>
+                            
+                            <!-- Action Buttons -->
+                            <div class="flex justify-between border-t pt-4">
+                                <div class="flex gap-2">
+                                    <!-- Like button -->
+                                    <button class="like-button p-2 rounded-full hover:bg-purple-50 transition-colors <%= userLikes && userLikes.includes(bookmark.advice_id) ? 'active' : '' %>" 
+                                            data-advice-id="<%= bookmark.advice_id %>" 
+                                            title="ถูกใจ">
+                                        <i class="lni lni-thumbs-up <%= userLikes && userLikes.includes(bookmark.advice_id) ? 'text-purple-600' : 'text-gray-600' %> hover:text-purple-600 text-lg"></i>
+                                    </button>
+                                    
+                                    <!-- Unlike button -->
+                                    <button class="unlike-button p-2 rounded-full hover:bg-purple-50 transition-colors" 
+                                            data-advice-id="<%= bookmark.advice_id %>" 
+                                            title="ยกเลิกถูกใจ">
+                                        <i class="lni lni-thumbs-down text-gray-600 hover:text-purple-600 text-lg"></i>
+                                    </button>
+                                </div>
+                                
+                                <!-- Bookmark buttons -->
+                                <div>
+                                    <!-- We show only the filled bookmark button with option to remove -->
+                                    <button class="unbookmark-button p-2 rounded-full hover:bg-gray-100 transition-colors" 
+                                            data-advice-id="<%= bookmark.advice_id %>" 
+                                            title="ลบออกจากรายการโปรด">
+                                        <i class="lni lni-bookmark-alt text-purple-600 text-lg"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+    </div>
+
+    <br><br>
+    <%- include('partials/footer.ejs') %>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const likeButtons = document.querySelectorAll('.like-button');
+            const unlikeButtons = document.querySelectorAll('.unlike-button');
+            const unbookmarkButtons = document.querySelectorAll('.unbookmark-button');
+            
+            // Like functionality - with improved feedback
+            likeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const adviceId = this.getAttribute('data-advice-id');
+                    const iconElement = this.querySelector('i');
+                    
+                    fetch(`/likeAdvice/${adviceId}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.message) {
+                            // Show notification with success state
+                            showNotification('ถูกใจสำเร็จ!', 'คุณได้กดถูกใจบทความนี้แล้ว', 'success');
+                            
+                            // Update like count in the UI
+                            const likeCountElement = document.getElementById(`like-count-${adviceId}`);
+                            if (likeCountElement) {
+                                likeCountElement.textContent = data.updatedLikes || likeCountElement.textContent;
+                            }
+                            
+                            // Update the button appearance to show active state
+                            button.classList.add('active');
+                            iconElement.classList.remove('text-gray-600');
+                            iconElement.classList.add('text-purple-600');
+                            
+                            // Add animation effect
+                            iconElement.classList.add('liked-animation');
+                            setTimeout(() => {
+                                iconElement.classList.remove('liked-animation');
+                            }, 1000);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        showNotification('เกิดข้อผิดพลาด', 'กรุณาลองใหม่อีกครั้ง', 'error');
+                    });
+                });
+            });
+            
+            // Unlike functionality 
+            unlikeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const adviceId = this.getAttribute('data-advice-id');
+                    
+                    // Find the related like button and its icon
+                    const card = this.closest('.bg-white');
+                    const likeButton = card.querySelector('.like-button');
+                    const likeIcon = likeButton ? likeButton.querySelector('i') : null;
+                    
+                    fetch(`/unlikeAdvice/${adviceId}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.message) {
+                            // Show notification with info state
+                            showNotification('ยกเลิกถูกใจแล้ว', 'คุณได้ยกเลิกการถูกใจบทความนี้แล้ว', 'info');
+                            
+                            // Update like count in the UI
+                            const likeCountElement = document.getElementById(`like-count-${adviceId}`);
+                            if (likeCountElement) {
+                                likeCountElement.textContent = data.updatedLikes || likeCountElement.textContent;
+                            }
+                            
+                            // Update the like button to show inactive state
+                            if (likeButton) {
+                                likeButton.classList.remove('active');
+                            }
+                            
+                            if (likeIcon) {
+                                likeIcon.classList.remove('text-purple-600');
+                                likeIcon.classList.add('text-gray-600');
+                            }
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        showNotification('เกิดข้อผิดพลาด', 'กรุณาลองใหม่อีกครั้ง', 'error');
+                    });
+                });
+            });
+            
+            // Unbookmark functionality
+            unbookmarkButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const adviceId = this.getAttribute('data-advice-id');
+                    
+                    fetch(`/unbookmarkAdvice/${adviceId}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.message) {
+                            showNotification('ลบออกจากรายการโปรดแล้ว', 'บทความนี้ถูกลบออกจากรายการโปรดของคุณแล้ว', 'info');
+                            
+                            // Find the card element and apply fade-out animation
+                            const card = this.closest('.bg-white');
+                            card.style.transition = 'all 0.5s ease';
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
+                            
+                            // Remove card after animation completes
+                            setTimeout(() => {
+                                card.remove();
+                                
+                                // Check if there are no more cards, then show empty state
+                                const remainingCards = document.querySelectorAll('.bg-white').length;
+                                if (remainingCards === 0) {
+                                    location.reload(); // Reload to show empty state
+                                }
+                            }, 500);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        showNotification('เกิดข้อผิดพลาด', 'กรุณาลองใหม่อีกครั้ง', 'error');
+                    });
+                });
+            });
+        });
+
+        // Notification function from advice page
+        function showNotification(title, message, type = 'success') {
+            // Create notification container if it doesn't exist
+            let notificationContainer = document.getElementById('notification-container');
+            if (!notificationContainer) {
+                notificationContainer = document.createElement('div');
+                notificationContainer.id = 'notification-container';
+                notificationContainer.className = 'fixed top-5 right-5 z-50 flex flex-col gap-4';
+                document.body.appendChild(notificationContainer);
+            }
+            
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification ${type === 'success' ? 'bg-green-50 border-green-500' : type === 'info' ? 'bg-blue-50 border-blue-500' : 'bg-red-50 border-red-500'} border-l-4 p-4 rounded shadow-md flex items-start max-w-sm transform transition-all duration-300 opacity-0 translate-x-full`;
+            
+            // Create notification content
+            notification.innerHTML = `
+                <div class="flex-shrink-0 mr-3">
+                    <i class="${type === 'success' ? 'lni lni-checkmark-circle text-green-500' : type === 'info' ? 'lni lni-information text-blue-500' : 'lni lni-warning text-red-500'} text-xl"></i>
+                </div>
+                <div class="flex-1">
+                    <h3 class="text-sm font-medium ${type === 'success' ? 'text-green-800' : type === 'info' ? 'text-blue-800' : 'text-red-800'}">${title}</h3>
+                    <div class="mt-1 text-sm ${type === 'success' ? 'text-green-700' : type === 'info' ? 'text-blue-700' : 'text-red-700'}">${message}</div>
+                </div>
+                <button class="ml-3 flex-shrink-0 text-gray-400 hover:text-gray-500 focus:outline-none">
+                    <i class="lni lni-close text-sm"></i>
+                </button>
+            `;
+            
+            // Add notification to container
+            notificationContainer.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.classList.remove('opacity-0', 'translate-x-full');
+            }, 10);
+            
+            // Add close button functionality
+            const closeButton = notification.querySelector('button');
+            closeButton.addEventListener('click', () => {
+                notification.classList.add('opacity-0', 'translate-x-full');
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            });
+            
+            // Auto-remove after delay
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.classList.add('opacity-0', 'translate-x-full');
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.parentNode.removeChild(notification);
+                        }
+                    }, 300);
+                }
+            }, 5000);
+        }
+    </script>
+
+</body>
+</html>

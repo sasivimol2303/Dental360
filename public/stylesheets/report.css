@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+
+.containerprofile {
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 10px 30px rgba(48, 48, 48, 0.1);
+    border: 1px solid rgb(214, 214, 214);
+    margin: 30px auto;
+}
+
+
+.myinformation {
+    font-weight: bold;
+    font-size: 30px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+
+.intro {
+    margin: 20px;
+    text-align: center;
+}
+
+
+.breadcrumb {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+
+.breadcrumb-item a {
+    text-decoration: none;
+}
+
+
+.breadcrumb-item a:hover {
+    color: black;
+}
+
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .containerprofile {
+        width: 90%;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .containerprofile {
+        width: 95%;
+        padding: 15px;
+    }
+
+
+    .myinformation {
+        font-size: 26px;
+    }
+
+
+    .intro {
+        font-size: 14px;
+    }
+
+
+    .breadcrumb {
+        margin: 10px auto;
+        font-size: 14px;
+    }
+}
+
+
+@media (max-width: 480px) {
+    .containerprofile {
+        width: 100%;
+        padding: 10px;
+        box-shadow: none;
+        border: none;
+    }
+
+
+    .myinformation {
+        font-size: 22px;
+    }
+
+
+    .intro {
+        font-size: 12px;
+        margin: 10px;
+    }
+
+
+    .breadcrumb {
+        font-size: 12px;
+    }
+
+
+    .btn {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+
+

@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+    font-family: 'Prompt', sans-serif;
+}
+
+.viewer {
+    justify-content: center; /* Center the content horizontally */
+    align-items: center; /* Center the content vertically */
+}
+
+.containerprofile {
+    width: 100%;
+    max-width: 1380px;
+    height: auto;
+    min-height: 550px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(86, 86, 86, 0.1);
+    background-color: #ffffff;
+    margin: 30px auto;
+    transition: all 0.3s ease;
+}
+
+.myinformation {
+    font-size: 30px;
+    margin-top: 20px;
+    text-align: center;
+    transition: font-size 0.3s ease;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 20px;
+    transition: margin 0.3s ease;
+}
+
+.map-container {
+    position: relative;
+    width: 100%;
+    height: 0;
+    padding-bottom: 56.25%; /* Aspect ratio 16:9 */
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+#matterport-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Media queries for responsiveness */
+@media (max-width: 992px) {
+    .containerprofile {
+        width: 100%;
+        margin: 25px auto;
+        padding: 15px;
+    }
+    
+    .myinformation {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 768px) {
+    .containerprofile {
+        width: 100%;
+        margin: 20px auto;
+        padding: 15px;
+        height: auto;
+    }
+
+    .myinformation {
+        font-size: 26px;
+    }
+
+    .intro {
+        margin-bottom: 15px;
+    }
+    
+    .map-container {
+        padding-bottom: 60%; /* Slightly taller aspect ratio for medium screens */
+    }
+}
+
+@media (max-width: 576px) {
+    .containerprofile {
+        width: 95%;
+        padding: 12px;
+        margin: 15px auto;
+    }
+    
+    .myinformation {
+        font-size: 24px;
+        margin-top: 15px;
+    }
+    
+    .intro {
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+    
+    .map-container {
+        padding-bottom: 66.67%; /* Even taller aspect ratio for small screens (3:2) */
+    }
+}
+
+/* iPhone 12 Pro and similar devices */
+@media (max-width: 440px) {
+    .containerprofile {
+        width: 100%;
+        padding: 12px;
+        margin: 12px auto;
+        border-radius: 8px;
+    }
+    
+    .myinformation {
+        font-size: 22px;
+        margin-top: 12px;
+    }
+    
+    .intro {
+        font-size: 13px;
+        margin-bottom: 12px;
+    }
+    
+    .map-container {
+        padding-bottom: 75%; /* 4:3 aspect ratio for smaller screens */
+    }
+}
+
+/* iPhone SE, etc. */
+@media (max-width: 375px) {
+    .containerprofile {
+        width: 100%;
+        margin: 10px auto;
+        padding: 10px;
+        border-radius: 7px;
+    }
+    
+    .myinformation {
+        font-size: 20px;
+        margin-top: 10px;
+    }
+    
+    .intro {
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+    
+    .map-container {
+        padding-bottom: 80%; /* Almost square for very small screens */
+    }
+}
+
+/* Galaxy Fold when folded, etc. */
+@media (max-width: 320px) {
+    .containerprofile {
+        width: 100%;
+        margin: 8px auto;
+        padding: 8px;
+        border-radius: 6px;
+    }
+    
+    .myinformation {
+        font-size: 18px;
+        margin-top: 8px;
+    }
+    
+    .intro {
+        font-size: 11px;
+        margin-bottom: 8px;
+    }
+    
+    .map-container {
+        padding-bottom: 90%; /* Almost square for the smallest screens */
+    }
+}
+
+
+

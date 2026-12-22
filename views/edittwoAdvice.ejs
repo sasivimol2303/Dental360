@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
+    <link rel='stylesheet' href='/stylesheets/edittwoAdvice.css'/>
+    <title>แก้ไขคำแนะนำ</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/6.8.2/tinymce.min.js"></script>
+    
+</head>
+<body>
+    <div class="container">
+        <%- include('partials/navAdmin.ejs') %>
+        <div id="main-content">  
+        <div id="viewer" >
+            <div class="containerprofile">
+                <div class="pathCreateAdvice">
+                    <a href="/advicetwo">คำแนะนำ</a> / แก้ไขคำแนะนำ
+                </div>
+                <div class="containerAdd">
+                    <p class="advidehead">แก้ไขคำแนะนำ</p>
+                </div>
+
+                <form action="/advicetwo/update/<%= advice.id %>" method="POST">
+                    <div class="form-group">
+                        <label for="title">หัวข้อ:</label>
+                        <input type="text" id="title" name="title" required class="form-control" value="<%= advice.placeName %>">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="content">เนื้อหา:</label>
+                        <textarea id="content" name="content"><%= advice.fullDescription %></textarea>
+                    </div>
+                    
+                    <div class="button-container">
+                        <button type="submit">บันทึกการแก้ไข</button>
+                        <button type="button" id="cancelButton">ยกเลิกการแก้ไข</button>
+                    </div>
+                    
+                </form>
+
+                <!-- บันทึก -->
+                <div class="modal-overlay" id="savePopup">
+                    <div class="modal-container">
+                        <div class="modal-header">
+                            <h3 class="confirm">ยืนยันการแก้ไข</h3>
+                        </div>
+                        <div class="modal-body">
+                            <p class="modal-message">คุณต้องการแก้ไขคำแนะนำใหม่นี้หรือไม่?</p>
+                            <div class="caution-box success-box">
+                                <i class="lni lni-checkmark"></i>
+                                <p>เมื่อยืนยันแล้ว ข้อมูลแก้ไขคำแนะนำจะถูกเพิ่มเข้าสู่ระบบ</p>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="cancel-btn" id="closeSavePopup">
+                                <i class="lni lni-close"></i> ปิด
+                            </button>
+                            <button class="confirm-btn save-confirm-btn" id="confirmSave">
+                                <i class="lni lni-checkmark"></i> ยืนยันการแก้ไข
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                                <!-- ยกเลิก -->
+                <div class="modal-overlay" id="cancelPopup">
+                    <div class="modal-container">
+                        <div class="modal-header">
+                            <h3 class="confirm">ยืนยันการยกเลิก</h3>
+                        </div>
+                        <div class="modal-body">
+                            <p class="modal-message">คุณต้องการยกเลิกการแก้ไขคำแนะนำหรือไม่?</p>
+                            <div class="caution-box">
+                                <i class="lni lni-alarm"></i>
+                                <p>หากคุณยกเลิก ข้อมูลที่กรอกจะไม่ถูกบันทึก</p>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="cancel-btn" id="closePopup">
+                                <i class="lni lni-close"></i> ปิด
+                            </button>
+                            <button class="confirm-btn" id="confirmCancel">
+                                <i class="lni lni-checkmark"></i> ตกลง
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- แจ้งเตือนกรณี ไม่กรอกหัวข้อ -->
+                <div class="modal-overlay" id="titleValidationPopup">
+                    <div class="modal-container">
+                        <div class="modal-header">
+                            <h3 class="confirm">ข้อมูลไม่ครบถ้วน</h3>
+                        </div>
+                        <div class="modal-body">
+                            <p class="modal-message">กรุณากรอกหัวข้อคำแนะนำ</p>
+                            <div class="caution-box warning-box">
+                                <i class="lni lni-warning"></i>
+                                <p>หัวข้อคำแนะนำเป็นข้อมูลที่จำเป็น กรุณากรอกข้อมูลให้ครบถ้วน</p>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="confirm-btn warning-confirm-btn" id="closeValidationTitle">
+                                <i class="lni lni-checkmark"></i> ตกลง
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!--  แจ้งเตือนกรณี ไม่กรอกข้อมูล-->
+                <div class="modal-overlay" id="contentValidationPopup">
+                    <div class="modal-container">
+                        <div class="modal-header">
+                            <h3 class="confirm">ข้อมูลไม่ครบถ้วน</h3>
+                        </div>
+                        <div class="modal-body">
+                            <p class="modal-message">กรุณากรอกเนื้อหาคำแนะนำ</p>
+                            <div class="caution-box warning-box">
+                                <i class="lni lni-warning"></i>
+                                <p>เนื้อหาคำแนะนำเป็นข้อมูลที่จำเป็น กรุณากรอกข้อมูลให้ครบถ้วน</p>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="confirm-btn warning-confirm-btn" id="closeValidationContent">
+                                <i class="lni lni-checkmark"></i> ตกลง
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // แก้ไขการใช้ content ตรง ๆ โดยไม่ผ่าน JSON.stringify
+        tinymce.init({
+            selector: '#content',
+            height: 500,
+            plugins: [
+                'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
+                'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
+                'insertdatetime', 'media', 'table', 'help', 'wordcount', 'emoticons'
+            ],
+            toolbar: 'undo redo | formatselect | bold italic backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | removeformat | image media table emoticons | help',
+            content_style: 'body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; }',
+            images_upload_url: '/upload-image',
+            automatic_uploads: true,
+            images_reuse_filename: true,
+            file_picker_types: 'image',
+            
+            // เพิ่ม file picker callback
+            file_picker_callback: function(callback, value, meta) {
+                if (meta.filetype === 'image') {
+                    var input = document.createElement('input');
+                    input.setAttribute('type', 'file');
+                    input.setAttribute('accept', 'image/*');
+                    
+                    input.onchange = function() {
+                        var file = this.files[0];
+                        var reader = new FileReader();
+                        reader.onload = function() {
+                            var formData = new FormData();
+                            formData.append('file', file);
+                            
+                            fetch('/upload-image', {
+                                method: 'POST',
+                                body: formData
+                            })
+                            .then(response => response.json())
+                            .then(result => {
+                                if (result.location) {
+                                    callback(result.location, { title: file.name });
+                                } else {
+                                    console.error('Upload failed');
+                                }
+                            })
+                            .catch(error => {
+                                console.error('Upload error:', error);
+                            });
+                        };
+                        reader.readAsDataURL(file);
+                    };
+                    
+                    input.click();
+                }
+            },
+            
+            images_upload_handler: function (blobInfo, progress) {
+                return new Promise((resolve, reject) => {
+                    const formData = new FormData();
+                    formData.append('file', blobInfo.blob(), blobInfo.filename());
+                    
+                    fetch('/upload-image', {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Upload failed with status: ' + response.status);
+                        }
+                        return response.json();
+                    })
+                    .then(result => {
+                        if (result.location) {
+                            resolve(result.location);
+                        } else {
+                            reject('Upload failed: No location returned');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Upload error:', error);
+                        reject('Upload failed: ' + error.message);
+                    });
+                });
+            },
+            
+            // ไม่จำเป็นต้องใช้ setup เพื่อตั้งค่า content แล้ว เนื่องจากเราใส่ content ตรงใน textarea
+            language: 'th',
+            branding: false,
+            promotion: false,
+            convert_urls: false,  // ป้องกันการแปลง URL โดยอัตโนมัติ
+            relative_urls: false, // ไม่ใช้ URL แบบ relative
+            remove_script_host: false,
+            entity_encoding: 'raw'
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements for cancel popup
+            const cancelButton = document.getElementById('cancelButton');
+            const cancelPopup = document.getElementById('cancelPopup');
+            const closePopup = document.getElementById('closePopup');
+            const confirmCancel = document.getElementById('confirmCancel');
+
+            // Elements for save popup
+            const submitButton = document.querySelector('button[type="submit"]');
+            const savePopup = document.getElementById('savePopup');
+            const closeSavePopup = document.getElementById('closeSavePopup');
+            const confirmSave = document.getElementById('confirmSave');
+            const form = document.querySelector('form');
+
+            // Elements for validation popups
+            const titleValidationPopup = document.getElementById('titleValidationPopup');
+            const contentValidationPopup = document.getElementById('contentValidationPopup');
+            const closeValidationTitle = document.getElementById('closeValidationTitle');
+            const closeValidationContent = document.getElementById('closeValidationContent');
+
+            // Cancel button functionality
+            cancelButton.addEventListener('click', function() {
+                cancelPopup.classList.add('active');
+            });
+
+            closePopup.addEventListener('click', function() {
+                cancelPopup.classList.remove('active');
+            });
+
+            confirmCancel.addEventListener('click', function() {
+                // Redirect back to advice page
+                window.location.href = '/advicetwo';
+            });
+
+            // Save button functionality with enhanced validation
+            submitButton.addEventListener('click', function(e) {
+                e.preventDefault(); // Prevent form submission
+                
+                // Validate title field
+                const title = document.getElementById('title').value.trim();
+                if (!title) {
+                    titleValidationPopup.classList.add('active');
+                    return;
+                }
+                
+                // Get content from TinyMCE editor
+                const rawContent = tinymce.get('content').getContent();
+                
+                // Check if the content is empty or contains only whitespace/empty tags
+                // This regex removes all HTML tags, non-breaking spaces, and trims the result
+                const textContent = rawContent.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim();
+                
+                // Check for images in the content
+                const hasImages = /<img[^>]+src="[^">]+"/.test(rawContent);
+                
+                // Show validation popup if:
+                // 1. Content is completely empty, OR
+                // 2. Content has no text AND no images
+                if (!rawContent || (!textContent && !hasImages)) {
+                    contentValidationPopup.classList.add('active');
+                    return;
+                }
+                
+                // If all validation passes, show save confirmation popup
+                savePopup.classList.add('active');
+            });
+
+            // Title validation popup close button
+            closeValidationTitle.addEventListener('click', function() {
+                titleValidationPopup.classList.remove('active');
+                // Focus the title field after closing the popup
+                setTimeout(function() {
+                    document.getElementById('title').focus();
+                }, 300);
+            });
+
+            // Content validation popup close button
+            closeValidationContent.addEventListener('click', function() {
+                contentValidationPopup.classList.remove('active');
+                // Focus the TinyMCE editor after closing the popup
+                setTimeout(function() {
+                    tinymce.get('content').focus();
+                }, 300);
+            });
+
+            closeSavePopup.addEventListener('click', function() {
+                savePopup.classList.remove('active');
+            });
+
+            confirmSave.addEventListener('click', function() {
+                // Ensure TinyMCE content is updated in the textarea before submission
+                tinymce.triggerSave();
+                // Submit the form
+                form.submit();
+            });
+
+            // Close modals when clicking outside
+            window.addEventListener('click', function(event) {
+                if (event.target === cancelPopup) {
+                    cancelPopup.classList.remove('active');
+                }
+                if (event.target === savePopup) {
+                    savePopup.classList.remove('active');
+                }
+                if (event.target === titleValidationPopup) {
+                    titleValidationPopup.classList.remove('active');
+                }
+                if (event.target === contentValidationPopup) {
+                    contentValidationPopup.classList.remove('active');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

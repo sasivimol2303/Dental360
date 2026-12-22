@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ค้นหาตำแหน่ง | Admin Dashboard</title>
+    <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
+    <link rel="stylesheet" href="/stylesheets/searchAll.css">
+</head>
+
+<body>
+    <div class="container">
+        <%- include('partials/navAdmin.ejs') %>
+        <div id="main-content">
+            <div class="searchForm">
+                <div class="header-left">
+                    <h1 class="search">ค้นหาตำแหน่งทั้งหมด</h1>
+                    <p class="page-subtitle">จัดการข้อมูลตำแหน่งสำหรับผู้ใช้งาน</p>
+                </div>
+                <div class="content-header">
+                    <div class="header-actions">
+                        <% if (locals.isSearchResult) { %>
+                            <div class="mt-3">
+                                <a href="/searchall" class="btn btn-secondary">
+                                    <i class="lni lni-chevron-left"></i> 
+                                    <span>กลับไปหน้าเดิม</span>
+                                </a>
+                            </div>
+                        <% } %>
+                        <a href="/add-search" class="add-button">
+                            <i class="lni lni-plus"></i> 
+                            <span>เพิ่มตำแหน่ง</span>
+                        </a>
+                        <form action="/searchall" method="GET" class="search-form">
+                            <div class="search-container">
+                                <input 
+                                    type="text" 
+                                    name="query" 
+                                    value="<%= query || '' %>"
+                                    placeholder="ค้นหาตำแหน่งหรือชื่อ"
+                                    value="<%= typeof query !== 'undefined' ? query : '' %>"
+                                >
+                                <button type="submit" class="search-button">
+                                    <i class="lni lni-search-alt"></i> 
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <% if (query) { %>
+                <div class="search-results-info">
+                    <p>ผลการค้นหาสำหรับ: "<%= query %>"</p>
+                </div>
+                <% } %>
+                
+                <!-- Display Search Results -->
+                <div class="tableList">
+                    
+                    <% if (searchData && searchData.length > 0) { %>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ตำแหน่ง</th>
+                                <th>ที่ตั้ง</th>
+                                <th>Link</th>
+                                <th>จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% searchData.forEach(data => { %>
+                                <tr data-id="<%= data.id %>" class="fade-in">
+                                    <td><%= data.position %></td>
+                                    <td><%= data.location %></td>
+                                    <td>
+                                        <% if (data.link) { %>
+                                            <a href="<%= data.link %>" target="_blank">
+                                                <i class="lni lni-link"></i> เปิดลิงก์
+                                            </a>
+                                        <% } else { %>
+                                            <span class="no-link">
+                                                <i class="lni lni-close"></i> ไม่มีลิงก์
+                                            </span>
+                                        <% } %>
+                                    </td>
+                                    <td class="actions-cell">
+                                        <a href="/edit-search/<%= data.id %>" class="edit-btn">
+                                            <i class="lni lni-pencil"></i> แก้ไข
+                                        </a>
+                                        <button onclick="confirmDelete(<%= data.id %>)" class="delete-btn">
+                                            <i class="lni lni-trash-can"></i> ลบ
+                                        </button>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                    <% } else { %>
+                    <div class="no-data">
+                        <i class="lni lni-empty-file"></i>
+                        <h2>ไม่พบข้อมูลตำแหน่ง</h2>
+                        <p>คุณสามารถเริ่มเพิ่มตำแหน่งใหม่โดยคลิกปุ่ม "เพิ่มตำแหน่ง"</p>
+                        <a href="/add-search" class="add-button-empty">
+                            <i class="lni lni-plus"></i> 
+                            <span>เพิ่มตำแหน่ง</span>
+                        </a>
+                    </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete confirmation modal -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="confirm">ยืนยันการลบ</h3>
+            </div>
+            <div class="modal-body">
+                <p class="modal-message">คุณต้องการลบตำแหน่งนี้หรือไม่?</p>
+                <div class="caution-box">
+                    <i class="lni lni-alarm"></i>
+                    <p>การดำเนินการนี้ไม่สามารถเรียกคืนได้ และข้อมูลทั้งหมดจะถูกลบออกจากระบบ</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="closeDeleteModal()">
+                    <i class="lni lni-close"></i> ยกเลิก
+                </button>
+                <button class="confirm-btn" id="confirmDelete">
+                    <i class="lni lni-trash-can"></i> ยืนยันการลบ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedItemId = null;
+        
+        // Check for notifications when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check URL parameters for notification info
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.has('notification') && urlParams.has('type')) {
+                const message = decodeURIComponent(urlParams.get('notification'));
+                const type = urlParams.get('type');
+                showNotification(message, type);
+                
+                // Clean URL after showing notification (optional)
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+            
+            // Add scroll indicator to table if it overflows
+            checkTableOverflow();
+            window.addEventListener('resize', checkTableOverflow);
+        });
+        
+        
+        
+        function confirmDelete(adviceId) {
+            // Store the ID and show modal
+            selectedItemId = adviceId;
+            document.getElementById('deleteModal').classList.add('active');
+        }
+        
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.remove('active');
+        }
+        
+        // Set up confirm button
+        document.getElementById('confirmDelete').addEventListener('click', function() {
+            if (selectedItemId) {
+                performDelete(selectedItemId);
+                closeDeleteModal();
+            }
+        });
+        
+        function performDelete(itemId) {
+            fetch(`/delete-search/${itemId}`, {
+                method: 'DELETE',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const row = document.querySelector(`tr[data-id="${itemId}"]`);
+                    if (row) {
+                        row.classList.add('fade-out');
+                        setTimeout(() => {
+                            row.remove();
+                            showNotification('ลบตำแหน่งเรียบร้อยแล้ว', 'success');
+                            
+                            if (document.querySelectorAll('tbody tr').length === 0) {
+                                location.reload(); // Reload if no items left to show empty state
+                            } else {
+                                // Check if table still overflows after removing a row
+                                checkTableOverflow();
+                            }
+                        }, 300);
+                    } else {
+                        location.reload();
+                    }
+                } else {
+                    showNotification('ไม่สามารถลบตำแหน่งได้', 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showNotification('เกิดข้อผิดพลาดในการลบตำแหน่ง', 'error');
+            });
+        }
+        
+        // Notification system
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            
+            const icon = type === 'success' 
+                ? '<i class="lni lni-checkmark-circle"></i>' 
+                : '<i class="lni lni-warning"></i>';
+                
+            notification.innerHTML = `${icon} <span>${message}</span>`;
+            document.body.appendChild(notification);
+            
+            // Show the notification
+            setTimeout(() => {
+                notification.classList.add('show');
+                
+                // Hide after delay
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    setTimeout(() => notification.remove(), 300);
+                }, 3000);
+            }, 10);
+        }
+    </script>
+</body>
+</html>

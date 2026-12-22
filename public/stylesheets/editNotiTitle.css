@@ -1,0 +1,568 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+
+:root {
+	--primary-color: #4a6cf7;
+	--primary-dark: #3150e2;
+	--secondary-color: #8e9aff;
+	--danger-color: #ff3a5e;
+	--success-color: #13ce66;
+	--warning-color: #ffbe0b;
+	--neutral-100: #ffffff;
+	--neutral-200: #f8f9fa;
+	--neutral-300: #e9ecef;
+	--neutral-400: #dee2e6;
+	--neutral-500: #adb5bd;
+	--neutral-600: #6c757d;
+	--neutral-700: #495057;
+	--neutral-800: #343a40;
+	--neutral-900: #212529;
+	--shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+	--shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+	--shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+	--radius-sm: 4px;
+	--radius-md: 8px;
+	--radius-lg: 12px;
+  }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+  max-width: 100%;
+  min-height: 100vh;
+  padding: 0;
+}
+
+
+
+.notifiAll {
+    width: 100%; /* Adjust the width as needed */
+    height: auto;
+    padding: 30px;
+    border-radius: 10px; /* Add rounded corners */
+    box-shadow: 0 4px 8px rgba(86, 86, 86, 0.1); /* Add shadow */
+    background-color: #ffffff;
+    margin-top: 30px;
+	  margin-bottom: 30px;
+}
+
+.notifi{
+    text-align: center;
+    color: #000000;
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+
+/* ======= SEARCH FORM STYLING ======= */
+.search-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 600px;
+    margin: 20px auto;
+   
+    padding: 10px;
+    
+}
+
+.search-form input {
+    flex: 1;
+    padding: 12px 20px;
+    font-size: 16px;
+    border: none;
+
+    background: #f8f8f8;
+    transition: all 0.3s ease;
+}
+
+.search-form button {
+    padding: 12px 20px;
+    font-size: 16px;
+    background: #696cff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.search-form button:hover {
+    background: #9193fd;
+}
+
+/* ======= SELECT STYLING ======= */
+.bulk-edit-form select {
+    width: 150px;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+    background: #f8f8f8;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-right: 495px;
+    margin-left: 145px;
+}
+
+.bulk-edit-form select:hover {
+    background: #eaeaea;
+}
+
+/* ======= BUTTON STYLING ======= */
+.bulk-edit-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.bulk-edit-buttons button {
+    padding: 10px 15px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.editbutton {
+    background: #007bff;
+    color: white;
+}
+
+.editbutton:hover {
+    background: #0056b3;
+}
+
+.bulk-edit-buttons button:last-child {
+    background: #f44336;
+    color: white;
+}
+
+.bulk-edit-buttons button:last-child:hover {
+    background: #d32f2f;
+}
+
+/* ======= TABLE STYLING ======= */
+.notification-table {
+    width: 100%;
+    max-width: 900px;
+    margin: 20px auto;
+    border-collapse: collapse;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    background-color: #ffffff;
+}
+
+/* Table Header Styling */
+.notification-table thead {
+    background-color: #f8f8f8;
+    color: #333;
+    text-align: left;
+    font-weight: bold;
+}
+
+.notification-table th, .notification-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.notification-table th {
+    background-color: #eaeaea;
+}
+
+.notification-table td {
+    color: #555;
+}
+
+/* Styling for Image */
+.notification-table td img {
+    width: 50px;
+    height: 50px;
+    border-radius: 5px;
+    object-fit: cover;
+}
+
+/* Styling for Checkbox */
+.notification-table td input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+}
+
+/* Styling for Table Rows */
+.notification-table tr:hover {
+    background-color: #f5f5f5;
+}
+
+.notification-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Modal Styles - Fix for centered positioning */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s ease;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    border-radius: 12px;
+    background-color: white;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    max-width: 400px;
+    width: 90%;
+    margin: 0;
+    overflow: hidden;
+    transform: scale(0.9);
+    animation: zoomIn 0.3s ease forwards;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: white;
+    letter-spacing: 0.5px;
+}
+
+.close {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.close:hover {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: rotate(90deg);
+}
+
+.modal-body {
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.modal-icon-wrapper {
+    position: relative;
+    margin: 0 auto 20px;
+    width: 80px;
+    height: 80px;
+}
+
+.modal-icon {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 58, 94, 0.1);
+    border-radius: 50%;
+    margin: auto;
+    box-shadow: 0 4px 10px rgba(255, 58, 94, 0.2);
+    animation: pulse 2s infinite;
+    position: relative;
+}
+
+.modal-icon::before {
+    content: '';
+    position: absolute;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 58, 94, 0.3);
+    animation: ripple 1.5s infinite;
+}
+
+.error-icon {
+    font-size: 32px;
+    color: var(--danger-color);
+    animation: shake 0.5s ease;
+}
+
+.modal-body p {
+    color: var(--neutral-800);
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    padding: 0 15px;
+    font-weight: 500;
+}
+
+.modal-footer {
+    padding: 15px 20px 20px;
+    text-align: center;
+    background-color: var(--neutral-200);
+    border-top: 1px solid var(--neutral-300);
+}
+
+#modalCloseBtn {
+    padding: 10px 30px;
+    font-size: 15px;
+    background: linear-gradient(to right, var(--primary-color), var(--primary-dark));
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 500;
+    min-width: 120px;
+    box-shadow: 0 4px 10px rgba(74, 108, 247, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+#modalCloseBtn:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: all 0.4s;
+}
+
+#modalCloseBtn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(74, 108, 247, 0.3);
+}
+
+#modalCloseBtn:hover:before {
+    left: 100%;
+}
+
+#modalCloseBtn:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 8px rgba(74, 108, 247, 0.2);
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+@keyframes zoomIn {
+    from {transform: translate(-50%, -50%) scale(0.8); opacity: 0;}
+    to {transform: translate(-50%, -50%) scale(1); opacity: 1;}
+}
+
+@keyframes pulse {
+    0% {transform: scale(1);}
+    50% {transform: scale(1.05);}
+    100% {transform: scale(1);}
+}
+
+@keyframes ripple {
+    0% {transform: scale(1); opacity: 1;}
+    100% {transform: scale(1.2); opacity: 0;}
+}
+
+@keyframes shake {
+    0%, 100% {transform: translateX(0);}
+    20%, 60% {transform: translateX(-5px);}
+    40%, 80% {transform: translateX(5px);}
+}
+
+/* No Data Styling */
+.no-data {
+    text-align: center;
+    padding: 3rem 2rem;
+    background-color: var(--neutral-100);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    margin: 30px auto;
+    max-width: 900px;
+    border: 1px solid var(--neutral-300);
+}
+
+.no-data i {
+    font-size: 3.5rem;
+    color: var(--neutral-500);
+    margin-bottom: 1.5rem;
+    display: block;
+}
+
+.no-data h2 {
+    font-size: 1.5rem;
+    color: var(--neutral-800);
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+}
+
+.no-data p {
+    color: var(--neutral-600);
+    margin-bottom: 2rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    max-width: 450px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.no-data-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.search-again-btn, .back-to-all-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 20px;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.search-again-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+}
+
+.search-again-btn:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(74, 108, 247, 0.2);
+}
+
+.back-to-all-btn {
+    background-color: var(--neutral-200);
+    color: var(--neutral-700);
+    border: 1px solid var(--neutral-300);
+}
+
+.back-to-all-btn:hover {
+    background-color: var(--neutral-300);
+    color: var(--neutral-800);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.search-again-btn i, .back-to-all-btn i {
+    margin-right: 8px;
+    font-size: 16px;
+}
+
+/* Add this to your JavaScript section at the bottom of the file */
+@keyframes pulse-icon {
+    0% {transform: scale(1);}
+    50% {transform: scale(1.1);}
+    100% {transform: scale(1);}
+}
+
+.no-data i {
+    animation: pulse-icon 2s infinite ease-in-out;
+}
+
+/* Soft Delete Modal Additional Styles */
+.modal-note {
+    font-size: 14px;
+    color: var(--neutral-600);
+    font-style: italic;
+    margin-top: 10px;
+}
+
+.cancel-btn, .confirm-btn {
+    padding: 10px 20px;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    font-size: 14px;
+}
+
+.cancel-btn {
+    background-color: var(--neutral-200);
+    color: var(--neutral-700);
+}
+
+.cancel-btn:hover {
+    background-color: var(--neutral-300);
+}
+
+.confirm-btn {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.confirm-btn:hover {
+    background-color: #e02e4f;
+    box-shadow: 0 2px 8px rgba(255, 58, 94, 0.2);
+}
+
+/* Success Notification */
+.notification {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    padding: 15px 25px;
+    background-color: white;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    z-index: 1050;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.notification.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+.notification.success {
+    border-left: 4px solid var(--success-color);
+}
+
+.notification.error {
+    border-left: 4px solid var(--danger-color);
+}
+
+.notification p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+}

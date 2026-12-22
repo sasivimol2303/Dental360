@@ -1,0 +1,1119 @@
+/* ตั้งค่าค่าพื้นฐาน */
+* {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;font-family: 'Prompt', sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+li {
+    list-style: none;
+}
+
+body {
+    background-color: #f3f3f7;
+    margin: 0;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease;
+}
+
+/* Sidebar overlay */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+/* เมื่อ sidebar เปิด ให้แสดง overlay */
+.sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* เมื่อมีการเปิด sidebar ให้ล็อค body */
+body.sidebar-open {
+    overflow: hidden !important;
+    height: 100vh;
+    position: fixed;
+    width: 100%;
+}
+
+/* When sidebar is open, disable body scroll on mobile */
+@media (max-width: 768px) {
+    body.noscroll {
+        overflow: hidden;
+    }
+}
+
+/* div ชื่อ user admin - base styles */
+.divnavAdmin {
+    position: sticky;
+    top: 0;
+    background-color: #ffffff;
+    height: 60px;
+    box-shadow: 0 4px 8px rgba(86, 86, 86, 0.1);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 20px;
+    border-radius: 10px;
+    z-index: 990;
+    transition: all 0.3s ease;
+    width: calc(100% - 0px);
+    margin: 20px auto;
+}
+
+/* Flex container for user information */
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* User name styling */
+.dataAdmin {
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 150px;
+    margin: 0;
+}
+
+/* User image */
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #f0f0f0;
+}
+
+/* Notification container */
+.notifications {
+    position: relative;
+    margin-left: 15px;
+}
+
+/* Notification button */
+.icon-button {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    background-color: #f0f0f0;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.icon-button:hover {
+    background-color: #e0e0e0;
+}
+
+/* แก้ไขปุ่ม hamburger */
+.hamburger {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 10px;
+    z-index: 1100;
+    width: 50px;
+    height: 50px;
+    border: none;
+    background: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 24px;
+    color: #333;
+    transition: all 0.3s ease-in-out;
+}
+
+/* ปรับตำแหน่งไอคอนเมื่อ active (กากบาท) */
+.hamburger.active {
+    left: auto;
+    right: 5px;
+    top: auto; /* Significantly reduced from 25px to move much higher */
+    position: absolute; /* Position relative to sidebar instead of fixed */
+    transform: none;
+    color: #4c4c4c;
+    z-index: 1200;
+}
+
+
+/* Update sidebar logo container to make space for X button */
+.sidebar-logo {
+    margin-top: 15px; /* Reduced from 25px to position higher */
+    margin-left: 20px;
+    padding-right: 50px; /* Make space for the X button */
+    display: flex;
+    align-items: center;
+    position: relative; /* For positioning the X button */
+    width: calc(100% - 40px);
+}
+
+/* Parent container for better positioning */
+.d-flex {
+    position: relative;
+    width: 100%;
+}
+
+/* Viewer padding */
+#viewer {
+    z-index: 500;
+    width: 100%;
+    padding-top: 20px;
+}
+
+/* Main content container */
+#main-content {
+    width: 100%;
+    transition: none;
+}
+
+/* Also adjust sidebar padding to give more space at the top */
+#sidebar {
+    width: 260px;
+    position: fixed;
+    top: 0;
+    left: -260px;
+    height: 100vh;
+    background-color: #ffffff;
+    transition: left 0.3s ease-in-out;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    overflow-y: auto;
+    padding-top: 10px; /* Reduced from 20px */
+}
+/* เมื่อ sidebar active */
+#sidebar.active {
+    left: 0;
+}
+
+
+
+.sidebar-logo a {
+    font-size: 1.55rem;
+    font-weight: 600;
+    color: #000;
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 20px;
+    margin-top: -10px;
+}
+
+.sidebar-item {
+    margin-top: 5px;
+}
+
+.sidebar-link {
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    color: #000;
+    font-size: 1rem;
+    border-left: 3px solid transparent;
+    transition: background-color 0.2s, border-left 0.2s, color 0.2s;
+}
+
+.sidebar-link i {
+    margin-right: 10px;
+    font-size: 1.2rem;
+}
+
+.sidebar-link:hover {
+    background-color: #f2f3f4;
+    border-radius: 6px;
+    color: #000;
+}
+
+/* Active state */
+.sidebar-item.active .sidebar-link {
+    background-color: #e7e7ff;
+    border-left: 3px solid #696cff;
+    border-radius: 6px;
+    color: #7174ff;
+}
+
+.sidebar-item.active .sidebar-link i {
+    font-weight: bold;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+    padding: 20px;
+}
+
+/* แจ้งเตือน */
+.notification-container {
+    position: relative;
+}
+
+.icon-button__badge {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 20px;
+    height: 20px;
+    background: red;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 12px;
+}
+
+.notification-list {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background: white;
+    border: 1px solid #e8e8e8;
+    width: 330px;
+    max-height: 400px;
+    overflow-y: auto;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 14px;
+    border-radius: 10px;
+    z-index: 1000;
+}
+
+.notification-list.hidden {
+    display: none;
+}
+
+.notification-list .TitleNoti {
+    margin-top: 10px;
+    font-size: 18px;
+    padding-bottom: 0px;
+    font-weight: bold;
+}
+
+.notinewall {
+    display: flex;
+    justify-content: space-between;
+}
+
+.seeAll {
+    font-size: 13px;
+    color: blue;
+    text-decoration: none;
+    margin-top: -2px;
+}
+
+.notification-list .new {
+    margin: -5px 0 5px;
+    font-size: 16px;
+}
+
+.notification-list ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.notification-list ul li {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+}
+
+.notification-list ul li:hover {
+    background: #f5f5f5;
+}
+
+.notification-item {
+    display: flex;
+    align-items: center;
+}
+
+.notification-item img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+/* Wrapper structure */
+.wrapper {
+    position: relative;
+}
+
+/* Add this at the end of your existing CSS file */
+
+/* Back to Top Button */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background-color: #ffffff;
+    color: #696cff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    z-index: 900;
+    border: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+}
+
+.back-to-top.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background-color: #f0f0ff;
+    transform: translateY(-5px);
+}
+
+.back-to-top i {
+    transition: transform 0.2s;
+}
+
+.back-to-top:hover i {
+    transform: translateY(-3px);
+}
+
+/* Fix notification button */
+.icon-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    color: #333333;
+    background: #ffffff;
+    border: none;
+    outline: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.icon-button:hover {
+    background: #f0f0f0;
+}
+
+.icon-button__badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 18px;
+    height: 18px;
+    background: #ff0000;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Notification list */
+.notification-list {
+    position: absolute;
+    top: 60px;
+    right: 5px;
+    width: 320px;
+    max-height: 400px;
+    overflow-y: auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    padding: 10px 0;
+    transition: all 0.3s ease;
+}
+
+.notification-list.hidden {
+    display: none;
+}
+
+.TitleNoti {
+    font-weight: bold;
+    padding: 5px 15px;
+    border-bottom: 1px solid #eaeaea;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+
+.notinewall {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 15px;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.new {
+    font-weight: 500;
+    margin: 0;
+}
+
+.seeAll {
+    color: #0066cc;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.seeAll:hover {
+    text-decoration: underline;
+}
+
+#notificationItemsList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.notification-item {
+    padding: 10px 15px;
+    border-bottom: 1px solid #f0f0f0;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.notification-item.unread {
+    background-color: #f0f8ff;
+}
+
+.notification-item:hover {
+    background-color: #f7f7f7;
+}
+
+.notification-link {
+    display: flex;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #333;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+    gap: 16px; /* เพิ่มระยะห่างระหว่างรูปและข้อมูล */
+}
+
+
+.notification-icon {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.notification-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #f0f0f0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+}
+
+.notification-item:hover .notification-avatar {
+    transform: scale(1.05);
+    border-color: #ffffff;
+}
+
+.notification-content {
+    flex: 1;
+    overflow: hidden;
+}
+
+.notification-content h5 {
+    margin: 0 0 5px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.notification-content p {
+    margin: 0 0 5px;
+    font-size: 13px;
+    color: #666;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-height: 1.4;
+}
+
+/* เพิ่มเอฟเฟกต์ hover ที่สวยงาม */
+@keyframes highlightNotification {
+    0% { background-color: rgba(74, 137, 220, 0.1); }
+    50% { background-color: rgba(74, 137, 220, 0.2); }
+    100% { background-color: rgba(74, 137, 220, 0.1); }
+}
+
+.notification-item.unread:hover {
+    animation: highlightNotification 1.5s infinite;
+}
+
+/* ปรับปรุงแอนิเมชันการเปิดรายการแจ้งเตือน */
+.notification-list {
+    transform-origin: top right;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    transform: scale(0.95);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.notification-list:not(.hidden) {
+    transform: scale(1);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Responsive styles for smaller desktop and tablet landscape */
+@media (min-width: 992px) and (max-width: 1199px) {
+    .divnavAdmin {
+        width: calc(100% - 0px);
+    }
+    .hamburger.active {
+        right: calc(50% - 496px + 15px);
+    }
+}
+
+/* Responsive styles for tablet */
+@media (min-width: 768px) and (max-width: 991px) {
+    .divnavAdmin {
+        width: calc(100% - 0px);
+    }
+}
+
+/* Responsive media queries */
+@media (max-width: 991px) {
+    .divnavAdmin {
+        width: calc(100% - 0px);
+    }
+}
+
+@media (max-width: 768px) {
+    .divnavAdmin {
+        width: 100%;
+        
+    }
+    
+    .dataAdmin {
+        margin-right: 5px;
+    }
+     
+    
+}
+
+@media (max-width: 576px) {
+    .divnavAdmin {
+        height: 50px;
+        width: 100%;
+    }
+    
+    .dataAdmin {
+        font-size: 13px;
+        max-width: 100px;
+    }
+    
+    .user-avatar {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .notifications {
+        margin-left: 5px;
+    }
+    
+    .icon-button {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .notification-list {
+        width: 290px;
+        right: -15px;
+    }
+    
+    .sidebar-logo a {
+        font-size: 1.35rem;
+    }
+    
+    .hamburger {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+        margin-left: 10px;
+    }
+
+    .back-to-top {
+        width: 40px;
+        height: 40px;
+        bottom: 15px;
+        right: 15px;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    /* Navigation container */
+    .divnavAdmin {
+        width: 100%;
+        margin: 10px auto;
+        padding: 0 10px;
+        height: 48px;
+        justify-content: space-between; /* Changed to space-between for better control */
+        border-radius: 8px;
+        display: flex;
+    }
+    
+    /* Move user info to left side */
+    .user-info {
+        margin-left: -55px; /* Add margin to push away from hamburger */
+        margin-right: auto; /* Push to left side */
+        gap: 5px;
+        order: 2; /* Keep in middle */
+        position: relative; /* Reset the left value */
+        left: auto; /* Remove the fixed positioning */
+    }
+    
+    .dataAdmin {
+        margin-left: 0;
+        max-width: 100px;
+    }
+ 
+    /* Adjust notifications position to right corner */
+    .notifications {
+        margin-left: auto; /* Push to right */
+        order: 3; /* Keep at end */
+    }
+    
+    /* Adjust hamburger position to far left */
+    .hamburger {
+        left: 10px;
+        order: 1; /* Keep at start */
+        position: absolute; /* Ensure it stays at left edge */
+    }
+}
+
+/* Responsive styles for iPhone 12 Pro and similar devices */
+@media (max-width: 440px) {
+
+    
+    /* Navigation container */
+    .divnavAdmin {
+        width: 100%;
+        margin: 10px auto;
+        padding: 0 10px;
+        height: 48px;
+        justify-content: space-between;
+        border-radius: 8px;
+    }
+    
+    /* Hamburger menu adjustments */
+    .hamburger {
+        left: 5px;
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+    
+    /* Hamburger when sidebar is open */
+    .hamburger.active {
+        right: 5px;
+        top: 3px;
+        font-size: 16px;
+    }
+    
+    
+    
+    /* Admin name */
+    .dataAdmin {
+        font-size: 12px;
+        max-width: 100px;
+        margin-left: 250px;
+    }
+    
+    /* User avatar */
+    .user-avatar {
+        width: 30px;
+        height: 30px;
+        border-width: 1px;
+    }
+    
+    /* Notification section */
+    .notifications {
+        margin-left: 5px;
+    }
+    
+    /* Notification button */
+    .icon-button {
+        width: 32px;
+        height: 32px;
+    }
+    
+    /* Notification badge */
+    .icon-button__badge {
+        width: 18px;
+        height: 18px;
+        font-size: 10px;
+        top: -6px;
+        right: -6px;
+    }
+    
+    /* Notification dropdown */
+    .notification-list {
+        width: 280px;
+        max-height: 380px;
+        right: -10px;
+        top: 40px;
+        padding: 12px 10px;
+    }
+    
+    /* Notification title */
+    .notification-list .TitleNoti {
+        font-size: 16px;
+        margin-top: 5px;
+    }
+    
+    /* See all link */
+    .seeAll {
+        font-size: 12px;
+    }
+    
+    /* New notifications label */
+    .notification-list .new {
+        font-size: 14px;
+        margin: -3px 0 3px;
+    }
+    
+    /* List item spacing */
+    .notification-list ul li {
+        padding: 8px 6px;
+    }
+    
+    /* Notification item */
+    .notification-item img {
+        width: 42px;
+        height: 42px;
+        margin-right: 8px;
+    }
+    
+    /* Back to top button */
+    .back-to-top {
+        width: 38px;
+        height: 38px;
+        bottom: 15px;
+        right: 15px;
+        font-size: 16px;
+    }
+    
+    /* Sidebar adjustments */
+    #sidebar {
+        width: 250px;
+        left: -250px;
+    }
+    
+    /* Sidebar header */
+    .sidebar-logo {
+        margin-top: 15px;
+        margin-left: 15px;
+    }
+    
+    .sidebar-logo a {
+        font-size: 1.3rem;
+    }
+    
+    /* Sidebar navigation */
+    .sidebar-nav {
+        padding: 15px;
+    }
+    
+    /* Navigation items */
+    .sidebar-link {
+        padding: 10px 15px;
+        font-size: 0.95rem;
+    }
+    
+    .sidebar-link i {
+        margin-right: 8px;
+        font-size: 1.1rem;
+    }
+    
+    /* Sidebar footer */
+    .sidebar-footer {
+        padding: 15px;
+    }
+    
+    
+}
+
+
+/* Responsive styles for smaller phones (iPhone SE, etc.) */
+@media (max-width: 375px) {
+    
+    .divnavAdmin {
+        width: 100%;
+        margin: 8px auto;
+        padding: 0 8px;
+        height: 45px;
+        border-radius: 7px;
+    }
+    
+    /* Hamburger menu adjustments */
+    .hamburger {
+        left: 15px;
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+    }
+    
+    /* Admin name */
+    .dataAdmin {
+        font-size: 11px;
+        max-width: 85px;
+        margin-left: 230px;
+    }
+    
+    /* User avatar */
+    .user-avatar {
+        width: 28px;
+        height: 28px;
+    }
+    
+    /* Notification button */
+    .icon-button {
+        width: 30px;
+        height: 30px;
+    }
+    
+    /* Notification dropdown */
+    .notification-list {
+        width: 250px;
+        max-height: 350px;
+        right: -15px;
+    }
+    
+    /* Sidebar adjustments */
+    #sidebar {
+        width: 230px;
+        left: -230px;
+    }
+    
+    /* Sidebar navigation */
+    .sidebar-nav {
+        padding: 12px;
+    }
+    
+    /* Navigation items */
+    .sidebar-link {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Extremely small devices (Galaxy Fold when folded, etc.) */
+@media (max-width: 320px) {
+
+    /* Navigation container */
+    .divnavAdmin {
+        width: 100%;
+        margin: 5px auto;
+        height: 42px;
+        padding: 0 5px;
+    }
+    
+    /* Hamburger menu adjustments */
+    .hamburger {
+        left: 10px;
+        width: 28px;
+        height: 28px;
+        font-size: 14px;
+    }
+    
+    /* Admin name */
+    .dataAdmin {
+        font-size: 10px;
+        max-width: 70px;
+        margin-left: 200px;
+    }
+    
+    /* User avatar */
+    .user-avatar {
+        width: 26px;
+        height: 26px;
+    }
+    
+    /* Notification button */
+    .icon-button {
+        width: 28px;
+        height: 28px;
+    }
+    
+    /* Notification badge */
+    .icon-button__badge {
+        width: 16px;
+        height: 16px;
+        font-size: 9px;
+        top: -5px;
+        right: -5px;
+    }
+    
+    /* Notification dropdown */
+    .notification-list {
+        width: 220px;
+        max-height: 320px;
+        padding: 10px 8px;
+    }
+    
+    /* Notification title */
+    .notification-list .TitleNoti {
+        font-size: 14px;
+    }
+    
+    /* New notifications label */
+    .notification-list .new {
+        font-size: 12px;
+    }
+    
+    /* Notification item */
+    .notification-item img {
+        width: 36px;
+        height: 36px;
+        margin-right: 6px;
+    }
+    
+    /* Back to top button */
+    .back-to-top {
+        width: 34px;
+        height: 34px;
+        bottom: 12px;
+        right: 12px;
+        font-size: 14px;
+    }
+    
+    /* Sidebar adjustments */
+    #sidebar {
+        width: 210px;
+        left: -210px;
+    }
+    
+    /* Sidebar header */
+    .sidebar-logo {
+        margin-top: 12px;
+        margin-left: 12px;
+    }
+    
+    .sidebar-logo a {
+        font-size: 1.2rem;
+    }
+    
+    /* Navigation items */
+    .sidebar-link {
+        padding: 7px 10px;
+        font-size: 0.85rem;
+    }
+    
+    .sidebar-link i {
+        margin-right: 6px;
+        font-size: 1rem;
+    }
+}
+
+/* สไตล์สำหรับการแจ้งเตือนสถานะการอ่าน */
+.read-status-alert {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: rgba(0, 128, 0, 0.9);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    z-index: 9999;
+    transition: all 0.3s ease;
+}
+
+.read-status-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Prompt', sans-serif;
+}
+
+.read-status-content i {
+    font-size: 18px;
+    color: #ffffff;
+}
+
+/* เพิ่มสไตล์ transition ให้กับ notification item เมื่อมีการเปลี่ยนสถานะ */
+.notification-item {
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.notification-item.unread {
+    background-color: #f0f7ff;
+    position: relative;
+}
+
+.notification-item.read {
+    background-color: #ffffff;
+    opacity: 0.8;
+}
+
+/* เพิ่มสัญลักษณ์จุดแสดงว่ายังไม่ได้อ่าน */
+.notification-item.unread::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 5px;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    background-color: #4a89dc;
+    border-radius: 50%;
+}
+
+/* อนิเมชั่นสำหรับการเปลี่ยนสถานะ */
+@keyframes markAsRead {
+    0% { background-color: #f0f7ff; }
+    50% { background-color: #e2f0ff; }
+    100% { background-color: #ffffff; }
+}
+
+/* เพิ่มแอนิเมชันเมื่อมีการทำเครื่องหมายว่าอ่านแล้ว */
+.notification-item.marking-read {
+    animation: markAsRead 0.5s forwards;
+}
+

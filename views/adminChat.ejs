@@ -1,0 +1,170 @@
+<!-- adminChat.ejs -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Chat</title>
+    <link rel="stylesheet" href="/stylesheets/adminChat.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <%- include('partials/navAdmin.ejs') %>
+        <main id="main-content">
+            <div id="chat-container" class="chat-container" style="padding: 20px;">
+                <h1 class="Chatshead">ข้อความ</h1>
+                <div class="header-actions">
+                    <% if (typeof isSearchResults !== 'undefined' && isSearchResults) { %>
+                        <div class="mt-3">
+                            <a href="/adminChat" class="btn btn-secondary">
+                                <i class="lni lni-chevron-left"></i> 
+                                <span>กลับไปหน้าเดิม</span>
+                            </a>
+                        </div>
+                    <% } %>
+                    <form action="/adminChat/search" method="GET" class="search-form">
+                        <div class="search-container">
+                            <input type="text" name="query" placeholder="ค้นหาข้อความ..." 
+                                   value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>" 
+                                   class="search-input" required>
+                            <button type="submit" class="search-button">
+                                <i class="lni lni-search-alt"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <% if (typeof isSearchResults !== 'undefined' && isSearchResults) { %>
+                    <div class="search-results-info">
+                        <p>ผลการค้นหาสำหรับ: "<%= searchQuery %>"</p>
+                    </div>
+                <% } %>
+
+                <div class="chat-list">
+                    <% if (chatMessages.length > 0) { %>
+                        <% 
+                        // Helper function to extract image from message text
+                        function extractImageFromMessage(message) {
+                            if (!message) return { messageText: '', hasImage: false };
+                            
+                            // Regex to handle different formats and variations
+                            const imageRegex = /\[Image:\s*([^\]]+)\]/;
+                            const match = message.match(imageRegex);
+                            
+                            if (match) {
+                                // Remove the [Image: URL] text from the message completely
+                                const messageText = message.replace(imageRegex, '').trim();
+                                return { 
+                                    messageText: messageText || 'รูปภาพ', 
+                                    hasImage: true 
+                                };
+                            }
+                            
+                            return { messageText: message, hasImage: false };
+                        }
+                        %>
+                        
+                        <% chatMessages.forEach(chat => { %>
+                            <% if (chat.user_id) { %>
+                                <% 
+                                // Process message to remove image references
+                                const extractedMessage = extractImageFromMessage(chat.message);
+                                const displayMessage = extractedMessage.messageText || (extractedMessage.hasImage ? 'รูปภาพในแชท' : '');
+                                
+                                // Determine message status text and class
+                                const statusClass = chat.is_read ? 'read-status read' : 'read-status unread';
+                                const statusIcon = chat.is_read ? 'fa-check-double' : 'fa-check';
+                                const statusText = (chat.receiver_type === 'user' && chat.is_read) ? 'อ่านแล้ว' : '';
+                                %>
+                                <a href="/adminChatID?senderId=<%= chat.user_id %>">
+                                    <div class="chat-box">
+                                        <div>
+                                            <div>
+                                                <img src="/<%= chat.sender_image || 'default-image.png' %>" alt="User Image">
+                                                <div>
+                                                    <strong>
+                                                        <%= chat.sender_name %>
+                                                    </strong>
+                                                    <p class="status">
+                                                        <%= chat.receiver_type==='user' ? '(ตอบกลับล่าสุด)'
+                                                            : '(ข้อความล่าสุด)' %>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <small data-timestamp="<%= chat.created_at %>">
+                                                <%= chat.relativeTime %>
+                                                <% if (chat.receiver_type === 'user') { %>
+                                                    <span class="<%= statusClass %>">
+                                                        <i class="fas <%= statusIcon %>"></i>
+                                                        <span><%= statusText %></span>
+                                                    </span>
+                                                <% } %>
+                                            </small>
+                                        </div>
+                                        <div>
+                                            <p>
+                                                <% if (extractedMessage.hasImage && !extractedMessage.messageText) { %>
+                                                    <i class="lni lni-image"></i> รูปภาพในแชท
+                                                <% } else if (extractedMessage.hasImage) { %>
+                                                    <%= displayMessage %> <i class="lni lni-image"></i>
+                                                <% } else { %>
+                                                    <%= displayMessage %>
+                                                <% } %>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </a>
+                            <% } %>
+                        <% }) %>
+                    <% } else if (typeof isSearchResults !== 'undefined' && isSearchResults) { %>
+                        <div class="no-results">
+                            <div class="no-results-icon">
+                                <i class="lni lni-search"></i>
+                            </div>
+                            <h3>ไม่พบผลลัพธ์</h3>
+                            <p>ไม่พบผู้ใช้ที่ตรงกับ "<%= searchQuery %>" กรุณาลองค้นหาด้วยคำอื่น</p>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Remove the getRelativeTime function as it's now handled server-side
+        document.querySelectorAll(".status").forEach(status => {
+            if (status.textContent.includes("(ตอบกลับล่าสุด)")) {
+                status.style.color = "green";
+            } else if (status.textContent.includes("(ข้อความล่าสุด)")) {
+                status.style.color = "blue";
+            }
+        });
+
+        // Auto refresh times every minute
+        setInterval(() => {
+            location.reload();
+        }, 60000);
+
+        // Add styling for read status indicators
+        const style = document.createElement('style');
+        style.textContent = `
+            .read-status {
+                font-size: 0.75em;
+                margin-left: 5px;
+            }
+            .read-status.read {
+                color: #4285f4;
+            }
+            .read-status.unread {
+                color: #aaa;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+
+</html>

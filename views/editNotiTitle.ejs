@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Notification</title>
+    <link rel="stylesheet" href="/stylesheets/editNotiTitle.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <div class="container">
+        <%- include('partials/navAdmin.ejs') %>
+        <div id="main-content"> 
+            
+            <div class="notifiAll">
+                <div class="pathCreateAdvice">
+                    <a href="/notificationAdminAll">แจ้งเตือน</a> / แก้ไขการแจ้งเตือน
+                </div>
+                <h1 class="notifi">แก้ไขการแจ้งเตือน</h1>
+                <!-- ฟอร์มค้นหาการแจ้งเตือน -->
+                <form action="/editnoti" method="GET" class="search-form" id="searchForm">
+                    <input type="text" name="title" placeholder="ค้นหาการแจ้งเตือนตามชื่อหัวข้อ" required value="<%= typeof title !== 'undefined' ? title : '' %>">
+                    <button type="submit">ค้นหา</button>
+                </form>
+
+                <!-- ฟอร์มสำหรับการแก้ไขหรือลบการแจ้งเตือนแบบหลายรายการ -->
+                <form action="/editnoti/bulk" method="GET" class="bulk-edit-form" id="bulkEditForm">
+                    <div class="bulk-edit-buttons">
+                        <select name="editOption" id="editOption">
+                            <option value="option">เลือก</option>
+                            <option value="all">ทั้งหมด</option>
+                            <option value="Selected">บางรายการ</option>
+                        </select>
+                
+                        <button class="editbutton" type="submit" id="editButton">แก้ไขการแจ้งเตือน</button>
+                        <button type="button" id="deleteButton" onclick="confirmSoftDelete()">ลบการแจ้งเตือน</button>
+                    </div>
+                    
+                    <!-- ฟิลด์ซ่อนสำหรับเก็บคำค้นหาปัจจุบัน -->
+                    <input type="hidden" name="searchTitle" id="searchTitleField" value="<%= typeof title !== 'undefined' ? title : '' %>">
+                   
+                    <% if (notifications.length === 0) { %>
+                        <!-- แสดงเมื่อไม่พบการแจ้งเตือนที่ตรงกับคำค้นหา -->
+                        <div class="no-data">
+                            <i class="lni lni-search"></i>
+                            <h2>ไม่พบการแจ้งเตือนที่ตรงกับคำค้นหา</h2>
+                            <p>กรุณาลองค้นหาด้วยคำค้นหาอื่น หรือตรวจสอบการสะกดของคำค้นหา</p>
+                            <div class="no-data-actions">
+                                <button onclick="focusSearchInput()" class="search-again-btn">
+                                    <span>ค้นหาอีกครั้ง</span>
+                                </button>
+                                <a href="/notificationAdminAll" class="back-to-all-btn">
+                                    <span>ดูการแจ้งเตือนทั้งหมด</span>
+                                </a>
+                            </div>
+                        </div>
+                    <% } else { %>
+                        <!-- แสดงตารางการแจ้งเตือนเมื่อพบข้อมูล -->
+                        <table class="notification-table" id="notificationTable">
+                            <thead>
+                                <tr>
+                                    <th>เลือก</th>
+                                    <th>หัวข้อ</th>
+                                    <th>ข้อความ</th>
+                                    <th>ผู้ใช้งาน</th>
+                                    <th>รูปภาพ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% notifications.forEach(noti => { %>
+                                    <tr data-notification-id="<%= noti.id %>">
+                                        <td><input type="checkbox" name="selectedNotifications[]" value="<%= noti.id %>" class="notificationCheckbox"></td>
+                                        <td><%= noti.title %></td>
+                                        <td><%= noti.message %></td>
+                                        <td><%= noti.user_id %></td>
+                                        <td>
+                                            <% if (noti.image_url) { %>
+                                                <img src="<%= noti.image_url %>" alt="ไม่มีรูปภาพ">
+                                            <% } %>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    <% } %>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- โมดัลแสดงข้อความแจ้งเตือนความผิดพลาด -->
+    <div id="errorModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>ข้อผิดพลาด</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="modal-icon-wrapper">
+                    <div class="modal-icon">
+                        <i class="error-icon">&#9888;</i>
+                    </div>
+                </div>
+                <p id="errorMessage">กรุณาตรวจสอบข้อมูลที่กรอก</p>
+            </div>
+            <div class="modal-footer">
+                <button id="modalCloseBtn">ตกลง</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- โมดัลยืนยันการลบแบบ Soft Delete -->
+    <div id="softDeleteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>ยืนยันการลบ</h2>
+                <span class="close-delete">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="modal-icon-wrapper">
+                    <div class="modal-icon">
+                        <i class="error-icon">&#9888;</i>
+                    </div>
+                </div>
+                <p>คุณต้องการลบการแจ้งเตือนที่เลือกหรือไม่?</p>
+                <p class="modal-note">หมายเหตุ: การแจ้งเตือนจะถูกซ่อนจากผู้ใช้งาน แต่ยังคงอยู่ในระบบ</p>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelDeleteBtn" class="cancel-btn">ยกเลิก</button>
+                <button id="confirmSoftDeleteBtn" class="confirm-btn">ยืนยันการลบ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript สำหรับจัดการการทำงานต่างๆ -->
+    <script>
+        // เชื่อมต่อกับ socket.io
+        const socket = io();
+        
+        // รับอ้างอิงองค์ประกอบโมดัล
+        const errorModal = document.getElementById('errorModal');
+        const closeBtn = document.querySelector('.close');
+        const modalCloseBtn = document.getElementById('modalCloseBtn');
+        const errorMessageEl = document.getElementById('errorMessage');
+        
+        // ฟังก์ชันสำหรับแสดงโมดัลข้อผิดพลาดพร้อมข้อความที่กำหนด
+        function showError(message) {
+            errorMessageEl.textContent = message;
+            errorModal.style.display = 'block';
+        }
+        
+        // ปิดโมดัลเมื่อคลิกปุ่ม X
+        closeBtn.onclick = function() {
+            errorModal.style.display = 'none';
+        }
+        
+        // ปิดโมดัลเมื่อคลิกปุ่มตกลง
+        modalCloseBtn.onclick = function() {
+            errorModal.style.display = 'none';
+        }
+        
+        // ปิดโมดัลเมื่อคลิกภายนอกโมดัล
+        window.onclick = function(event) {
+            if (event.target == errorModal) {
+                errorModal.style.display = 'none';
+            }
+        }
+        
+        // จัดการการเลือกการแจ้งเตือนตามตัวเลือกในดร็อปดาวน์
+        document.getElementById('editOption').addEventListener('change', function() {
+            const checkboxes = document.querySelectorAll('.notificationCheckbox');
+            if (this.value === 'all') {
+                // เมื่อเลือก "แก้ไขทั้งหมด"
+                checkboxes.forEach(checkbox => {
+                    checkbox.checked = true;
+                });
+            } else {
+                // เมื่อเลือก "เลือกบางรายการเพื่อแก้ไข"
+                checkboxes.forEach(checkbox => {
+                    checkbox.checked = false;
+                });
+            }
+        });
+
+        // เก็บคำค้นหาปัจจุบันจากฟอร์มค้นหา
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            // บันทึกคำค้นหาใน localStorage เพื่อใช้หลังจากเปลี่ยนเส้นทาง
+            const searchTerm = document.querySelector('input[name="title"]').value;
+            localStorage.setItem('lastNotificationSearch', searchTerm);
+        });
+        
+        // เมื่อส่งฟอร์มแก้ไขหลายรายการ ตรวจสอบให้แน่ใจว่าได้ส่งคำค้นหาไปด้วย
+        document.getElementById('bulkEditForm').addEventListener('submit', function(e) {
+            const searchTerm = document.querySelector('input[name="title"]')?.value || 
+                               localStorage.getItem('lastNotificationSearch') || '';
+            document.getElementById('searchTitleField').value = searchTerm;
+            
+            // ตรวจสอบว่าได้เลือกตัวเลือกจากดร็อปดาวน์หรือไม่
+            const selectedOption = document.getElementById('editOption').value;
+            if (selectedOption === 'option') {
+                e.preventDefault();
+                showError('กรุณาเลือกตัวเลือกก่อนดำเนินการ');
+                return;
+            }
+            
+            // ตรวจสอบว่าได้เลือกการแจ้งเตือนหรือไม่
+            const selectedCheckboxes = document.querySelectorAll('.notificationCheckbox:checked');
+            if (selectedCheckboxes.length === 0) {
+                e.preventDefault();
+                
+                // ตรวจสอบว่าปุ่มใดถูกคลิก
+                if (e.submitter && e.submitter.id === 'deleteButton') {
+                    showError('กรุณาเลือกการแจ้งเตือนที่ต้องการลบ');
+                } else if (e.submitter && e.submitter.id === 'editButton') {
+                    showError('กรุณาเลือกการแจ้งเตือนที่ต้องการแก้ไข');
+                } else {
+                    showError('กรุณาเลือกการแจ้งเตือนก่อนดำเนินการ');
+                }
+            }
+        });
+        
+        // ฟังก์ชันสำหรับโฟกัสที่ช่องค้นหา
+        function focusSearchInput() {
+            const searchInput = document.querySelector('input[name="title"]');
+            if (searchInput) {
+                searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                searchInput.focus();
+            }
+        }
+        
+        // องค์ประกอบโมดัล Soft Delete
+        const softDeleteModal = document.getElementById('softDeleteModal');
+        const closeDeleteBtn = document.querySelector('.close-delete');
+        const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+        const confirmSoftDeleteBtn = document.getElementById('confirmSoftDeleteBtn');
+        
+        // แสดงโมดัลยืนยันการลบแบบ Soft Delete
+        function confirmSoftDelete() {
+            // ตรวจสอบว่าได้เลือกการแจ้งเตือนหรือไม่
+            const selectedCheckboxes = document.querySelectorAll('.notificationCheckbox:checked');
+            if (selectedCheckboxes.length === 0) {
+                showError('กรุณาเลือกการแจ้งเตือนที่ต้องการลบ');
+                return;
+            }
+            
+            // ตรวจสอบว่าได้เลือกตัวเลือกจากดร็อปดาวน์หรือไม่
+            const selectedOption = document.getElementById('editOption').value;
+            if (selectedOption === 'option') {
+                showError('กรุณาเลือกตัวเลือกก่อนดำเนินการ');
+                return;
+            }
+            
+            // แสดงโมดัลยืนยันการลบแบบ Soft Delete
+            softDeleteModal.style.display = 'block';
+        }
+        
+        // ปิดโมดัลลบด้วยปุ่ม X
+        closeDeleteBtn.onclick = function() {
+            softDeleteModal.style.display = 'none';
+        }
+        
+        // ปิดโมดัลลบด้วยปุ่มยกเลิก
+        cancelDeleteBtn.onclick = function() {
+            softDeleteModal.style.display = 'none';
+        }
+        
+        // ปิดโมดัลเมื่อคลิกภายนอกโมดัล
+        window.onclick = function(event) {
+            if (event.target == softDeleteModal) {
+                softDeleteModal.style.display = 'none';
+            } else if (event.target == errorModal) {
+                errorModal.style.display = 'none';
+            }
+        }
+        
+        // จัดการการยืนยันการลบแบบ Soft Delete
+        confirmSoftDeleteBtn.onclick = function() {
+            // รับ ID ของการแจ้งเตือนที่เลือกทั้งหมด
+            const selectedCheckboxes = document.querySelectorAll('.notificationCheckbox:checked');
+            const notificationIds = Array.from(selectedCheckboxes).map(checkbox => checkbox.value);
+            
+            // Make sure we have proper CSRF protection if needed
+            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+            
+            // ส่งคำขอลบแบบ Soft Delete
+            fetch('/soft-delete-notifications', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    // Add CSRF header if your application uses CSRF protection
+                    // 'X-CSRF-Token': csrfToken
+                },
+                body: JSON.stringify({ ids: notificationIds }),
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    // ปิดโมดัล
+                    softDeleteModal.style.display = 'none';
+                    
+                    // ลบการแจ้งเตือนที่ถูกลบออกจากตาราง
+                    notificationIds.forEach(id => {
+                        const row = document.querySelector(`tr[data-notification-id="${id}"]`);
+                        if (row) {
+                            // เพิ่มเอฟเฟกต์การเฟดเอาท์ก่อนลบแถว
+                            row.style.transition = "opacity 0.3s, transform 0.3s";
+                            row.style.opacity = "0";
+                            row.style.transform = "translateX(20px)";
+                            
+                            // ลบแถวออกหลังจากเอฟเฟกต์เสร็จสิ้น
+                            setTimeout(() => {
+                                row.remove();
+                                
+                                // ตรวจสอบว่ายังมีแถวเหลืออยู่หรือไม่
+                                checkRemainingRows();
+                            }, 300);
+                        }
+                    });
+                    
+                    showNotification('ลบการแจ้งเตือนเรียบร้อยแล้ว', 'success');
+                } else {
+                    showError('เกิดข้อผิดพลาดในการลบการแจ้งเตือน: ' + (data.message || 'โปรดลองอีกครั้ง'));
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showError('เกิดข้อผิดพลาดในการเชื่อมต่อกับเซิร์ฟเวอร์: ' + error.message);
+            });
+        }
+        
+        // เพิ่มฟังก์ชันใหม่สำหรับตรวจสอบการแสดงผลหลังจากลบ
+        function checkRemainingRows() {
+            const tableBody = document.querySelector('#notificationTable tbody');
+            
+            // ตรวจสอบว่ายังมีแถวเหลืออยู่หรือไม่
+            if (tableBody && tableBody.children.length === 0) {
+                // ซ่อนตารางเมื่อไม่มีข้อมูลเหลือ
+                const table = document.getElementById('notificationTable');
+                if (table) {
+                    table.style.display = 'none';
+                }
+                
+                // สร้างและแสดงข้อความไม่พบข้อมูล
+                const noResultsDiv = document.createElement('div');
+                noResultsDiv.className = 'no-data';
+                noResultsDiv.innerHTML = `
+                    <i class="lni lni-search"></i>
+                    <h2>ไม่พบการแจ้งเตือน</h2>
+                    <p>ไม่มีการแจ้งเตือนที่ตรงกับคำค้นหาหรือการแจ้งเตือนทั้งหมดถูกลบแล้ว</p>
+                    <div class="no-data-actions">
+                        <button onclick="focusSearchInput()" class="search-again-btn">
+                            <span>ค้นหาอีกครั้ง</span>
+                        </button>
+                        <a href="/notificationAdminAll" class="back-to-all-btn">
+                            <span>ดูการแจ้งเตือนทั้งหมด</span>
+                        </a>
+                    </div>
+                `;
+                
+                // เพิ่มเข้าไปในฟอร์มแก้ไข
+                document.querySelector('.bulk-edit-form').appendChild(noResultsDiv);
+            }
+        }
+        
+        // รับฟังเหตุการณ์การลบการแจ้งเตือนจาก socket.io
+        socket.on('notificationDeleted', function(data) {
+            console.log('Notification deletion event received:', data);
+            
+            // หาและลบแถวการแจ้งเตือนออกจากตาราง
+            const notificationRow = document.querySelector(`tr[data-notification-id="${data.id}"]`);
+            if (notificationRow) {
+                // เพิ่มเอฟเฟกต์การเฟดเอาท์ก่อนลบแถว
+                notificationRow.style.transition = "opacity 0.3s, transform 0.3s";
+                notificationRow.style.opacity = "0";
+                notificationRow.style.transform = "translateX(20px)";
+                
+                // ลบแถวออกหลังจากเอฟเฟกต์เสร็จสิ้น
+                setTimeout(() => {
+                    notificationRow.remove();
+                    
+                    // ตรวจสอบว่ายังมีแถวเหลืออยู่หรือไม่
+                    checkRemainingRows();
+                }, 300);
+            }
+        });
+        
+        // ฟังก์ชันสำหรับแสดงการแจ้งเตือนสำเร็จ
+        function showNotification(message, type) {
+            // สร้างองค์ประกอบการแจ้งเตือน
+            const notification = document.createElement('div');
+            notification.className = 'notification ' + type;
+            notification.innerHTML = `<p>${message}</p>`;
+            document.body.appendChild(notification);
+            
+            // แสดงการแจ้งเตือน
+            setTimeout(() => {
+                notification.classList.add('show');
+                
+                // ซ่อนหลังจาก 3 วินาที
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    setTimeout(() => {
+                        notification.remove();
+                    }, 300);
+                }, 3000);
+            }, 100);
+        }
+    </script>
+</body>
+</html>

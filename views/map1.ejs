@@ -1,0 +1,251 @@
+<!-- map1 -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dental360</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <link rel='stylesheet' href='/stylesheets/map1.css' />
+</head>
+
+<body>
+
+  <%- include('partials/nav.ejs') %>
+
+<!-- Main Search Section -->
+<div class="search-container flex justify-center p-6 transform translate-y-12">
+  <div class="max-w-5xl w-full space-y-12">
+    <!-- Search Logo/Title -->
+    <div class="text-center relative z-10">
+      <h1 class="text-5xl font-bold gradient-text mb-4">ค้นหาเส้นทาง</h1>
+      <p class="text-gray-600 text-lg">ขอขอบคุณ ศูนย์นวัตกรรมการเรียนการสอน มหาวิทยาลัยขอนแก่น ที่ให้การสนับสนุนซอฟต์แวร์ Matterport เพื่อใช้ในการดำเนินงาน</p>
+    </div>
+
+    <!-- Search Box -->
+    <div class="relative search-wrapper">
+      <div class="relative">
+        <input type="text" id="search-box"
+          class="search-input w-full px-6 py-4 text-lg rounded-full border border-gray-200 bg-white shadow-lg focus:outline-none transition duration-300"
+          placeholder="ชื่อตึก / ห้องรักษา / ตำแหน่งที่คุณต้องการไป">
+
+        <!-- Search Icon -->
+        <button class="absolute right-4 top-1/2 transform -translate-y-1/2 p-2 rounded-full bg-purple-600 hover:bg-purple-700 transition duration-200">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- แสดงผลลัพธ์การค้นหา -->
+      <div class="results-container mt-4 max-w-7xl w-full mx-auto bg-white rounded-lg shadow-lg overflow-hidden" style="display: none;">
+        <ul id="results-list" class="divide-y divide-gray-200 dark:divide-gray-700">
+          <!-- Results will be inserted here dynamically -->
+        </ul>
+      </div>
+    </div>
+
+    <!-- Replace the existing script with our new one -->
+    <script src="/javascripts/realTimeSearch.js"></script>
+
+    <!-- Quick Links -->
+    <div class="quick-links grid grid-cols-2 sm:grid-cols-5 gap-4">
+      <a href="https://my.matterport.com/show/?m=S9Gt7a7jqog" target="_blank"
+        class="bg-white hover:bg-violet-50 p-4 rounded-xl text-gray-700 text-center transition duration-200 shadow-md border border-gray-100">
+        <svg class="w-8 h-8 mx-auto mb-2 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m4 0h1m-1 0v-2a1 1 0 011-1h2a1 1 0 011 1v2m-5 0h5" />
+        </svg>
+        <span class="text-sm font-medium leading-tight">โรงพยาบาลทันตกรรม</span>
+      </a>
+      <a href="https://my.matterport.com/show/?m=6LSRLca2sKY" target="_blank"
+        class="bg-white hover:bg-violet-50 p-4 rounded-xl text-gray-700 text-center transition duration-200 shadow-md border border-gray-100">
+        <svg class="w-8 h-8 mx-auto mb-2 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" />
+        </svg>
+        <span class="text-sm font-medium leading-tight">อาคารมหิตลาณุสรณ์</span>
+      </a>
+      <a href="https://my.matterport.com/show/?m=S9Gt7a7jqog&ss=527&sr=3.11%2C-.1&tag=ZgNCGD6FeqT&pin-pos=59.75%2C-10.16%2C69.92"
+        target="_blank"
+        class="bg-white hover:bg-violet-50 p-4 rounded-xl text-gray-700 text-center transition duration-200 shadow-md border border-gray-100">
+        <svg class="w-8 h-8 mx-auto mb-2 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+        <span class="text-sm font-medium leading-tight">ศูนย์ตะวันฉาย</span>
+      </a>
+      <a href="https://my.matterport.com/show/?m=S9Gt7a7jqog&ss=527&sr=-3.14%2C-.02&tag=5Jv7hhXxuPW&pin-pos=59.79%2C-10.18%2C73.94"
+        target="_blank"
+        class="bg-white hover:bg-violet-50 p-4 rounded-xl text-gray-700 text-center transition duration-200 shadow-md border border-gray-100">
+        <svg class="w-8 h-8 mx-auto mb-2 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+        </svg>
+        <span class="text-sm font-medium leading-tight">คลินิกจัดฟัน</span>
+      </a>
+      <a href="https://my.matterport.com/show/?m=S9Gt7a7jqog&ss=527&sr=-3.14%2C-.02&tag=5Jv7hhXxuPW&pin-pos=59.79%2C-10.18%2C73.94"
+        target="_blank"
+        class="bg-white hover:bg-violet-50 p-4 rounded-xl text-gray-700 text-center transition duration-200 shadow-md border border-gray-100">
+        <svg class="w-8 h-8 mx-auto mb-2 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+        <span class="text-sm font-medium leading-tight">ตึกทันตกรรม<br />สำหรับเด็ก</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Move the top searches section lower and make it wider -->
+<div class="my-20"> <!-- Add more vertical margin -->
+  <div class="max-w-7xl mx-auto px-4"> <!-- Increase max width -->
+    <div class="bg-white rounded-xl shadow-xl p-8"> <!-- Increase padding -->
+      <h2 class="text-3xl font-bold text-violet-600 mb-6 text-center">จำนวนค้นหาที่มากที่สุด</h2>
+      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3"> <!-- Use grid layout -->
+        <% topSearches.forEach((item, index) => { %>
+          <a href="<%= item.link %>" target="_blank" 
+             class="group block hover:bg-violet-50 transition-colors duration-200 rounded-lg overflow-hidden">
+            <div class="p-6 bg-gray-50 group-hover:bg-violet-50/80">
+              <div class="flex items-center gap-4">
+                <div class="flex-shrink-0 w-12 h-12 flex items-center justify-center bg-violet-100 rounded-full">
+                  <span class="text-xl font-bold text-violet-600"><%= index + 1 %></span>
+                </div>
+                <div class="flex-grow min-w-0">
+                  <h3 class="font-medium text-lg truncate"><%= item.position %></h3>
+                  <p class="text-sm text-gray-500 truncate"><%= item.location %></p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="bg-violet-100 text-violet-700 px-3 py-1 rounded-full text-sm whitespace-nowrap">
+                    <%= item.searchCount %> ครั้ง
+                  </span>
+                  <svg class="w-5 h-5 text-violet-600 transform group-hover:translate-x-1 transition-transform" 
+                       fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </a>
+        <% }); %>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <div class="Visitwebsite flex flex-col md:flex-row items-center md:items-start gap-6 max-w-6xl mx-auto px-4 py-8">
+    <!-- Left: Text Content -->
+    <div class="md:w-1/2 text-center md:text-left">
+      <p class="p1 text-4xl font-bold text-violet-600">Dental360</p>
+      <p class="p2 text-gray-700 mt-2 text-lg">
+        เว็บไซต์ช่วยแนะนำเส้นทางสำหรับผู้ใช้บริการทันตกรรม เราสามารถช่วยให้คุณรู้สึกมั่นใจและมีความสะดวกสบายในการใช้งาน
+        แม้ว่าคุณจะเป็นผู้ใช้งานใหม่หรือไม่ก็ตาม เรามุ่งให้บริการที่เป็นมิตรและใกล้ชิดที่สุดเพื่อให้คุณพบการบริการที่คุณต้องการ
+      </p>
+    </div>
+ 
+    <!-- Right: Video -->
+    <div class="Videoclip md:w-3/5">
+      <iframe class="w-full h-48 sm:h-56 md:h-64 lg:h-72 xl:h-80"
+        src="https://www.youtube.com/embed/FXDjMJJDbqo?si=y3BAieEQr37tFJRU"
+        title="YouTube video player" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+ 
+<script>
+  // Sample data for search results
+
+  // const sampleData = [
+  //   { title: 'การเขียนโปรแกรม JavaScript เบื้องต้น', category: 'Programming', url: '#' },
+  //   { title: 'วิธีการใช้งาน HTML และ CSS', category: 'Web Development', url: '#' },
+  //   { title: 'การออกแบบ UI/UX ที่ดี', category: 'Design', url: '#' },
+  //   { title: 'การสร้างเว็บไซต์ด้วย React', category: 'Framework', url: '#' },
+  //   { title: 'พื้นฐานการใช้งาน Python', category: 'Programming', url: '#' },
+  //   { title: 'การจัดการฐานข้อมูล MySQL', category: 'Database', url: '#' },
+  //   { title: 'การใช้งาน Git เบื้องต้น', category: 'Version Control', url: '#' },
+  //   { title: 'การสร้าง Mobile App ด้วย Flutter', category: 'Mobile Development', url: '#' },
+  //   { title: 'การทำ SEO เบื้องต้น', category: 'Digital Marketing', url: '#' },
+  //   { title: 'การใช้งาน Docker', category: 'DevOps', url: '#' }
+  // ];
+
+  const searchInput = document.getElementById('searchInput');
+  const searchResults = document.getElementById('searchResults');
+
+  // Function to create a result item
+  function createResultItem(item) {
+    return `
+              <a href="${item.url}" class="block px-6 py-3 hover:bg-indigo-50 transition duration-200">
+                  <div class="flex items-center">
+                      <div>
+                          <h3 class="text-lg font-medium text-gray-900">${item.title}</h3>
+                          <p class="text-sm text-gray-500">${item.category}</p>
+                      </div>
+                      <svg class="w-5 h-5 ml-auto text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                      </svg>
+                  </div>
+              </a>
+          `;
+  }
+
+  // Function to filter and display results
+  function filterResults(query) {
+    if (!query) {
+      searchResults.classList.add('hidden');
+      return;
+    }
+
+    const filteredResults = sampleData.filter(item =>
+      item.title.toLowerCase().includes(query.toLowerCase()) ||
+      item.category.toLowerCase().includes(query.toLowerCase())
+    );
+
+    if (filteredResults.length > 0) {
+      searchResults.innerHTML = filteredResults.map(createResultItem).join('');
+      searchResults.classList.remove('hidden');
+    } else {
+      searchResults.innerHTML = `
+                  <div class="px-6 py-4 text-center text-gray-500">
+                      ไม่พบผลการค้นหาสำหรับ "${query}"
+                  </div>
+              `;
+      searchResults.classList.remove('hidden');
+    }
+  }
+
+  // Event listeners
+  searchInput.addEventListener('input', (e) => {
+    filterResults(e.target.value);
+  });
+
+  // Close results when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+      searchResults.classList.add('hidden');
+    }
+  });
+
+  // Open results when clicking input
+  searchInput.addEventListener('click', () => {
+    if (searchInput.value) {
+      searchResults.classList.remove('hidden');
+    }
+  });
+</script>
+
+<%- include('partials/footer.ejs') %>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+
+</html>

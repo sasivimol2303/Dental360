@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คำถามที่พบบ่อย</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;500&display=swap" rel="stylesheet">
+</head>
+<body class="bg-purple-50 font-[Prompt]">
+    <%- include('partials/nav.ejs') %>
+
+
+    <div class="max-w-4xl mx-auto bg-white shadow-xl rounded-3xl p-8 mt-12 border border-purple-200">
+        <h1 class="text-4xl font-bold text-center text-black-700">คำถามที่พบบ่อย</h1>
+        <p class="text-center text-lg text-gray-600 mt-2">รวบรวมคำถามที่พบบ่อยเกี่ยวกับการใช้งานเว็บไซต์</p>
+
+
+        <div class="mt-8 space-y-4">
+            <div class="border border-purple-300 rounded-xl bg-purple-100 p-4 shadow-md">
+                <button class="w-full text-left font-medium text-black-700 flex justify-between items-center" onclick="toggleAccordion(1)">
+                    เว็บไซต์นี้ทำอะไรได้บ้าง
+                    <span class="text-purple-500">+</span>
+                </button>
+                <div id="content1" class="hidden p-4 text-black-500">เว็บไซต์นี้ให้บริการข้อมูลและแผนที่เพื่อช่วยในการค้นหาสถานที่และเส้นทางที่ต้องการ</div>
+            </div>
+           
+            <div class="border border-purple-300 rounded-xl bg-black-100 p-4 shadow-md">
+                <button class="w-full text-left font-medium text-black-700 flex justify-between items-center" onclick="toggleAccordion(2)">
+                    วิธีเปลี่ยนชื่อโปรไฟล์
+                    <span class="text-purple-500">+</span>
+                </button>
+                <div id="content2" class="hidden p-4 text-black-500">คุณสามารถเปลี่ยนชื่อโปรไฟล์ได้ที่หน้าการตั้งค่าบัญชี</div>
+            </div>
+           
+            <div class="border border-purple-300 rounded-xl bg-purple-100 p-4 shadow-md">
+                <button class="w-full text-left font-medium text-black-700 flex justify-between items-center" onclick="toggleAccordion(3)">
+                    ฉันต้องการแจ้งปัญหาการใช้งาน ควรแจ้งที่ไหน
+                    <span class="text-purple-500">+</span>
+                </button>
+                <div id="content3" class="hidden p-4 text-black-500">คุณสามารถแจ้งปัญหาได้ที่หน้ารายงานปัญหาของเว็บไซต์</div>
+            </div>
+
+
+            <div class="border border-purple-300 rounded-xl bg-black-100 p-4 shadow-md">
+                <button class="w-full text-left font-medium text-black-700 flex justify-between items-center" onclick="toggleAccordion(4)">
+                    ฉันลืมรหัสผ่านต้องทำอย่างไร?
+                    <span class="text-purple-500">+</span>
+                </button>
+                <div id="content4" class="hidden p-4 text-black-500">คุณสามารถกดที่ปุ่ม "ลืมรหัสผ่าน?" บนหน้าล็อกอิน จากนั้นกรอกอีเมลของคุณ ระบบจะส่งลิงก์รีเซ็ตรหัสผ่านให้</div>
+            </div>
+
+
+            <div class="border border-purple-300 rounded-xl bg-purple-100 p-4 shadow-md">
+                <button class="w-full text-left font-medium text-black-700 flex justify-between items-center" onclick="toggleAccordion(5)">
+                    ฉันสามารถติดต่อเจ้าหน้าที่ได้อย่างไร?
+                    <span class="text-purple-500">+</span>
+                </button>
+                <div id="content5" class="hidden p-4 text-black-500">คุณสามารถติดต่อเจ้าหน้าที่ได้ทาง แชทออนไลน์ บนเว็บไซต์ หรือโทรติดต่อผ่านหมายเลขที่ระบุไว้ในหน้าติดต่อเรา
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        function toggleAccordion(index) {
+            let content = document.getElementById(`content${index}`);
+            content.classList.toggle('hidden');
+        }
+    </script>
+
+
+    <br><br><br>
+    <%- include('partials/footer.ejs') %>
+</body>
+</html>
+

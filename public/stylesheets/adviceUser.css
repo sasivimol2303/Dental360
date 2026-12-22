@@ -1,0 +1,723 @@
+.alert {
+    padding: 0.75rem 1.25rem;
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+    border-radius: 0.25rem;
+}
+
+
+.alert-info {
+    color: #0c5460;
+    background-color: #d1ecf1;
+    border-color: #bee5eb;
+}
+
+
+.alert-warning {
+    color: #856404;
+    background-color: #fff3cd;
+    border-color: #ffeeba;
+}
+
+
+.alert-link {
+    font-weight: 700;
+    color: inherit;
+}
+
+
+/* Enhanced Search Styles */
+.search-container {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+
+.search-form {
+    width: 100%;
+}
+
+
+.search-wrapper {
+    width: 100%;
+}
+
+
+.search-input-group {
+    display: flex;
+    position: relative;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e5e7eb;
+    background: white;
+}
+
+
+.search-icon {
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    color: #9333ea;
+}
+
+
+.search-icon svg {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+}
+
+
+.search-input {
+    flex-grow: 1;
+    border: none;
+    padding: 15px 0;
+    font-size: 16px;
+    outline: none;
+    background: transparent;
+}
+
+
+.search-button {
+    background-color: #9333ea;
+    color: white;
+    border: none;
+    padding: 0 25px;
+    font-weight: 500;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.search-button:hover {
+    background-color: #7e22ce;
+}
+
+
+.search-button svg {
+    stroke-width: 2px;
+}
+
+
+.search-tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    gap: 8px;
+    padding: 0 8px;
+}
+
+
+.search-tags span {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+
+.search-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background-color: #f3e8ff;
+    color: #9333ea;
+    border-radius: 9999px;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+
+.search-tag:hover {
+    background-color: #e9d5ff;
+    color: #7e22ce;
+}
+
+
+/* Minimal Search Styles */
+.search-input-group {
+    display: flex;
+    align-items: center;
+    border: 1px solid #f1f1f1;
+    border-radius: 12px;
+    background-color: #f9fafb;
+    overflow: hidden;
+    transition: all 0.2s ease;
+}
+
+
+.search-input-group:focus-within {
+    border-color: #e5e7eb;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+
+.search-icon {
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+}
+
+
+.search-icon i {
+    font-size: 18px;
+}
+
+
+.search-input {
+    flex: 1;
+    padding: 14px 0;
+    font-size: 15px;
+    border: none;
+    background: transparent;
+    color: #374151;
+    outline: none;
+}
+
+
+.search-input::placeholder {
+    color: #9ca3af;
+    font-weight: 300;
+}
+
+
+.search-button-minimal {
+    background-color: #f3f4f6;
+    color: #4b5563;
+    border: none;
+    padding: 0 20px;
+    height: 40px;
+    margin: 4px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+
+.search-button-minimal:hover {
+    background-color: #e5e7eb;
+    color: #111827;
+}
+
+
+.search-tags-minimal {
+    display: flex;
+    flex-direction: column;
+    margin-top: 12px;
+    padding: 0 4px;
+}
+
+
+.search-tag-minimal {
+    display: inline-block;
+    padding: 4px 12px;
+    background-color: transparent;
+    color: #6b7280;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    font-size: 13px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+
+.search-tag-minimal:hover {
+    background-color: #f3f4f6;
+    color: #4b5563;
+    border-color: #d1d5db;
+}
+
+
+/* Purple-Accented Search Styles */
+.search-input-group-accent {
+    display: flex;
+    align-items: center;
+    border-radius: 12px;
+    background-color: white;
+    overflow: hidden;
+    transition: all 0.2s ease;
+    border: 2px solid rgba(147, 51, 234, 0.1);  /* Very light purple border */
+    box-shadow: 0 2px 12px rgba(147, 51, 234, 0.08);
+}
+
+
+.search-input-group-accent:focus-within {
+    box-shadow: 0 4px 16px rgba(147, 51, 234, 0.12);
+    border-color: rgba(147, 51, 234, 0.3);
+}
+
+
+.search-button-accent {
+    background-color: #9333ea;
+    color: white;
+    border: none;
+    padding: 0 20px;
+    height: 42px;
+    margin: 3px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+
+.search-button-accent:hover {
+    background-color: #7e22ce;
+    transform: translateY(-1px);
+}
+
+
+.search-tags-accent {
+    display: flex;
+    flex-direction: column;
+    margin-top: 12px;
+    padding: 0 4px;
+}
+
+
+.search-tag-accent {
+    display: inline-block;
+    padding: 4px 12px;
+    background-color: rgba(147, 51, 234, 0.05);
+    color: #7e22ce;
+    border-radius: 20px;
+    font-size: 13px;
+    text-decoration: none; /* Explicitly ensure no underline */
+    transition: all 0.2s ease;
+}
+
+
+.search-tag-accent:hover {
+    background-color: rgba(147, 51, 234, 0.1);
+    color: #6b21a8;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(147, 51, 234, 0.1);
+}
+
+
+/* Responsive adjustments for purple-accented search */
+@media (max-width: 768px) {
+    .search-input-group-accent {
+        border-radius: 10px;
+    }
+   
+    .search-button-accent {
+        padding: 0 15px;
+        height: 38px;
+    }
+}
+
+
+/* Responsive search adjustments */
+@media (max-width: 768px) {
+    .search-input-group {
+        flex-direction: column;
+        border-radius: 15px;
+    }
+   
+    .search-icon {
+        padding: 10px 15px 0;
+    }
+   
+    .search-input {
+        padding: 10px 15px;
+    }
+   
+    .search-button {
+        width: 100%;
+        padding: 10px;
+        border-radius: 0;
+    }
+   
+    .search-tags {
+        justify-content: center;
+    }
+}
+
+
+/* Responsive search adjustments */
+@media (max-width: 768px) {
+    .search-input-group {
+        border-radius: 10px;
+    }
+   
+    .search-button-minimal {
+        padding: 0 15px;
+        height: 36px;
+        font-size: 13px;
+    }
+   
+    .search-tags-minimal {
+        align-items: center;
+    }
+}
+
+
+/* Enhanced design elements */
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+
+/* Animations and transitions
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+} */
+
+
+.bg-white {
+    animation: fadeIn 0.5s ease-out;
+}
+
+
+/* Remove underline from anchor tags */
+.bg-white a {
+    text-decoration: none;
+}
+
+
+/* Enhanced header styles */
+.bg-gradient-to-r {
+    background-size: 200% 200%;
+    animation: gradientAnimation 15s ease infinite;
+    position: relative;
+    overflow: hidden;
+}
+
+
+.bg-gradient-to-r::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('/images/pattern.svg'); /* Optional: Add a subtle pattern */
+    opacity: 0.1;
+    pointer-events: none;
+}
+
+
+@keyframes gradientAnimation {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+/* Add some elevation to the header */
+.shadow-lg {
+    box-shadow: 0 10px 25px -5px rgba(124, 58, 237, 0.1),
+                0 8px 10px -6px rgba(124, 58, 237, 0.1);
+}
+
+
+/* Improve button styling */
+.rounded-full {
+    transition: all 0.3s ease;
+}
+
+
+.rounded-full:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Create pattern.svg in public/images folder if it doesn't exist */
+
+
+/* Bookmark button active state styles */
+.bookmark-button.bookmark-line {
+    transition: all 0.3s ease;
+}
+
+
+.bookmark-button.bookmark-fill {
+    background-color: rgba(147, 51, 234, 0.1);
+}
+
+
+.bookmark-button.bookmark-fill:hover {
+    background-color: rgba(147, 51, 234, 0.15);
+}
+
+
+.bookmark-button.bookmark-fill i {
+    color: #9333ea !important; /* Strong purple color for bookmarked state */
+}
+
+
+/* Pulse animation for newly bookmarked items */
+@keyframes pulse-purple {
+    0% { box-shadow: 0 0 0 0 rgba(147, 51, 234, 0.4); }
+    70% { box-shadow: 0 0 0 8px rgba(147, 51, 234, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(147, 51, 234, 0); }
+}
+
+
+.bookmark-pulse {
+    animation: pulse-purple 0.8s 1;
+}
+
+
+/* Custom Popup Styles */
+@keyframes popup-in {
+    0% { transform: translate(-50%, -50%) scale(0.95); opacity: 0; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+
+@keyframes popup-out {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0; }
+}
+
+
+#customPopup {
+    transition: visibility 0.3s ease, opacity 0.3s ease;
+}
+
+
+#popupContent {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+
+#popupContent.scale-100 {
+    transform: scale(1);
+    opacity: 1;
+}
+
+
+#popupContent.scale-95 {
+    transform: scale(0.95);
+    opacity: 0;
+}
+
+
+/* Action Button Pulse Animation */
+@keyframes action-button-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(147, 51, 234, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(147, 51, 234, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(147, 51, 234, 0); }
+}
+
+
+#popupActionBtn {
+    animation: action-button-pulse 2s infinite;
+}
+
+
+/* Authentication Modal Styles */
+.auth-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+
+.auth-modal.show {
+    opacity: 1;
+}
+
+
+.auth-modal-content {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 10px 25px -5px rgba(124, 58, 237, 0.25),
+                0 8px 10px -6px rgba(124, 58, 237, 0.2);
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    position: relative;
+    transform: scale(0.95);
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+
+.auth-modal.show .auth-modal-content {
+    transform: scale(1);
+    opacity: 1;
+}
+
+
+#closeAuthModal {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+#closeAuthModal:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+
+/* Like and Unlike Button Styles */
+.like-button.active, .unlike-button.active {
+    background-color: rgba(147, 51, 234, 0.1);
+}
+
+
+.like-button.active i {
+    color: #9333ea !important; /* Strong purple color for active state */
+}
+
+
+.unlike-button.active i {
+    color: #9333ea !important;
+}
+
+
+/* Animation for like action */
+@keyframes liked-animation {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+
+.liked-animation {
+    animation: liked-animation 0.5s ease;
+}
+
+
+/* Notification styles */
+#notification-container {
+    width: 100%;
+    max-width: 380px;
+}
+
+
+/* Enhanced notification styles */
+#notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+.notification {
+    transition: all 0.3s ease;
+    transform-origin: right;
+}
+
+
+.notification.opacity-0 {
+    opacity: 0;
+}
+
+
+.notification.translate-x-full {
+    transform: translateX(100%);
+}
+
+
+/* Different colored notifications */
+.notification.success {
+    border-left: 4px solid #10B981;
+}
+
+
+.notification.info {
+    border-left: 4px solid #3B82F6;
+}
+
+
+.notification.error {
+    border-left: 4px solid #EF4444;
+}
+
+
+/* Animation for liked/unliked item indicators */
+@keyframes like-indicator {
+    0% { opacity: 0; transform: translateY(10px); }
+    20% { opacity: 1; transform: translateY(0); }
+    80% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-10px); }
+}
+
+
+.like-indicator {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(147, 51, 234, 0.9);
+    color: white;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 12px;
+    animation: like-indicator 1.5s forwards;
+    pointer-events: none;
+}
+
+
+/* Active states for like buttons */
+.like-button.active {
+    background-color: rgba(147, 51, 234, 0.1);
+}
+
+
+.like-button.active i {
+    color: #9333ea !important;
+}
+
+
+/* Smooth transition for status changes */
+.like-button i, .unlike-button i {
+    transition: color 0.3s ease;
+}
+
+
+/* Responsive adjustments for notifications */
+@media (max-width: 640px) {
+    #notification-container {
+        right: 0;
+        left: 0;
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 90%;
+    }
+}
